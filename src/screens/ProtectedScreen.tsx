@@ -2,9 +2,17 @@ import React, { useEffect, useState } from 'react'
 import { Text, View, Button ,Pressable, Image, StyleSheet , ScrollView} from 'react-native'
 import FocusAwareStatusBar from '../components/atoms/FocusAwareStatusBar'
 import { StackScreenProps } from '@react-navigation/stack'
-import { MyCard, stylesCard } from '../components/utils/MyCard'
+
 import { stylesRegister } from './LoginScreen'
 import { NavigationProp } from '@react-navigation/native';
+import { useAppSelector } from '../store/hooks'
+import { selectCurrentUser } from '../store/slices/sessionSlice'
+import { LoadCard } from './LoadCards'
+//import { useGetCardsQuery } from '../store/api/cardApi'
+import { useGetUserQuery,} from '../store/api/authApi'
+import { LoadUser } from './LoadUser'
+import {  setSessionTokens } from '../store/slices/systemSlice'
+
 
 
 type ProtectedScreenProps = {
@@ -12,6 +20,11 @@ type ProtectedScreenProps = {
 }
 
 export const ProtectedScreen = ({navigation}:ProtectedScreenProps) =>  {
+
+ const {data:User, isError, isLoading} = useGetUserQuery()
+
+
+
   const handleProfilePress = () => {
     navigation.navigate('PerfilScreen');
   };
@@ -21,6 +34,9 @@ export const ProtectedScreen = ({navigation}:ProtectedScreenProps) =>  {
   const handleDetallesfPress = () => {
     navigation.navigate('DetallesCardScreen');
   };
+
+
+
   return (
     <View >
        <FocusAwareStatusBar
@@ -39,7 +55,9 @@ export const ProtectedScreen = ({navigation}:ProtectedScreenProps) =>  {
         </Pressable>
         <View style={styles.nombreContaine}>
         <Text style={styles.bienvenido}>¡Bienvenido!!!</Text>
-        <Text style={styles.userName}>Nombre de usuario</Text>
+        
+        <Text style={styles.userName}>cwfq : {User?.email}</Text>
+       
         </View>
         <View>
            <Pressable onPress={ handleNotifPress} style={styles.btnNotif}>
@@ -50,10 +68,12 @@ export const ProtectedScreen = ({navigation}:ProtectedScreenProps) =>  {
         
         <View>
           <Text style={styles.misTarjetas}>Mis tarjetas</Text>
-
+         
         </View>
         <View>
-           <MyCard onPress={handleDetallesfPress} 
+        
+         
+          {/* <MyCard onPress={handleDetallesfPress} 
             color="#E05E28" number="1234 5678 9101 1121" monto='3434.11'
              entidad='TecoPos' vence='11/25' logo={require('../assets/images/icon.png')}/>
 
@@ -63,7 +83,8 @@ export const ProtectedScreen = ({navigation}:ProtectedScreenProps) =>  {
            
            <MyCard onPress={handleDetallesfPress}  
            color="#33B5D3" number="2356 0925 9101 2533" monto='3434.11'
-            entidad='Gelato' vence='11/25' logo={require('../assets/images/icon.png')}/>
+  entidad='Gelato' vence='11/25' logo={require('../assets/images/icon.png')}/> */}
+        <Pressable onPress={()=> console.log('hjshj')}><Text>Press</Text></Pressable>
         </View>
         </ScrollView>
     </View>

@@ -22,24 +22,24 @@ export const injectStore = (_store: any) => {
 axiosApiInstance.interceptors.request.use(
   async (config: any) => {
     config.headers = {
-      "X-app-origin": "Tecopos-Tecopay",
+      Accept: "*/*",
+      "Content-Type": "application/json",
+      "X-App-Origin": "Tecopos-Tecopay",
     };
 
-   // const activeBranchId: number = store.getState().business.currentBranch;
     const session = store.getState().system.sessionTokens;
     let base_url = api_configs.BASE_URL;
+
+    console.log("base_url", base_url);
+    console.log("session (token) request interceptor", session);
 
     const rute =
       config.url?.split(`${base_url}${api_configs.BASE_API_URL}`)[1] ?? "";
 
- /*   if (activeBranchId !== null && !no_include_business.includes(rute)) {
-      config.headers = {
-        ...config.headers,
-        "X-App-BusinessId": activeBranchId,
-      };
-    }*/
-
+    console.log("rute", rute);
     if (session !== null && !no_authentication.includes(rute)) {
+      console.log("auth token must be added");
+      console.log("session?.token", session?.token);
       config.headers = {
         ...config.headers,
         Authorization: `Bearer ${session?.token}`,
@@ -66,12 +66,11 @@ axiosApiInstance.interceptors.response.use(
       base_url = server;
     }
     const originalRequest = error.config;
-    // console.log("error", JSON.stringify(error));
-
+    console.log("error (response interceptor)", JSON.stringify(error, null, 2));
     if (error.response.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
       const session = store.getState().system.sessionTokens;
-
+      console.log("session (token)", session);
       if (session) {
         const { refresh_token }: AuthToken = session;
         try {
@@ -85,6 +84,8 @@ axiosApiInstance.interceptors.response.use(
                 token: response.data.token,
                 refresh_token: response.data.refresh_token,
               };
+
+              console.log("new_session", new_session);
               store.dispatch(setSessionTokens(new_session));
 
               axiosApiInstance.defaults.headers.common["Authorization"] =
@@ -93,7 +94,7 @@ axiosApiInstance.interceptors.response.use(
             })
             // Reset all de store data when token refresh fails
             .catch(async (error) => {
-              // console.log("error post ===> ", JSON.stringify(error));
+              console.log("error post ===> ", JSON.stringify(error));
               store.dispatch(closeSession());
               return Promise.reject(error);
             });
@@ -107,13 +108,13 @@ axiosApiInstance.interceptors.response.use(
   }
 );
 
-const get = async (path: string): Promise<AxiosResponse<object>> => {
+ const get = async (path: string): Promise<AxiosResponse<object>> => {
   const server = await AsyncStorage.getItem("BASE_SERVER_URL");
-  let base_url = api_configs.BASE_URL;
+   let base_url = api_configs.BASE_URL;
 
-  if (server !== null) {
-    base_url = server;
-  }
+   if (server !== null) {
+     base_url = server;
+   }
 
   const request = {
     url: `${base_url}${api_configs.BASE_API_URL}${path}`,
@@ -121,52 +122,52 @@ const get = async (path: string): Promise<AxiosResponse<object>> => {
   };
 
   return axiosApiInstance.get(request.url);
-};
+ };
 
-const post = async (
+ const post = async (
   path: string,
-  body: object
-): Promise<AxiosResponse<object>> => {
-  const server = await AsyncStorage.getItem("BASE_SERVER_URL");
-  let base_url = api_configs.BASE_URL;
+   body: object
+ ): Promise<AxiosResponse<object>> => {
+   const server = await AsyncStorage.getItem("BASE_SERVER_URL");
+let base_url = api_configs.BASE_URL;
 
   if (server !== null) {
     base_url = server;
   }
 
-  const request = {
-    url: `${base_url}${api_configs.BASE_API_URL}${path}`,
+   const request = {
+     url: `${base_url}${api_configs.BASE_API_URL}${path}`,
     method: "POST",
   };
 
   return axiosApiInstance.post(request.url, body);
 };
 
-const put = async (
+ const put = async (
   path: string,
   body: object
 ): Promise<AxiosResponse<object>> => {
   const server = await AsyncStorage.getItem("BASE_SERVER_URL");
   let base_url = api_configs.BASE_URL;
 
-  if (server !== null) {
-    base_url = server;
+   if (server !== null) {
+     base_url = server;
   }
 
   const request = {
     url: `${base_url}${api_configs.BASE_API_URL}${path}`,
-    method: "PUT",
-  };
+     method: "PUT",
+   };
 
-  return axiosApiInstance.put(request.url, body);
-};
+   return axiosApiInstance.put(request.url, body);
+ };
 
 const patch = async (
   path: string,
-  body: object
-): Promise<AxiosResponse<object>> => {
-  const server = await AsyncStorage.getItem("BASE_SERVER_URL");
-  let base_url = api_configs.BASE_URL;
+   body: object
+ ): Promise<AxiosResponse<object>> => {
+   const server = await AsyncStorage.getItem("BASE_SERVER_URL");
+   let base_url = api_configs.BASE_URL;
 
   if (server !== null) {
     base_url = server;
@@ -178,32 +179,32 @@ const patch = async (
   };
 
   return axiosApiInstance.patch(request.url, body);
-};
+ };
 
-const deleteAPI = async (
-  path: string,
-  body?: object
-): Promise<AxiosResponse<object>> => {
-  const server = await AsyncStorage.getItem("BASE_SERVER_URL");
-  let base_url = api_configs.BASE_URL;
+ const deleteAPI = async (
+   path: string,
+   body?: object
+ ): Promise<AxiosResponse<object>> => {
+   const server = await AsyncStorage.getItem("BASE_SERVER_URL");
+   let base_url = api_configs.BASE_URL;
 
   if (server !== null) {
-    base_url = server;
-  }
+     base_url = server;
+   }
 
   const request = {
     url: `${base_url}${api_configs.BASE_API_URL}${path}`,
     method: "DELETE",
   };
 
-  return axiosApiInstance.delete(request.url, { data: body });
-};
+ return axiosApiInstance.delete(request.url, { data: body });
+ };
 
 export default {
-  get,
-  post,
-  put,
-  patch,
-  deleteAPI,
+   get,
+   post,
+   put,
+   patch,
+   deleteAPI,
   axiosApiInstance,
 };

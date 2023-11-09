@@ -27,8 +27,10 @@ export const authApi = api.injectEndpoints({
               method: "POST",
               data: arg,
             });
+            console.log('authToken', authToken)
             if (authToken.data) {
               const tokens = authToken.data as AuthToken;
+              console.log('tokens (login before dispatch)', tokens)
               dispatch(setSessionTokens(tokens));
               return { data: true };
             }
@@ -36,8 +38,8 @@ export const authApi = api.injectEndpoints({
           } catch (error) {
           //  crashlytics().log("Something failed while logging in the user");
            // crashlytics().recordError(error as any);
-           console.log(error);
-            return { error: error };
+console.log('error login', error)         ;
+   return { error: error };
           }
         },
         invalidatesTags: (result) => (result ? ["UNAUTHORIZED"] : []),
@@ -150,9 +152,9 @@ export const authApi = api.injectEndpoints({
         },
         providesTags: ["Session"],
       }), */
-      getUser: build.query({
+      getUser: build.query<User,void>({
         query: () => ({
-          url: `/identity/security/user`,
+          url: `/identity/user`,
           method: "GET",
         }),
         providesTags: ["User"],
@@ -198,7 +200,7 @@ export const authApi = api.injectEndpoints({
 
 export const {
   useLoginMutation,
-  
+  useGetUserQuery,
   useLogoutMutation,
   useRefreshTokenMutation,
   useEditUserMutation,

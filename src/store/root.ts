@@ -31,13 +31,15 @@ import { api } from "./api/api";
 import { mediaApi } from "./api/mediaApi";
 import { configReducer } from "./slices/configSlice";
 import { TypedUseSelectorHook, useDispatch, useSelector } from "react-redux";
+import CardSlices from "./slices/CardSlices";
+
 
 
 const persistConfig = {
   key: "root",
   storage: AsyncStorage,
   // stateReconciler: autoMergeLevel1,
-  whitelist: ["system", "session", "config"],
+  whitelist: ["system", "session", "config", "cards"],
 };
 
 const rootReducer = combineReducers({
@@ -46,6 +48,7 @@ const rootReducer = combineReducers({
  // products: productsSlice,
   //area: areaSlice,
   session: sessionSlice,
+  cards:CardSlices,
   //business: businessSlice,
  // opForm: operationFormSlice,
   //orderFilter: orderFilterSlice,
@@ -53,6 +56,7 @@ const rootReducer = combineReducers({
   config: configReducer,
   
   [api.reducerPath]: api.reducer,
+  
   [mediaApi.reducerPath]: mediaApi.reducer,
 });
 
@@ -65,7 +69,7 @@ export const store = configureStore({
       serializableCheck: {
         ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
       },
-    }).concat([api.middleware, mediaApi.middleware]),
+    }).concat([api.middleware, mediaApi.middleware,]),
 });
 
 

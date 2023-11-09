@@ -19,7 +19,7 @@ const axiosMediaQuery: BaseQueryFn<AxiosArgs, unknown, unknown> = async ({
   params,
 }) => {
   let baseUrl = api_configs.BASE_URL;
-  const server = await AsyncStorage.getItem("BASE_SERVER_URL");
+  const server = await AsyncStorage.getItem("session");
 
   if (server !== null) {
     baseUrl = server;

@@ -46,7 +46,10 @@ export const LoginScreen = ( {navigation}: Props) => {
   });
   const onSubmit = async (data: any) => {
     const loginData = { email: data.email, password: data.password };
+     const Email = { email : data.email};
+    console.log(Email);
     await login(loginData)
+    
       .unwrap()
       .catch((res) => {
         Toast.show({
@@ -106,6 +109,7 @@ export const LoginScreen = ( {navigation}: Props) => {
                     message: "Correo electrónico requerido",
                   },
                   validate: { validateEmail },
+
                 },
                 control: control as any,
               }}
@@ -115,6 +119,7 @@ export const LoginScreen = ( {navigation}: Props) => {
               textColor={palette.secondary}
               autoCapitalize={"none"}
               keyboardType="email-address"
+              
               returnKeyType="next"
               onSubmitEditing={() => setFocus("password")}
               right={

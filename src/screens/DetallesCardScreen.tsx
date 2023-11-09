@@ -5,8 +5,27 @@ import { stylesCard } from '../components/utils/MyCard'
 import { stylesRegister } from './LoginScreen'
 import { IconButton } from 'react-native-paper'
 import FocusAwareStatusBar from '../components/atoms/FocusAwareStatusBar';
+import { NavigationProp } from '@react-navigation/native';
 
-export const DetallesCardScreen = () => {
+type DetallesScreenProps = {
+  navigation : NavigationProp<any>
+}
+
+export const DetallesCardScreen = ({navigation}:DetallesScreenProps) => {
+
+const handelPressPay = () =>{
+  navigation.navigate('PayScreen');
+}
+const handelPressTransfer = () =>{
+  navigation.navigate('TransferScreen');
+}
+const handelPressReceive = () =>{
+  navigation.navigate('RecieveScreen');
+}
+const handelPressSettings = () =>{
+  navigation.navigate('SettingsScreen');
+}
+
   return (
     <View>       
         <FocusAwareStatusBar
@@ -28,27 +47,27 @@ export const DetallesCardScreen = () => {
         <View style={styles.OpeContainer}>
 
         <View style={styles.Operaciones} >
-           <Pressable style={styles.btnOpe}>
+           <Pressable style={styles.btnOpe} onPress={handelPressPay}>
               <Image source={require('../assets/icons8-plus-64.png')} style={styles.iconsOpe}/>
-           </Pressable>
+           </Pressable >
            <Text style={styles.textOperaciones}>Pagar</Text>
         </View>
         <View style={styles.Operaciones} >
-           <Pressable style={styles.btnTransf}>
+           <Pressable style={styles.btnTransf} onPress={handelPressTransfer}>
              <Image source={require('../assets/icons8-arrow-64.png')} style={styles.arrowLeft}/>
            </Pressable>
            <Text style={styles.textOperaciones}>Transferir</Text>
          
         </View>
         <View style={styles.Operaciones} >
-           <Pressable style={styles.btnRecibir}>
+           <Pressable style={styles.btnRecibir} onPress={handelPressReceive}>
               <Image source={require('../assets/icons8-arrow-64.png')} style={styles.arrowRight}/>
            </Pressable>
            <Text style={styles.textOperaciones}>Recibir</Text>
 
         </View>
         <View style={styles.Operaciones} >
-           <Pressable style={styles.btnNut}>
+           <Pressable style={styles.btnNut} onPress={handelPressSettings}>
             <Image source={require('../assets/icons8-production-order-96.png')} style={styles.iconsOpe}/>
            </Pressable>
            <Text style={styles.textOperaciones}>Ajustes</Text>
@@ -77,7 +96,7 @@ export const DetallesCardScreen = () => {
                </View>  
               </View>
             <View>
-               <Text style={{ fontSize:24, color:'#00CC66', marginTop:6 }}>8989.80</Text>
+               <Text style={{ fontSize:20, color:'#00CC66', marginTop:6 }}>+ 128989.80</Text>
             </View>
            </View>
            </View>
@@ -97,50 +116,12 @@ export const DetallesCardScreen = () => {
                </View>  
               </View>
             <View>
-               <Text style={{fontWeight:'700', fontSize:35, color:'#CC0000', marginTop:6 }}>8989.80</Text>
+               <Text style={{fontWeight:'700', fontSize:20, color:'#CC0000', marginTop:6 }}>- 8989.80</Text>
             </View>
            </View>
            </View>
-           <View style={styles.historial}>
-            <View style={{alignItems:'flex-start',justifyContent:'space-between', marginVertical:20,flexDirection:'row'}}>
-
-              <View style={styles.pagadoHistorial}>
-                
-                <Image source={require('../assets/icons8-arrow-64.png')} style={styles.arrowLeft}/>
-              </View>
-              <View style={{marginRight:12}}>
-                
-                <Text style={{fontWeight:'700', fontSize:18}}>Mauricio García</Text>
-               <View style={{flexDirection:'row', justifyContent:'space-evenly'}}>
-                  <Text  style={{fontWeight:'700', fontSize:14, color:'#969696'}}>#4455</Text>
-                  <Text  style={{fontWeight:'700', fontSize:16, color:'#969696'}}>11/10/23</Text>
-               </View>  
-              </View>
-            <View>
-               <Text style={{fontWeight:'700', fontSize:35, color:'#CC0000', marginTop:6 }}>8989.80</Text>
-            </View>
-           </View>
-           </View>
-           <View style={styles.historial}>
-            <View style={{alignItems:'flex-start',justifyContent:'space-between', marginVertical:20,flexDirection:'row'}}>
-
-              <View style={styles.pagadoHistorial}>
-                
-                <Image source={require('../assets/icons8-arrow-64.png')} style={styles.arrowLeft}/>
-              </View>
-              <View style={{marginRight:12}}>
-                
-                <Text style={{fontWeight:'700', fontSize:18}}>Mauricio García</Text>
-               <View style={{flexDirection:'row', justifyContent:'space-evenly'}}>
-                  <Text  style={{fontWeight:'700', fontSize:14, color:'#969696'}}>#4455</Text>
-                  <Text  style={{fontWeight:'700', fontSize:16, color:'#969696'}}>11/10/23</Text>
-               </View>  
-              </View>
-            <View>
-               <Text style={{fontWeight:'700', fontSize:35, color:'#CC0000', marginTop:6 }}>8989.80</Text>
-            </View>
-           </View>
-           </View>
+          
+          
          </View>
         </ScrollView>
     </View>
@@ -250,7 +231,7 @@ alignItems:'flex-start',
   historial:{
     width:'96%',
     height: 100,
-    borderTopWidth: 2,
+    
     borderBottomWidth:2,
     borderColor:'#969696',
     justifyContent:'center',

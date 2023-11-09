@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
+/*import { useEffect, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
 import * as Font from "expo-font";
-import * as Localization from "expo-localization";
+//import * as Localization from "expo-localization";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import i18n from "i18n-js";
+//import i18n from "i18n-js";
 import { AxiosError, AxiosResponse } from "axios";
 import * as Application from "expo-application";
 import { Platform } from "react-native";
@@ -13,8 +13,8 @@ import semver from "semver";
 import crashlytics from "@react-native-firebase/crashlytics";
 import messaging from "@react-native-firebase/messaging";
 
-import englishLanguage from "../i18n/english.json";
-import spanishLanguage from "../i18n/spanish.json";
+//import englishLanguage from "../i18n/english.json";
+//import spanishLanguage from "../i18n/spanish.json";
 import APIServer from "../services/APIServer";
 import { PublicConfigs, AuthToken } from "../services/Interfaces";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
@@ -58,7 +58,7 @@ export const useInitialLoad = () => {
       //System Configurations
       let notContinue = false;
 
-      setMessage("Cargando configuraciones...");
+    /*  setMessage("Cargando configuraciones...");
       let localConfigs: Array<PublicConfigs>;
       await APIServer.get(`/public/configs`)
         .then((resp: AxiosResponse) => {
@@ -77,7 +77,7 @@ export const useInitialLoad = () => {
       if (notContinue) return;
 
       //Checking Maintenance
-      const is_in_maitenance =
+   /*   const is_in_maitenance =
         localConfigs!.find((item) => item.key === "is_maintenance_management")
           ?.value === "true";
 
@@ -121,8 +121,8 @@ export const useInitialLoad = () => {
           setIsLoading(false);
           return;
         }
-      }
-
+      }*/
+/*
       //Configuring notifications
       try {
         const authorizationStatus = await messaging().requestPermission();
@@ -132,7 +132,7 @@ export const useInitialLoad = () => {
         ) {
           let fcmToken = await messaging().getToken();
 
-          await APIServer.patch(`/security/user`, {
+          await APIServer.patch(`/identity/user`, {
             notificationToken: fcmToken,
           });
         }
@@ -146,15 +146,15 @@ export const useInitialLoad = () => {
       //FIXME: Reset all store data when token refresh fails
       try {
         const session = state;
-        // console.log("session", session);
+        console.log("session", session);
         if (session !== null) {
           const { refresh_token }: AuthToken = session;
-          // console.log("refresh_token", refresh_token);
-          await APIServer.post(`/security/refresh-token`, {
+          console.log("refresh_token", refresh_token);
+          await APIServer.post(`/identity/refresh-token`, {
             refresh_token,
           })
             .then(async (response: AxiosResponse) => {
-              // console.log("token refreshed");
+              console.log("token refreshed");
               const refreshedTokens = {
                 token: response.data.token,
                 refresh_token: response.data.refresh_token,
@@ -162,13 +162,13 @@ export const useInitialLoad = () => {
               dispatch(refreshSession(refreshedTokens));
             })
             .catch((error: AxiosError) => {
-              // console.log("error", JSON.stringify(error));
-              // console.log("error while trying to refresh token");
+              console.log("error", JSON.stringify(error));
+              console.log("error while trying to refresh token");
               if (error?.response?.status === 400) {
                 dispatch(closeSession());
               } else {
-                // console.log("error", JSON.stringify(error));
-                // console.log("error", error.cause);
+                console.log("error", JSON.stringify(error));
+                console.log("error", error.cause);
                 setError(
                   "Upps.. No hemos podido verificar sus credenciales de acceso."
                 );
@@ -204,3 +204,4 @@ export const useInitialLoad = () => {
     isInAppUpdate,
   };
 };
+*/

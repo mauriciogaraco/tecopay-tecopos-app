@@ -35,6 +35,7 @@ const axiosBaseQuery: BaseQueryFn<AxiosArgs, unknown, unknown> = async ({
     return { data: result.data };
   } catch (axiosError) {
     let err = axiosError as AxiosError;
+    console.log("err", JSON.stringify(err, null, 2));
     return {
       error: {
         status: err.response?.status,
@@ -47,13 +48,7 @@ const axiosBaseQuery: BaseQueryFn<AxiosArgs, unknown, unknown> = async ({
 export const api = createApi({
   reducerPath: "api",
   baseQuery: axiosBaseQuery,
-  tagTypes: [
-    "User",
-    "Session",
-    "Dispatch",
-    "UNAUTHORIZED",
-    "UNKNOWN_ERROR",
-  ],
+  tagTypes: ["User", "Session", "Dispatch", "UNAUTHORIZED", "UNKNOWN_ERROR"],
   endpoints: () => ({}),
   keepUnusedDataFor: 30,
 });

@@ -18,6 +18,7 @@ const slice = createSlice({
   initialState: initialState,
   reducers: {
     setSessionTokens: (state, { payload }) => {
+      console.log("payload (tokens redux)", payload);
       state.sessionTokens = payload;
     },
   },
@@ -25,14 +26,15 @@ const slice = createSlice({
     builder
       .addCase(closeSession, () => initialState)
       .addCase(refreshSession, (state, { payload }) => {
+        console.log("payload (refresh session)", payload);
         state.sessionTokens = payload;
-      })
-    .addMatcher(
-     authApi.endpoints.login.matchFulfilled,
-       (state: { sessionTokens: any; }, { payload }: any) => {
-        state.sessionTokens = payload;
-      }
-    );
+      });
+    // .addMatcher(
+    //  authApi.endpoints.login.matchFulfilled,
+    //    (state: { sessionTokens: any; }, { payload }: any) => {
+    //     state.sessionTokens = payload;
+    //   }
+    // );
   },
 });
 

@@ -5,6 +5,10 @@ import { ProtectedScreen } from '../screens/ProtectedScreen';
 import { PerfilScreen } from '../screens/PerfilScreen';
 import { DetallesCardScreen } from '../screens/DetallesCardScreen';
 import { MyCard } from '../components/utils/MyCard';
+import { PayScreen } from '../screens/PayScreen';
+import { TransferScreen } from '../screens/TransferScree';
+import { SettingsScreen } from '../screens/SettingsScreen';
+import { RecieveScreen } from '../screens/RecieveScreen';
 
 const Stack = createStackNavigator();
 
@@ -14,10 +18,14 @@ export const HomeNavigation = () => {
         headerShown:true, 
         cardStyle: {backgroundColor:'white' }
         }}>
-        <Stack.Screen name='ProtectedScreen'initialParams={undefined} component={ProtectedScreen}  options={{ title: 'Overview', headerShown:false }}  />
+        <Stack.Screen name='ProtectedScreen' component={ProtectedScreen}  options={{ title: 'Overview', headerShown:false }}  />
         <Stack.Screen name='NotificationScreen' component={NotificationScreen} options={{ title: 'Notificaciones' }} />
-        <Stack.Screen name='PerfilScreen' component={PerfilScreen} options={{ title: 'Perfil' }} />
+        <Stack.Screen name='PerfilScreen' component={PerfilScreen} options={{ title: 'Perfil', headerShown:false }} />
         <Stack.Screen name='DetallesCardScreen' component={DetallesCardScreen} options={{ title: 'Detalles' }} />
+        <Stack.Screen name='PayScreen' component={PayScreen} options={{ title: 'Pagar' }} />
+        <Stack.Screen name='TransferScreen' component={TransferScreen} options={{ title: 'Transferir' }} />
+        <Stack.Screen name='RecieveScreen' component={RecieveScreen} options={{ title: 'Transferir' }} />
+        <Stack.Screen name='SettingsScreen' component={SettingsScreen} options={{ title: 'Transferir' }} />
         
     </Stack.Navigator>
   )

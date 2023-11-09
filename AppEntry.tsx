@@ -1,7 +1,7 @@
 import React from 'react'
 import {Linking, View} from 'react-native'
 import MainNavigatior from './MainNavigator'
-import { useInitialLoad } from './src/hooks/useInitialLoad';
+//import { useInitialLoad } from './src/hooks/useInitialLoad';
 //import { useAppDispatch } from './Redux/hooks';
 import {
   ErrorBoundary,
@@ -14,6 +14,7 @@ import { LoadingPage } from './src/components/containers/LoadingPage';
 import { ErrorPage } from './src/components/containers/ErrorPage';
 import { EmptyData } from './src/components/containers/EmptyData';
 import MainNavigator from './MainNavigator';
+import { useAppDispatch } from './src/store/hooks';
 
 
 
@@ -23,17 +24,17 @@ import MainNavigator from './MainNavigator';
 
 export default function AppEntry() {
    //Initial Load
- /*  const {
-    isLoading,
+  // const {
+  /*S  isLoading,
     error,
     loadHandler,
     needUpdate,
     storeUrl,
     isInMaintenance,
-    isInAppUpdate,
-  } = useInitialLoad();
-  const dispatch = useAppDispatch();
-*/
+    isInAppUpdate,*/
+ // } = useInitialLoad();
+  // dispatch = useAppDispatch();
+
 
  /* //Configuring inAppUpdate
   const dispatchInAppUpdate = () => {

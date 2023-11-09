@@ -3,3 +3,9 @@ export const api_configs = {
     BASE_URL: "https://apiwoo.tecopos.com/api",
     BASE_API_URL: "/v1",
 };
+
+export const apiPay_configs = {
+    APP_API_KEY: "",
+    BASE_URL: "https://apidevpay.tecopos.com/api",
+    BASE_API_URL: "/v1",
+};

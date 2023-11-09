@@ -9,6 +9,7 @@ import { closeSession, refreshSession } from "./systemSlice";
 
 
 interface InitialState {
+  
   user: User | undefined;
   // business: Business | undefined | null;
   isAuth: boolean;
@@ -37,24 +38,17 @@ const slice = createSlice({
       })
       .addMatcher(
         authApi.endpoints.getUser.matchFulfilled,
-        (state, { payload }) => {
-          state.user = payload;
+        (state, action) => {
+          state.user = action.payload;
         }
       )
       .addMatcher(
         authApi.endpoints.editUser.matchFulfilled,
-        (state, { payload }) => {
-          state.user = payload;
+        (state, action) => {
+          state.user = action.payload;
         }
       )
-     /* .addMatcher(
-        authApi.endpoints.loadBusinessData.matchFulfilled,
-        (state, { payload }) => {
-          if (payload.user) {
-            state.user = payload.user;
-          }
-        }
-      )*/
+     
       .addMatcher(
         authApi.endpoints.login.matchFulfilled,
         (state, {payload}) => {
