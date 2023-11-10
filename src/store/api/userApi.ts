@@ -1,39 +1,32 @@
-/*import axios, { AxiosRequestConfig } from "axios";
+import axios from "axios";
+import { useAppSelector } from "../hooks";
+import { SelectToken } from "../slices/systemSlice";
 import { cards } from "../../components/utils/MyCard";
-import { User } from "../../services/Interfaces";
-import { setSessionTokens } from "../slices/systemSlice";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { store } from "../root";
 
 
 
 
-const fetchUser = async (): Promise<User[]> => {
+const token = useAppSelector(SelectToken)
 
-    const server = await AsyncStorage.getItem("session");
-
-
-    const session = store.getState().system.sessionTokens;
-    const config: AxiosRequestConfig = {
-        headers: {
-            Authorization: `Bearer ${session?.token}`,
-            "X-app-origin": "Tecopos-Tecopay",
-          },
+const fetchCards = async () => {
+ const config = {
+    headers:{
+        Accept: "*/*",
+        "Content-Type": "application/json",
+        "X-App-Origin": "Tecopos-Tecopay",
+        Authorizacion:`Bearer${token?.refresh_token}`
+        
     }
+ }
   try {
-    const response = await axios.get<User[]>('https://apiwoo.tecopos.com/api/v1/identity/user',config);
-   
+    const response = await axios.get<cards[]>('https://apidevpay.tecopos.com/api/v1/card/all',config);
     
-
     return response.data;
-
+    
   } catch (error) {
-  
-   console.log(server)
     throw new Error('Unable to fetch cards');
-  
+
   }
 };
 
-export {  fetchUser };
-*/
+export {  fetchCards };

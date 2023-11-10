@@ -4,6 +4,7 @@ import { closeSession, setSessionTokens } from "../slices/systemSlice";
 import {
   Area,
   AuthToken,
+  ResponseTokenRegister,
   User,
 
 
@@ -14,7 +15,9 @@ import {
   GlobalDataInterface,
   LoginArgs,
   MeasureInterface,
+  RegisterArgs,
 } from "../intefaces";
+import { setRegisterTokens } from "../slices/registerSystemSlice";
 
 export const authApi = api.injectEndpoints({
   endpoints(build) {
@@ -32,6 +35,31 @@ export const authApi = api.injectEndpoints({
               const tokens = authToken.data as AuthToken;
               console.log('tokens (login before dispatch)', tokens)
               dispatch(setSessionTokens(tokens));
+              return { data: true };
+            }
+            return { error: authToken.error };
+          } catch (error) {
+          //  crashlytics().log("Something failed while logging in the user");
+           // crashlytics().recordError(error as any);
+console.log('error login', error)         ;
+   return { error: error };
+          }
+        },
+        invalidatesTags: (result) => (result ? ["UNAUTHORIZED"] : []),
+      }),
+      register: build.mutation<boolean, RegisterArgs>({
+        async queryFn(arg, { dispatch }, extraOptions, baseQuery) {
+          try {
+            const authToken = await baseQuery({
+              url:   "/identity/user/register",
+              method: "POST",
+              data: arg,
+            });
+            console.log('authToken', authToken)
+            if (authToken.data) {
+              const tokens = authToken.data as ResponseTokenRegister ;
+              console.log('tokens (login before dispatch)', tokens)
+              dispatch(setRegisterTokens(tokens.token));
               return { data: true };
             }
             return { error: authToken.error };
@@ -189,10 +217,7 @@ console.log('error login', error)         ;
         }),
         invalidatesTags: ["User"],
       }),
-      refetchErroredQueries: build.mutation<null, void>({
-        queryFn: () => ({ data: null }),
-        invalidatesTags: ["UNKNOWN_ERROR"],
-      }),
+    
     };
   },
   overrideExisting: true,
@@ -204,4 +229,5 @@ export const {
   useLogoutMutation,
   useRefreshTokenMutation,
   useEditUserMutation,
+  useRegisterMutation,
 } = authApi;

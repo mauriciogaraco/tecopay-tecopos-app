@@ -48,7 +48,7 @@ const axiosBaseQuery: BaseQueryFn<AxiosArgs, unknown, unknown> = async ({
 export const api = createApi({
   reducerPath: "api",
   baseQuery: axiosBaseQuery,
-  tagTypes: ["User", "Session", "Dispatch", "UNAUTHORIZED", "UNKNOWN_ERROR"],
+  tagTypes: ["User", "Session", "Dispatch", "UNAUTHORIZED", "UNKNOWN_ERROR,Register"],
   endpoints: () => ({}),
   keepUnusedDataFor: 30,
 });

@@ -22,7 +22,9 @@ export const injectStore = (_store: any) => {
 axiosApiInstance.interceptors.request.use(
   async (config: any) => {
     config.headers = {
-      "X-app-origin": "Tecopos-Tecopay",
+      Accept: "*/*",
+      "Content-Type": "application/json",
+      "X-App-Origin": "Tecopos-Tecopay",   
     };
 
    // const activeBranchId: number = store.getState().business.currentBranch;

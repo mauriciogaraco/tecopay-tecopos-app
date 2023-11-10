@@ -13,18 +13,36 @@ import { useGetUserQuery,} from '../store/api/authApi'
 import { LoadUser } from './LoadUser'
 import {  setSessionTokens } from '../store/slices/systemSlice'
 
+import { MyCard, cards } from '../components/utils/MyCard'
+
+import { Loading } from '../components/containers/Loading'
+import DispatchDetailsSkeleton from '../components/atoms/skeletons/MySkeleton'
+import { ErrorPage } from '../components/containers/ErrorPage'
+import { MessageError } from '../components/containers/MessageError'
+import { Avatar } from 'react-native-paper'
+//import { useGetCardQuery } from '../store/api/cardApi'
+//import { useGetCardQuery } from '../store/api/cardApi'
+
 
 
 type ProtectedScreenProps = {
   navigation : NavigationProp<any>
 }
+interface Props {
+  message?: string | boolean;
 
-export const ProtectedScreen = ({navigation}:ProtectedScreenProps) =>  {
+}
 
- const {data:User, isError, isLoading} = useGetUserQuery()
+export const ProtectedScreen = ({navigation}:ProtectedScreenProps,{message}:Props) =>  {
 
+ const {data:User, isError,isLoading} = useGetUserQuery()
+ //const [cards, setCards] = useState<cards[]>([]);
+ const [loading, setLoading] = useState<boolean>(true);
+ const [error, setError] = useState<string | null>(null);
 
+//const {data:cards,} = useGetCardQuery()
 
+ 
   const handleProfilePress = () => {
     navigation.navigate('PerfilScreen');
   };
@@ -34,8 +52,9 @@ export const ProtectedScreen = ({navigation}:ProtectedScreenProps) =>  {
   const handleDetallesfPress = () => {
     navigation.navigate('DetallesCardScreen');
   };
-
-
+ if(isLoading){
+  return <DispatchDetailsSkeleton/>
+ }
 
   return (
     <View >
@@ -50,13 +69,14 @@ export const ProtectedScreen = ({navigation}:ProtectedScreenProps) =>  {
     >
         <View style={styles.container}>
         <Pressable style={styles.btnPerfil} onPress={ handleProfilePress}>
-            <Image  source={require('../assets/Screenshot_2023-07-15-10-32-16-115_com.facebook.lite.jpg')} 
-            style={styles.perfil}  />
+           {/* <Image  source={require('../assets/Screenshot_2023-07-15-10-32-16-115_com.facebook.lite.jpg')} 
+            style={styles.perfil}  />*/}
+            <Avatar.Icon size={50} icon="human" />
         </Pressable>
         <View style={styles.nombreContaine}>
         <Text style={styles.bienvenido}>¡Bienvenido!!!</Text>
         
-        <Text style={styles.userName}>cwfq : {User?.email}</Text>
+        <Text style={styles.userName}> {User?.email}</Text>
        
         </View>
         <View>
@@ -71,8 +91,19 @@ export const ProtectedScreen = ({navigation}:ProtectedScreenProps) =>  {
          
         </View>
         <View>
-        
+       
          
+         <MyCard onPress={handleDetallesfPress} 
+            color="#E05E28" code="1234 5678 9101 1121" minAmountWithoutConfirmation='3434.11'
+             entity='TecoPos' vence='11/25' logo={require('../assets/images/icon.png')}/>
+       {/*
+            cards?.map(card =>(
+              <View>
+              <Text>card:{card.minAmountWithoutConfirmation}</Text>
+              <Text>card:{card.code}</Text>
+              </View>
+            ))
+            */ }
           {/* <MyCard onPress={handleDetallesfPress} 
             color="#E05E28" number="1234 5678 9101 1121" monto='3434.11'
              entidad='TecoPos' vence='11/25' logo={require('../assets/images/icon.png')}/>
@@ -84,7 +115,7 @@ export const ProtectedScreen = ({navigation}:ProtectedScreenProps) =>  {
            <MyCard onPress={handleDetallesfPress}  
            color="#33B5D3" number="2356 0925 9101 2533" monto='3434.11'
   entidad='Gelato' vence='11/25' logo={require('../assets/images/icon.png')}/> */}
-        <Pressable onPress={()=> console.log('hjshj')}><Text>Press</Text></Pressable>
+        
         </View>
         </ScrollView>
     </View>

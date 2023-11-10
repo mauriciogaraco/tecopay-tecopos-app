@@ -1,4 +1,4 @@
-/*import { createApi } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
 import type { BaseQueryFn } from "@reduxjs/toolkit/query/react";
 import axios from "../../services/APIServer";
 import { AxiosRequestConfig, AxiosError } from "axios";
@@ -44,8 +44,8 @@ const axiosBaseQuery: BaseQueryFn<AxiosArgs, unknown, unknown> = async ({
   }
 };
 
-export const api = createApi({
-  reducerPath: "api",
+export const apiPay = createApi({
+  reducerPath: "apiPay",
   baseQuery: axiosBaseQuery,
   tagTypes: [
     "User",
@@ -53,8 +53,8 @@ export const api = createApi({
     "Dispatch",
     "UNAUTHORIZED",
     "UNKNOWN_ERROR",
+    "Card",
   ],
   endpoints: () => ({}),
   keepUnusedDataFor: 30,
 });
-*/

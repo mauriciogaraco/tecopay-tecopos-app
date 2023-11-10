@@ -55,6 +55,12 @@ const slice = createSlice({
           state.isAuth = payload;
         }
       )
+      .addMatcher(
+        authApi.endpoints.register.matchFulfilled,
+        (state, {payload}) => {
+          state.isAuth = payload;
+        }
+      )
       .addMatcher(authApi.endpoints.logout.matchFulfilled, () => initialState)
       .addMatcher(authApi.endpoints.logout.matchRejected, () => initialState);
   },

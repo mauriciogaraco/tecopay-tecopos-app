@@ -24,8 +24,8 @@ export const HomeNavigation = () => {
         <Stack.Screen name='DetallesCardScreen' component={DetallesCardScreen} options={{ title: 'Detalles' }} />
         <Stack.Screen name='PayScreen' component={PayScreen} options={{ title: 'Pagar' }} />
         <Stack.Screen name='TransferScreen' component={TransferScreen} options={{ title: 'Transferir' }} />
-        <Stack.Screen name='RecieveScreen' component={RecieveScreen} options={{ title: 'Transferir' }} />
-        <Stack.Screen name='SettingsScreen' component={SettingsScreen} options={{ title: 'Transferir' }} />
+        <Stack.Screen name='RecieveScreen' component={RecieveScreen} options={{ title: 'Recibir' }} />
+        <Stack.Screen name='SettingsScreen' component={SettingsScreen} options={{ title: 'Ajustes' }} />
         
     </Stack.Navigator>
   )

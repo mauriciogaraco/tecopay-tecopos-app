@@ -1,26 +1,40 @@
 import React, { useState } from 'react'
-import {View , Text ,StyleSheet, Image} from 'react-native'
-import { TextInput } from 'react-native-paper'
+import {View , Text ,StyleSheet, Image, Pressable} from 'react-native'
+import { Button, TextInput } from 'react-native-paper'
 import { palette } from '../theme/colors'
 import TextInputController from '../components/atoms/formControls/TextInputController'
 import { useForm } from 'react-hook-form'
 import { Ionicons } from '@expo/vector-icons'
+import { loginStyles } from '../theme/loginTheme'
+import Toast from 'react-native-toast-message'
 
 export const SettingsScreen = () => {
 
   const [showPassword, setShowPassword] = useState(false);
 
   const onSubmit = () =>{
-    console.log('ksla')
+    reset({
+      amount:'',
+      password:''
+    })
+    console.log('se guardo con exito');
+    Toast.show({
+      type: "success",
+      text1: "success",
+      text2: "Mensaje de Èxito",
+      position: "top",
+      topOffset: 9,
+    });
   }
   const {
     handleSubmit,
     control,
     setFocus,
+    reset,
     formState: { isSubmitting, isValid, isDirty },
   } = useForm({
     defaultValues: {
-      email: "",
+      amount: "",
       password: "",
     },
   })
@@ -33,10 +47,12 @@ export const SettingsScreen = () => {
       <Text style={styles.text}>Fecha de Vencimiento: -- 10 de noviembre de 2030</Text>
      </View>
      <View style={{ marginVertical:100,marginHorizontal:40}}>
+     <View>
        <Text style={{fontSize:16, fontWeight:'500', marginLeft:10 }}>Import minimo</Text>
        <TextInputController
               controller={{
-                name: "monto",
+                name: "amount",
+                
                 rules: {
                   required: {
                     value: true,
@@ -89,7 +105,27 @@ export const SettingsScreen = () => {
                 />
               }
             />
-     </View>
+            </View>
+            <View style={{alignItems:'center', position:'relative', marginTop:50}}>
+            <Button
+              style={[styles.btnLogIn]}
+              mode="contained"
+              buttonColor={palette.primary}
+              rippleColor={palette.datesFilter}
+              onPress={handleSubmit(onSubmit)}
+              textColor={palette.white}
+              loading={isSubmitting}
+              disabled={(isDirty && !isValid) || isSubmitting }
+              labelStyle={{
+                fontSize: 15,
+                fontWeight: "700",
+              }}
+            >
+              Aceptar
+            </Button>
+            </View>
+            </View>
+     
    </View>
   )
 }
@@ -109,5 +145,11 @@ const styles = StyleSheet.create({
     paddingLeft:20,
     paddingVertical:5,
     marginVertical:7,
-  }
+  },
+  btnLogIn: {
+    marginTop: 20,
+    width: 240,
+    
+    // height: 50,
+  },
 })

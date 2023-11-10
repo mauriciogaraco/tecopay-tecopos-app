@@ -9,18 +9,18 @@ export default function DispatchDetailsSkeleton() {
   return (
     <View style={[globals.container, { padding: 10 }]}>
       <View style={styles.itemContainer}>
-        <View style={[styles.row, { justifyContent: "flex-end" }]}>
+        <View style={[styles.row, { justifyContent: "space-between" }]}>
           <Skeleton
-            height={28}
-            width={90}
+            height={50}
+            width={50}
             radius={"round"}
             colorMode="light"
             colors={skeletonsColors}
           />
           <View style={{ width: 10 }} />
           <Skeleton
-            height={28}
-            width={90}
+            height={50}
+            width={50}
             radius={"round"}
             colorMode="light"
             colors={skeletonsColors}
@@ -37,47 +37,21 @@ export default function DispatchDetailsSkeleton() {
             colors={skeletonsColors}
           />
         </View>
-        <View style={styles.row}>
-          <Skeleton
-            height={20}
-            width={250}
-            colorMode="light"
-            colors={skeletonsColors}
-          />
-        </View>
+        
         <Divider />
-        <View style={styles.row}>
-          <Skeleton
-            height={20}
-            width={"100%"}
-            colorMode="light"
-            colors={skeletonsColors}
-          />
-        </View>
+       
 
-        <Divider />
-        <View style={styles.row}>
-          <Skeleton
-            height={25}
-            width={150}
-            colorMode="light"
-            colors={skeletonsColors}
-          />
-        </View>
+        
+        
         <Divider />
 
-        {Array.from({ length: 4 }).map((_, index) => {
+        {Array.from({ length: 3}).map((_, index) => {
           return (
-            <View style={styles.row} key={index}>
+            <View style={{flexDirection:'column',marginVertical:10}} key={index}>
+           
               <Skeleton
-                height={28}
-                width={100}
-                colorMode="light"
-                colors={skeletonsColors}
-              />
-              <Skeleton
-                height={28}
-                width={50}
+                height={150}
+                width={'100%'}
                 colorMode="light"
                 colors={skeletonsColors}
               />
@@ -99,13 +73,7 @@ export default function DispatchDetailsSkeleton() {
           justifyContent: "flex-end",
         }}
       >
-        <Skeleton
-          width={200}
-          height={40}
-          radius={"round"}
-          colorMode="light"
-          colors={skeletonsColors}
-        />
+       
       </View>
     </View>
   );
@@ -126,7 +94,7 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: "row",
     justifyContent: "space-between",
-    paddingHorizontal: 5,
-    marginVertical: 5,
+    paddingHorizontal: 10,
+    marginVertical: 10,
   },
 });

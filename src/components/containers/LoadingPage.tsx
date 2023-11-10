@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { View, StyleSheet } from "react-native";
 
-import { useAnimation } from "../../hooks/useAnimation";
+//import { useAnimation } from "../../hooks/useAnimation";
 import { StatusBar } from "expo-status-bar";
 import AnimatedLogo from "../atoms/AnimatedLogo";
 
@@ -17,10 +17,10 @@ export const LoadingPage = ({ title, subtitle }: Props) => {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: "#FFC305",
+        backgroundColor: "#023E88",
       }}
     >
-      <StatusBar backgroundColor="#FFC305" translucent={false} />
+      <StatusBar backgroundColor="#023E88" translucent={false} />
       <AnimatedLogo />
       {/* <Animated.Image
         source={logo_color}

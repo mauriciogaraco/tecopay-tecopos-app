@@ -28,7 +28,12 @@ export interface LoginArgs {
   email: string;
   password: string;
 }
-
+export interface RegisterArgs {
+  email: string;
+  password: string;
+  displayName: string;
+  username:string
+}
 
 
 export interface CategoryReportInterface {

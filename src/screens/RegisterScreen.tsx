@@ -1,10 +1,10 @@
-import React from 'react'
-import { TextInput } from 'react-native-paper';
+import React, { useState } from 'react'
+import { Button, TextInput } from 'react-native-paper';
 import { Text, View,KeyboardAvoidingView,TouchableOpacity ,Platform,Image, ScrollView, StyleSheet} from 'react-native'
 import { Background } from '../components/Background'
 import { TecoLogo } from '../components/TecoLogo'
 import { loginStyles } from '../theme/loginTheme';
-import { useForm } from '../hooks/useForm';
+
 import { StackScreenProps } from '@react-navigation/stack';
 import FocusAwareStatusBar from '../components/atoms/FocusAwareStatusBar';
 import { palette } from '../theme/colors';
@@ -12,6 +12,14 @@ import Layout from '../components/utils/Layout';
 import Formulario from '../components/utils/Formulario';
 import { stylesRegister } from './LoginScreen';
 import FormularioRegister from '../components/utils/FormularioRegister';
+import Toast from 'react-native-toast-message';
+
+import { useForm } from 'react-hook-form';
+import { Fontisto, Ionicons } from '@expo/vector-icons';
+import TextInputController from '../components/atoms/formControls/TextInputController';
+import { validateEmail } from '../utils/validation';
+import { useLoginMutation,} from '../store/api/authApi';
+import { useRegisterMutation } from '../store/api/registerApi';
 
 interface Props extends StackScreenProps <any,any>{
 
@@ -19,14 +27,52 @@ interface Props extends StackScreenProps <any,any>{
 
 
 export const RegisterScreen = ({navigation }:Props) => {
-  const { email,password,onChange, name}=  useForm({
-    email:'',
-    password:'',
-    name:''
+  const [showPassword, setShowPassword] = useState(false);
+  const [register, { isLoading }] = useRegisterMutation();
+  const [login, ] = useLoginMutation();
+
+  const {
+    handleSubmit,
+    control,
+    setFocus,
+    formState: { isSubmitting, isValid, isDirty },
+  } = useForm({
+    defaultValues: {
+      name:"",
+      username:'',
+      email: "",
+      password: "",
+    },
+  });
+  const onSubmit = async (data: any) => {
+    const registerData = { email: data.email, password: data.password, displayName: data.displayName, username: data.username };
+    
+   
+  try {
+    await register(registerData)
+    .unwrap()
+    .catch((res:any) => {
+      Toast.show({
+        type: "error",
+        text1: "Error",
+        text2: res?.data,
+        position: "top",
+        topOffset: 9,
+      });
     });
-    const onRegister = () =>{
-        console.log({email,password , name})
-    }
+  }
+ finally {
+  const loginData = { email: data.email, password: data.password };
+  await login(loginData)
+ }
+   
+  
+      
+  
+   
+  };
+
+  
     const width = Layout.window.width;
 
     return (
@@ -57,14 +103,147 @@ export const RegisterScreen = ({navigation }:Props) => {
         <View style={stylesRegister.viewContainer}>
           <View style={stylesRegister.formContainer}>
                   
-           <FormularioRegister/>
-    
+          <View style={{ marginHorizontal:'auto'}}>
+          <TextInputController
+              controller={{
+                name: "username",
+                rules: {
+                  required: {
+                    value: true,
+                    message: "Nombre de usuario requerido",
+                  },
+               
+
+                },
+                control: control as any,
+              }}
+              style={styles.input}
+              placeholder="user name"
+              dense
+              textColor={palette.secondary}
+              autoCapitalize={"none"}
+              
+              
+              returnKeyType="next"
+              onSubmitEditing={() => setFocus("password")}
+              right={
+                <TextInput.Icon
+                  icon={() => (
+                    <Fontisto name="person" size={22} color="#c1c1c1" />
+                  )}
+                  color={(isTextInputFocused) => "#c1c1c1"}
+                />
+              }
+            />
+            <TextInputController
+              controller={{
+                name: "name",
+                rules: {
+                  required: {
+                    value: true,
+                    message: "Nombre requerido",
+                  },
+               
+
+                },
+                control: control as any,
+              }}
+              style={styles.input}
+              placeholder="Your name"
+              dense
+              textColor={palette.secondary}
+              autoCapitalize={"none"}
+              
+              
+              returnKeyType="next"
+              onSubmitEditing={() => setFocus("password")}
+              right={
+                <TextInput.Icon
+                  icon={() => (
+                    <Fontisto name="person" size={22} color="#c1c1c1" />
+                  )}
+                  color={(isTextInputFocused) => "#c1c1c1"}
+                />
+              }
+            />
+        <TextInputController
+              controller={{
+                name: "email",
+                rules: {
+                  required: {
+                    value: true,
+                    message: "Correo electrónico requerido",
+                  },
+                  validate: { validateEmail },
+
+                },
+                control: control as any,
+              }}
+              style={styles.input}
+              placeholder="Correo electr&oacute;nico"
+              dense
+              textColor={palette.secondary}
+              autoCapitalize={"none"}
+              keyboardType="email-address"
+              
+              returnKeyType="next"
+              onSubmitEditing={() => setFocus("password")}
+              right={
+                <TextInput.Icon
+                  icon={() => (
+                    <Fontisto name="email" size={22} color="#c1c1c1" />
+                  )}
+                  color={(isTextInputFocused) => "#c1c1c1"}
+                />
+              }
+            />
+            <TextInputController
+              controller={{
+                name: "password",
+                control: control as any,
+                rules: {
+                  required: { value: true, message: "Contraseña requerida" },
+                },
+              }}
+              style={styles.input}
+              placeholder="Contrase&ntilde;a"
+              dense
+              secureTextEntry={showPassword ? false : true}
+              returnKeyType="done"
+              onSubmitEditing={() => handleSubmit(onSubmit)()}
+              right={
+                <TextInput.Icon
+                  icon={() => (
+                    <Ionicons
+                      name={showPassword ? "eye-off-outline" : "eye-outline"}
+                      size={24}
+                      color={palette.icons}
+                    />
+                  )}
+                  color={(isTextInputFocused) => "#c1c1c1"}
+                  onPress={() => setShowPassword(!showPassword)}
+                />
+              }
+            />
+            </View>
+            <Button
+              style={[styles.btnLogIn]}
+              mode="contained"
+              buttonColor={palette.primary}
+              rippleColor={palette.datesFilter}
+              onPress={handleSubmit(onSubmit)}
+              textColor={palette.white}
+              loading={isSubmitting}
+              disabled={(isDirty && !isValid) || isSubmitting || isLoading}
+              labelStyle={{
+                fontSize: 15,
+                fontWeight: "700",
+              }}
+            >
+              {isSubmitting ? "Iniciando sesión" : "Registrarse"}
+            </Button>
           
-             <View style={loginStyles.btnConatiner}>
-               <TouchableOpacity activeOpacity={0.8} style={loginStyles.btn} >
-                   <Text style={loginStyles.btnText}>Registrarse</Text>
-               </TouchableOpacity>
-          </View>
+            
           <View style={loginStyles.newUserContainer}>
                 <Text>¿ Ya Tienes Cuenta ?
                 </Text>
@@ -81,3 +260,47 @@ export const RegisterScreen = ({navigation }:Props) => {
   )
 }
 
+
+const styles = StyleSheet.create({
+ 
+  
+  viewContainer: {
+    marginRight: 40,
+    marginLeft: 40,
+    marginTop: 20,
+    // flex: 1,
+    // backgroundColor: "#20a17c",
+  },
+
+  textLogIn: {
+    marginTop: 15,
+    fontWeight: "bold",
+    fontSize: 22,
+    alignSelf: "center",
+  },
+
+  formContainer: {
+    // flex: 1,
+    paddingVertical: 20,
+    alignItems: "center",
+    justifyContent: "center",
+    
+  },
+  input: {
+    width: 280,
+    height:35,
+    backgroundColor: palette.white,
+    borderColor: palette.icons,
+    borderRadius: 100,
+    borderWidth:2,
+    paddingLeft:20,
+    paddingVertical:5,
+    marginVertical:10,
+    
+  },
+  btnLogIn: {
+    marginTop: 20,
+    width: 240,
+    // height: 50,
+  },
+});

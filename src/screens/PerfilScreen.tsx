@@ -12,6 +12,10 @@ import { white } from 'react-native-paper/lib/typescript/styles/themes/v2/colors
 import Icon from 'react-native-paper/lib/typescript/components/Icon';
 import { Fontisto } from '@expo/vector-icons';
 import MySkeleton from '../components/atoms/skeletons/MySkeleton';
+import { LoadingPage } from '../components/containers/LoadingPage';
+import { Loading } from '../components/containers/Loading';
+import AvatarComponent from '../components/atoms/AvatarComponent';
+import { Avatar } from 'react-native-paper';
 
 
 type PerfilScreenProps = {
@@ -19,18 +23,8 @@ type PerfilScreenProps = {
 }
 
 export const PerfilScreen = ({navigation}:PerfilScreenProps) => {
-const [carga, setcarga] = useState(true)
 
- /* useEffect(() => {
-    const timer = setTimeout(()=>{
-      setcarga(true)
-    },1500)
-  
-    return () => {
-      clearTimeout(timer);
-      setcarga(false)
-    }
-  })*/
+
 
   const [logout, { isLoading }] = useLogoutMutation();
   const user = useAppSelector(selectCurrentUser);
@@ -38,14 +32,13 @@ const [carga, setcarga] = useState(true)
 const handelHomePress = () => {
   navigation.navigate('ProtectedScreen');
 }
- /*
-if(carga){
-  return <MySkeleton/>
-}*/
+ 
+if(isLoading){
+  return <Loading/>
+}
+
   return (
   
-    
-    
     <View>
      
        <FocusAwareStatusBar
@@ -61,23 +54,22 @@ if(carga){
         </View>
         <Image source={require('../assets/right-arrow.svg')} style={{width:20, height:20, borderRadius:100, tintColor:'white'}}/>
         </Pressable>
+      
        <View style={styles.avatarContainer}>
-        <Image source={require('../assets/images/default.jpeg')} style={{width:200, height:200, borderRadius:100}}/>
+       <Avatar.Icon size={200} icon="human" />
+       {/* <Image source={require('../assets/images/default.jpeg')} style={{width:200, height:200, borderRadius:100}}/>*/}
         <Text style={styles.username}>{user?.email}</Text>
         <Text style={styles.subTitle}>Propietario de negocio</Text>
       </View>
        </View>
-       <View>
+       <View style={{marginTop:60}}>
        <RenderItemNavList
         text="Cerrar Sesión"
         onPress={() => logout()}
         icon={"sign-out-alt"}
+        
       />
-      <RenderItemNavList
-        text="User"
-        onPress={() => console.log(user?.email)}
-        icon={"sign-out-alt"}
-      />
+    
        </View>
    </View>
   )

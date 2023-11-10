@@ -6,13 +6,16 @@ import { HomeNavigation } from './src/Navigator/HomeNavigation';
 import { useSelector } from 'react-redux';
 import { selectCurrentAuth } from './src/store/slices/sessionSlice';
 
+import { selectRegisterAuth } from './src/store/slices/registerSlice';
+
 export default function MainNavigatior() {
   const auth = useSelector(selectCurrentAuth);
+  //const registerAuth = useSelector(selectRegisterAuth)
   return (
     <NavigationContainer>
       
         {
-          (!auth) ?
+          (!auth ) ?
   <Navigator/>:
      <HomeNavigation/>
         }

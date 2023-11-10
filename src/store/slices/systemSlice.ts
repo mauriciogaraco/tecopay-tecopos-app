@@ -1,9 +1,11 @@
 import { createAction, createSlice } from "@reduxjs/toolkit";
-import { AuthToken } from "../../services/Interfaces";
+import { AuthToken, ResponseTokenRegister } from "../../services/Interfaces";
 import { authApi } from "../api/authApi";
+import { RootState } from "../root";
 
 interface InitialState {
   sessionTokens: AuthToken | null;
+
 }
 
 const initialState: InitialState = {
@@ -40,4 +42,5 @@ const slice = createSlice({
 
 export const { setSessionTokens } = slice.actions;
 
+export const SelectToken = (state:RootState) => state.system.sessionTokens
 export default slice.reducer;

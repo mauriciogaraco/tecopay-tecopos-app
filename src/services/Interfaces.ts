@@ -6,9 +6,15 @@ export interface User {
   id: string
 }
 
+
 export interface AuthToken {
   token: string;
   refresh_token: string;
+}
+export interface ResponseTokenRegister{
+  user: User
+token: AuthToken,
+
 }
 
 export interface PublicConfigs {

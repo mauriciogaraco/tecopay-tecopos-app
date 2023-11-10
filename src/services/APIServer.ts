@@ -7,7 +7,7 @@ import { AuthToken } from "./Interfaces";
 import { api_configs } from "../config/system_config";
 import { closeSession, setSessionTokens } from "../store/slices/systemSlice";
 
-const no_authentication = ["/identity/login", "/identity/refresh-token"];
+const no_authentication = ["/identity/login", "/identity/refresh-token", "identity/user/register"];
 
 //const no_include_business = ["/administration/my-branches"];
 
@@ -30,16 +30,16 @@ axiosApiInstance.interceptors.request.use(
     const session = store.getState().system.sessionTokens;
     let base_url = api_configs.BASE_URL;
 
-    console.log("base_url", base_url);
-    console.log("session (token) request interceptor", session);
+ //   console.log("base_url", base_url);
+   // console.log("session (token) request interceptor", session);
 
     const rute =
       config.url?.split(`${base_url}${api_configs.BASE_API_URL}`)[1] ?? "";
 
-    console.log("rute", rute);
+  //  console.log("rute", rute);
     if (session !== null && !no_authentication.includes(rute)) {
-      console.log("auth token must be added");
-      console.log("session?.token", session?.token);
+   //   console.log("auth token must be added");
+   //   console.log("session?.token", session?.token);
       config.headers = {
         ...config.headers,
         Authorization: `Bearer ${session?.token}`,
@@ -85,7 +85,7 @@ axiosApiInstance.interceptors.response.use(
                 refresh_token: response.data.refresh_token,
               };
 
-              console.log("new_session", new_session);
+              
               store.dispatch(setSessionTokens(new_session));
 
               axiosApiInstance.defaults.headers.common["Authorization"] =
@@ -94,7 +94,7 @@ axiosApiInstance.interceptors.response.use(
             })
             // Reset all de store data when token refresh fails
             .catch(async (error) => {
-              console.log("error post ===> ", JSON.stringify(error));
+             // console.log("error post ===> ", JSON.stringify(error));
               store.dispatch(closeSession());
               return Promise.reject(error);
             });

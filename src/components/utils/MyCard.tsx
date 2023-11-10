@@ -8,19 +8,19 @@ import { StackScreenProps } from '@react-navigation/stack';
 const width = Layout.window.width;
 type CardProps = {
   color: string;
-  number: number;
+  code: string;
   onPress?: () => void;
-  amount:number;
-  vence?: string;
+  minAmountWithoutConfirmation:string;
+  vence?: string
   entity: string;
   logo?:any
 
 };
  export interface cards {
   color: string;
-  number: number;
+code: string;
   onPress?: () => void;
-  amount:number;
+  minAmountWithoutConfirmation:string;
   vence: string;
   entity: string;
   logo?:any
@@ -28,7 +28,7 @@ type CardProps = {
   
  }
 
- export const MyCard = ({color, number, onPress, amount , vence, entity, logo}:CardProps) =>{
+ export const MyCard = ({color, code, onPress, minAmountWithoutConfirmation , vence, entity, logo}:CardProps) =>{
 
   return(
     <View style={stylesCard.container}>
@@ -44,11 +44,11 @@ type CardProps = {
      <Image source={logo} style={stylesCard.imagenLogo}/>
  </View>
 <View style={stylesCard.montoContainer}>
-   <Text style={stylesCard.textMonto}>{amount}</Text>
+   <Text style={stylesCard.textMonto}>{minAmountWithoutConfirmation}</Text>
 </View>
 <View style={stylesCard.detallesContainer}>
   <View style={stylesCard.fechaContainer}>
-     <Text style={stylesCard.detallesText}>{number}</Text>
+     <Text style={stylesCard.detallesText}>{code}</Text>
      <Text style={stylesCard.nombreEmpresa}>{entity}</Text>
   </View>
   <View>

@@ -4,22 +4,22 @@ import { MyCard, cards } from '../components/utils/MyCard';
 import { Pressable, Text } from 'react-native';
 import { View } from 'moti';
 import { useEffect, useState } from 'react';
-import { fetchCards } from '../store/api/cardApi';
+//import { fetchCards } from '../store/api/cardApi';
 import { User } from '../services/Interfaces';
-import { fetchUser } from '../store/api/userApi';
+import { fetchCards } from '../store/api/userApi';
 
 
 
 export const LoadUser = () => {
-  const [user, setUser] = useState<User[]>([]);
+  const [cards, setCards] = useState<cards[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const data = await fetchUser();
-        setUser(data);
+        const data = await fetchCards();
+        setCards(data);
         setLoading(false);
       } catch (error:any) {
         setError(error.message);
@@ -47,11 +47,11 @@ export const LoadUser = () => {
   }
 return (
   <View>
-      {user.map((user) => (
-        <View key={user.id} style={{marginVertical:29}}>
-          <Text>Number: {user.email}</Text>
+      {cards.map((card:cards) => (
+        <View key={card?.id} style={{marginVertical:29}}>
+          <Text>Number: {card?.code}</Text>
          
-          <Text>Bank Name: {user.name}</Text>
+          <Text>Bank Name: {card.minAmountWithoutConfirmation}</Text>
         </View>
       ))}
     </View>

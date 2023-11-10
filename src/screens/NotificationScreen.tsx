@@ -25,12 +25,21 @@ export const NotificationScreen = ( {navigation}: Props) => {
 <View>
   
     <ScrollView
-      style={stylesRegister.scrollViewContainer}
+      style={styles.scrollViewContainer}
       showsVerticalScrollIndicator={false}
     >
- 
-      <Text>Notificaciones</Text>
-         
+
+     <View style={{marginTop:50, alignItems:'center'}}>
+         <View style={styles.historial}>
+         <Text  style={{marginTop:10, fontSize:20, fontWeight:'600', textAlign:'center'}}>Necesita actualizacion</Text>
+         </View>
+         <View style={styles.historial}>
+         <Text  style={{marginTop:10, fontSize:20, fontWeight:'600',textAlign:'center' }}>Necesita actualizacion</Text>
+         </View>
+         <View style={styles.historial}>
+         <Text  style={{marginTop:10, fontSize:20, fontWeight:'600',textAlign:'center'}}>Transferencia Realizada Correctamente</Text>
+         </View>
+      </View>   
       
     </ScrollView>
     </View>
@@ -38,10 +47,19 @@ export const NotificationScreen = ( {navigation}: Props) => {
   )
 }
 
- export const stylesRegister = StyleSheet.create({
+ export const styles = StyleSheet.create({
   scrollViewContainer: {
     backgroundColor: "#fff",
-  }
+  },
+  historial:{
+    width:'96%',
+    height: 60,
+    
+    borderBottomWidth:2,
+    borderColor:'#969696',
+    justifyContent:'center',
+    marginHorizontal:4
+  },
 });
 
 

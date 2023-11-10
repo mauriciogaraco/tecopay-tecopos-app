@@ -1,23 +1,87 @@
-/*import axios from "axios";
+
+/*
+
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { cards } from '../../components/utils/MyCard';
+
+
+export const cardsApi = createApi({
+  reducerPath: 'cardsApi',
+  baseQuery: fetchBaseQuery({ baseUrl: 'http://localhost:3000' }),
+  tagTypes: ['Card'],
+  endpoints: (builder) => ({
+    getCard: builder.query<cards[], void>({
+      query: () => 
+      '/cards',
+      providesTags: ['Card'],
+    }),
+  }),
+});
+
+export const { useGetCardQuery } = cardsApi;/*
+ 
+interface Card {
+  code:number,
+  id:string
+}
+
+
+import {
+  Area,
+  AuthToken,
+  User,
+
+
+} from "../../services/Interfaces";
+import { RootState } from "../root";
+import {
+  EditUserDataInterface,
+  GlobalDataInterface,
+  LoginArgs,
+  MeasureInterface,
+} from "../intefaces";
 import { cards } from "../../components/utils/MyCard";
+import { apiPay } from "./apiPay";
 
-
-
-
-const fetchCards = async (): Promise<cards[]> => {
-  try {
-    const response = await axios.get<cards[]>('http://localhost:3000/cards');
-    return response.data;
+export const cardsApi = apiPay.injectEndpoints({
+  endpoints(build) {
+    return {
+     
+      getCard: build.query<Card,void>({
+        query: () => ({
+          url: `/card/all`,
+          method: "GET",
+        }),
+        providesTags: ["Card"],
+      }),
+   /*  getBusiness: build.query<Business, void>({
+        query: () => ({
+          url: `/administration/my-business`,
+          method: "GET",
+        }),
+        providesTags: ["Business"],
+      }),*/
+    /*  getBranches: build.query({
+        query: () => ({
+          url: `/administration/my-branches`,
+          method: "GET",
+        }),
+        providesTags: ["Branch"],
+      }),   */
+   /*
+      
     
-  } catch (error) {
-    throw new Error('Unable to fetch cards');
+    };
+  },
+  overrideExisting: true,
+});
 
-  }
-};
+export const {
+  
+  useGetCardQuery,
+ 
+} = cardsApi;
 
-export {  fetchCards };
-
-*/
 
 
 /*
@@ -25,7 +89,6 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { cards } from '../../components/utils/MyCard';
 
 // URL base de la API
-const baseUrl = 'http://localhost:3000';
 
 // Definición del API
 export const cardsApi = createApi({
@@ -46,14 +109,9 @@ export const cardsApi = createApi({
 });
 
 // Exportación del hook para utilizar en los componentes
-export const { useGetCardsQuery } = cardsApi;*/
+export const { useGetCardsQuery } = cardsApi;
 
-
-
-
-
-
-
+*/
 
 
 
@@ -65,8 +123,17 @@ export const { useGetCardsQuery } = cardsApi;*/
 
 /*
 
+
+interface Card {
+  code:number,
+  amount:number
+}
+
+ 
+
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
 import { MyCard, cards } from '../../components/utils/MyCard'
+import { Card } from 'react-native-paper'
 
 
 
@@ -78,9 +145,9 @@ export const cardsApi = createApi({
      baseUrl: 'https://localhost:3000'
      }),
   endpoints: (builder) => ({
-    getCards: builder.query<cards,void>({
+    getCards: builder.query<Card[],void>({
       query: () => `/cards`,
-    
+      
     }),
   }),
 })
