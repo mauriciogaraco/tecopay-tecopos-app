@@ -32,10 +32,10 @@ export const PerfilScreen = ({navigation}:PerfilScreenProps) => {
 const handelHomePress = () => {
   navigation.navigate('ProtectedScreen');
 }
-/*
+
 if(isLoading){
   return <Loading/>
-}*/
+}
 
   return (
   
