@@ -11,7 +11,7 @@ import FocusAwareStatusBar from '../components/atoms/FocusAwareStatusBar';
 import { white } from 'react-native-paper/lib/typescript/styles/themes/v2/colors';
 import Icon from 'react-native-paper/lib/typescript/components/Icon';
 import { Fontisto } from '@expo/vector-icons';
-import MySkeleton from '../components/atoms/skeletons/MySkeleton';
+
 import { LoadingPage } from '../components/containers/LoadingPage';
 import { Loading } from '../components/containers/Loading';
 import AvatarComponent from '../components/atoms/AvatarComponent';
@@ -32,10 +32,10 @@ export const PerfilScreen = ({navigation}:PerfilScreenProps) => {
 const handelHomePress = () => {
   navigation.navigate('ProtectedScreen');
 }
- 
+/*
 if(isLoading){
   return <Loading/>
-}
+}*/
 
   return (
   

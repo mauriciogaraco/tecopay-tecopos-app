@@ -37,8 +37,8 @@ export const ProtectedScreen = ({navigation}:ProtectedScreenProps,{message}:Prop
 
  const {data:User, isError,isLoading} = useGetUserQuery()
  //const [cards, setCards] = useState<cards[]>([]);
- const [loading, setLoading] = useState<boolean>(true);
- const [error, setError] = useState<string | null>(null);
+// const [loading, setLoading] = useState<boolean>(true);
+ //const [error, setError] = useState<string | null>(null);
 
 //const {data:cards,} = useGetCardQuery()
 

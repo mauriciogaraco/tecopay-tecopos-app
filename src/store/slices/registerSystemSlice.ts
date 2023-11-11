@@ -1,4 +1,4 @@
-import { createAction, createSlice } from "@reduxjs/toolkit";
+/*import { createAction, createSlice } from "@reduxjs/toolkit";
 import { AuthToken, ResponseTokenRegister } from "../../services/Interfaces";
 import { authApi } from "../api/authApi";
 import { RootState } from "../root";
@@ -47,3 +47,4 @@ export const { setRegisterTokens } = slice.actions;
 
 export const SelectToken = (state:RootState) => state.registerSystem.registerToken
 export default slice.reducer;
+*/

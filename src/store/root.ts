@@ -34,7 +34,7 @@ import { TypedUseSelectorHook, useDispatch, useSelector } from "react-redux";
 import CardSlices from "./slices/CardSlices";
 import { apiPay } from "./api/apiPay";
 import registerSlice from "./slices/registerSlice";
-import registerSystemSlice from "./slices/registerSystemSlice";
+//import registerSystemSlice from "./slices/registerSystemSlice";
 
 
 
@@ -54,7 +54,7 @@ const rootReducer = combineReducers({
   session: sessionSlice,
   cards:CardSlices,
   register:registerSlice,
-  registerSystem: registerSystemSlice,
+//  registerSystem: registerSystemSlice,
   //business: businessSlice,
  // opForm: operationFormSlice,
   //orderFilter: orderFilterSlice,

@@ -44,10 +44,11 @@ export const RegisterScreen = ({navigation }:Props) => {
       password: "",
     },
   });
+  
   const onSubmit = async (data: any) => {
     const registerData = { email: data.email, password: data.password, displayName: data.displayName, username: data.username };
     
-   
+
   try {
     await register(registerData)
     .unwrap()
@@ -65,10 +66,6 @@ export const RegisterScreen = ({navigation }:Props) => {
   const loginData = { email: data.email, password: data.password };
   await login(loginData)
  }
-   
-  
-      
-  
    
   };
 
