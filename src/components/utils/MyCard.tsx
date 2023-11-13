@@ -7,12 +7,12 @@ import { StackScreenProps } from '@react-navigation/stack';
  
 const width = Layout.window.width;
 type CardProps = {
-  color: string;
-  code: string;
+  color?: string;
+  code: number;
   onPress?: () => void;
-  minAmountWithoutConfirmation:string;
+  minAmountWithoutConfirmation?:string;
   vence?: string
-  entity: string;
+  entity?: string;
   logo?:any
 
 };
@@ -20,7 +20,7 @@ type CardProps = {
   color: string;
 code: string;
   onPress?: () => void;
-  minAmountWithoutConfirmation:string;
+  minAmountWithoutConfirmation?:string;
   vence: string;
   entity: string;
   logo?:any
@@ -54,7 +54,7 @@ code: string;
   <View>
    <Text style={{  color:'white',
          fontWeight:'bold',
-                       fontSize:18 }}>{vence}</Text>
+                       fontSize:14 }}>{vence}</Text>
   </View>
 </View>
 </Pressable>

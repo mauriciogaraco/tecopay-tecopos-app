@@ -1,28 +1,14 @@
 
-/*
-
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { cards } from '../../components/utils/MyCard';
-
-
-export const cardsApi = createApi({
-  reducerPath: 'cardsApi',
-  baseQuery: fetchBaseQuery({ baseUrl: 'http://localhost:3000' }),
-  tagTypes: ['Card'],
-  endpoints: (builder) => ({
-    getCard: builder.query<cards[], void>({
-      query: () => 
-      '/cards',
-      providesTags: ['Card'],
-    }),
-  }),
-});
-
-export const { useGetCardQuery } = cardsApi;/*
  
-interface Card {
+export interface Card {
   code:number,
+  minAmountWithoutConfirmation:string;
+  expiratedAt:string
   id:string
+}
+export interface DataOfCard {
+  currentPage:number,
+  items:Card[]
 }
 
 
@@ -47,7 +33,7 @@ export const cardsApi = apiPay.injectEndpoints({
   endpoints(build) {
     return {
      
-      getCard: build.query<Card,void>({
+      getCard: build.query<DataOfCard,void>({
         query: () => ({
           url: `/card/all`,
           method: "GET",
@@ -68,7 +54,7 @@ export const cardsApi = apiPay.injectEndpoints({
         }),
         providesTags: ["Branch"],
       }),   */
-   /*
+   
       
     
     };

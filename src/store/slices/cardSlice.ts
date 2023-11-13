@@ -2,58 +2,47 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 import { RootState } from '../root';
-import { MyCard } from '../../components/utils/MyCard';
+import { Card, cardsApi } from '../api/cardApi';
 
-const ROCKET_URL = 'https://apidevpay.tecopos.com/v1/card/all';
 
-export const fetchCards = createAsyncThunk('rockets/fetchRockets', async () => {
- try{
-  const response = await axios.get(ROCKET_URL);
-  return response.data;
- } 
- catch(error) {
-  console.log(error);
- }
-});
+
 
 interface cards {
-  cards:cards[], 
+
+  cards:Card[] | null, 
   status:'idle'| 'success' | 'loading' | 'failed',
   error:boolean
 }
 
 
 const initialState = {
-  cards: [],
+  cards: null,
   status: 'idle',
   error: false,
 };
 
-const rocketsSlice = createSlice({
+const cardSlice = createSlice({
   name: 'cards',
   initialState,
-  reducers: {},
+  reducers: {
+  
+  },
   extraReducers: (builder) => {
     builder
-      .addCase(fetchCards.pending, (state) => {
-        state.status = 'loading';
-      })
-      .addCase(fetchCards.fulfilled, (state, action) => {
-        state.status = 'success';
-        state.cards = action.payload;
-      })
-      .addCase(fetchCards.rejected, (state, action) => {
-        state.status = 'failed';
-        state.error = true
-      });
-  },
+     
+
+  }
+   
+   
+  
 });
+
 
 export const selectAllCards = (state: RootState) => state.cards.cards
 export const getCardsStatus = (state: RootState) => state.cards.status;
 export const getCardsError = (state: RootState) => state.cards.error;
 
-export default rocketsSlice.reducer;
+export default cardSlice.reducer
 
 
 
@@ -119,5 +108,4 @@ export const getCardError = (state:RootState) => state.cards.error
 
 
 export default cardsSlice.reducer
-
 */

@@ -5,13 +5,19 @@ import { stylesCard } from '../components/utils/MyCard'
 import { stylesRegister } from './LoginScreen'
 import { IconButton } from 'react-native-paper'
 import FocusAwareStatusBar from '../components/atoms/FocusAwareStatusBar';
-import { NavigationProp } from '@react-navigation/native';
+import { NavigationProp, RouteProp } from '@react-navigation/native';
+import { StackMenuProps } from '../Navigator/HomeNavigation';
 
 type DetallesScreenProps = {
-  navigation : NavigationProp<any>
+  navigation : NavigationProp<StackMenuProps,'DetallesCardScreen'>
+  route: RouteProp<StackMenuProps, 'DetallesCardScreen'>;
 }
 
-export const DetallesCardScreen = ({navigation}:DetallesScreenProps) => {
+
+
+export const DetallesCardScreen = ({navigation,route}:DetallesScreenProps, ) => {
+
+const {id, amount} = route.params
 
 const handelPressPay = () =>{
   navigation.navigate('PayScreen');
@@ -42,7 +48,7 @@ const handelPressSettings = () =>{
       
       <View style={styles.montoContainer} >
           <Image source={require('../assets/logo.png')} style={styles.logoPuntos}/>
-          <Text style={styles.textMonto}>2341.90</Text>
+          <Text style={styles.textMonto}>{amount}</Text>
         </View>
         <View style={styles.OpeContainer}>
 

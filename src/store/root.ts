@@ -31,9 +31,10 @@ import { api } from "./api/api";
 import { mediaApi } from "./api/mediaApi";
 import { configReducer } from "./slices/configSlice";
 import { TypedUseSelectorHook, useDispatch, useSelector } from "react-redux";
-import CardSlices from "./slices/CardSlices";
+//import CardSlices from "./slices/CardSlices";
 import { apiPay } from "./api/apiPay";
 import registerSlice from "./slices/registerSlice";
+import cardSlice from "./slices/cardSlice";
 //import registerSystemSlice from "./slices/registerSystemSlice";
 
 
@@ -52,7 +53,7 @@ const rootReducer = combineReducers({
  // products: productsSlice,
   //area: areaSlice,
   session: sessionSlice,
-  cards:CardSlices,
+  cards:cardSlice,
   register:registerSlice,
 //  registerSystem: registerSystemSlice,
   //business: businessSlice,

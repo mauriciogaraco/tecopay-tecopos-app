@@ -10,7 +10,22 @@ import { TransferScreen } from '../screens/TransferScree';
 import { SettingsScreen } from '../screens/SettingsScreen';
 import { RecieveScreen } from '../screens/RecieveScreen';
 
-const Stack = createStackNavigator();
+export type StackMenuProps = {
+  ProtectedScreen:undefined,
+  NotificationScreen:undefined,
+  PerfilScreen:undefined,
+
+  DetallesCardScreen: {id?: string, amount:string},
+
+  PayScreen:undefined,
+  TransferScreen:undefined,
+  RecieveScreen:undefined,
+  SettingsScreen:undefined
+  
+} 
+
+const Stack = createStackNavigator<StackMenuProps>();
+
 
 export const HomeNavigation = () => {
   return (

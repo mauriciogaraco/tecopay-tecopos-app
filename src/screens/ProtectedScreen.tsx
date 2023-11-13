@@ -1,32 +1,27 @@
 import React, { useEffect, useState } from 'react'
-import { Text, View, Button ,Pressable, Image, StyleSheet , ScrollView} from 'react-native'
+import { Text, View, Button ,Pressable, Image, StyleSheet , ScrollView, TouchableOpacity} from 'react-native'
 import FocusAwareStatusBar from '../components/atoms/FocusAwareStatusBar'
-import { StackScreenProps } from '@react-navigation/stack'
+
 
 import { stylesRegister } from './LoginScreen'
 import { NavigationProp } from '@react-navigation/native';
-import { useAppSelector } from '../store/hooks'
-import { selectCurrentUser } from '../store/slices/sessionSlice'
-import { LoadCard } from './LoadCards'
-//import { useGetCardsQuery } from '../store/api/cardApi'
+
+
 import { useGetUserQuery,} from '../store/api/authApi'
-import { LoadUser } from './LoadUser'
-import {  setSessionTokens } from '../store/slices/systemSlice'
 
-import { MyCard, cards } from '../components/utils/MyCard'
-
-import { Loading } from '../components/containers/Loading'
 import DispatchDetailsSkeleton from '../components/atoms/skeletons/MySkeleton'
 import { ErrorPage } from '../components/containers/ErrorPage'
 import { MessageError } from '../components/containers/MessageError'
 import { Avatar } from 'react-native-paper'
-//import { useGetCardQuery } from '../store/api/cardApi'
-//import { useGetCardQuery } from '../store/api/cardApi'
+import { useGetCardQuery } from '../store/api/cardApi'
+import { selectAllCards } from '../store/slices/cardSlice'
+import { MyCard } from '../components/utils/MyCard';
+import { StackMenuProps } from '../Navigator/HomeNavigation';
 
 
 
 type ProtectedScreenProps = {
-  navigation : NavigationProp<any>
+  navigation : NavigationProp<StackMenuProps>
 }
 interface Props {
   message?: string | boolean;
@@ -35,26 +30,45 @@ interface Props {
 
 export const ProtectedScreen = ({navigation}:ProtectedScreenProps,{message}:Props) =>  {
 
- const {data:User, isError,isLoading} = useGetUserQuery()
+ const {data:User,isLoading} = useGetUserQuery()
+// const {data:data  } = useGetCardQuery()
  //const [cards, setCards] = useState<cards[]>([]);
 // const [loading, setLoading] = useState<boolean>(true);
  //const [error, setError] = useState<string | null>(null);
 
-//const {data:cards,} = useGetCardQuery()
+const {data:data ,isError,isSuccess} = useGetCardQuery()
 
  
   const handleProfilePress = () => {
     navigation.navigate('PerfilScreen');
   };
+
+  const handlePress = () => {
+console.log('DAY QUE SE RETORNA ');
+console.log(data?.items)
+
+
+  };/*
+  const handleCardClick = (cardId: string) => {
+    // Navegar a la pantalla de detalles al hacer clic en una tarjeta
+    navigation.navigate('DetallesCardCreen', {
+      cardId: data?.items.i,
+    });
+  };*/
+
   const handleNotifPress = () => {
     navigation.navigate('NotificationScreen');
-  };
+  };/*
   const handleDetallesfPress = () => {
     navigation.navigate('DetallesCardScreen');
   };
- if(isLoading){
-  return <DispatchDetailsSkeleton/>
+ if(isError) {
+ <Text>Se jodio</Text>
  }
+ /*
+if(isLoading) {
+  return <DispatchDetailsSkeleton/>
+}*/
 
   return (
     <View >
@@ -76,7 +90,7 @@ export const ProtectedScreen = ({navigation}:ProtectedScreenProps,{message}:Prop
         <View style={styles.nombreContaine}>
         <Text style={styles.bienvenido}>¡Bienvenido!!!</Text>
         
-        <Text style={styles.userName}> {User?.email}</Text>
+        <Text style={styles.userName}> {User?.email} i : {User?.id}</Text>
        
         </View>
         <View>
@@ -91,19 +105,39 @@ export const ProtectedScreen = ({navigation}:ProtectedScreenProps,{message}:Prop
          
         </View>
         <View>
-       
-         
-         <MyCard onPress={handleDetallesfPress} 
-            color="#E05E28" code="1234 5678 9101 1121" minAmountWithoutConfirmation='3434.11'
-             entity='TecoPos' vence='11/25' logo={require('../assets/images/icon.png')}/>
-       {/*
-            cards?.map(card =>(
-              <View>
-              <Text>card:{card.minAmountWithoutConfirmation}</Text>
-              <Text>card:{card.code}</Text>
-              </View>
-            ))
-            */ }
+      
+             {
+              data?.items?.map(card =>(
+            
+                <MyCard key={card.id} code={card.code} color='#be0f0f' 
+                minAmountWithoutConfirmation={card.minAmountWithoutConfirmation}
+                 vence={card.expiratedAt} 
+                 onPress={()=> navigation.navigate('DetallesCardScreen',{
+                  id:card.id,
+                  amount:card.minAmountWithoutConfirmation
+                 })}
+                 />
+              ))
+              }
+              {/*<View>
+      {data?.items.map((card) => (
+        <TouchableOpacity key={card.id} onPress={() => navigation.navigate('DetallesCardScreen',{
+          id:card.id,
+          amount:card.minAmountWithoutConfirmation
+        })}
+
+         style={{backgroundColor:'#E05E28', marginVertical:20}}>
+          <View>
+            <Text>ID: {card.id}</Text>
+            <Text>Number: {card.code}</Text>
+            <Text>Bank Name: {card.minAmountWithoutConfirmation}</Text>
+          </View>
+        </TouchableOpacity>
+      ))}
+      </View>*/}
+                   <MyCard 
+           color="#33B5D3" code={23899789039} minAmountWithoutConfirmation='3434.11'
+  entity='Gelato' vence='11/25' logo={require('../assets/images/icon.png')}/> 
           {/* <MyCard onPress={handleDetallesfPress} 
             color="#E05E28" number="1234 5678 9101 1121" monto='3434.11'
              entidad='TecoPos' vence='11/25' logo={require('../assets/images/icon.png')}/>

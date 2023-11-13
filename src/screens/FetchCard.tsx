@@ -1,6 +1,6 @@
 
 
-
+/*
 
 import React, { useEffect } from 'react';
 import { View, Text ,Pressable } from 'react-native';
@@ -9,8 +9,8 @@ import {
   selectAllCards,
   getCardsStatus,
   getCardsError,
-  fetchCards,
-} from '../store/slices/CardSlices';
+
+} from '../store/slices/cardSlice';
 import { useAppSelector,useAppDispatch, } from '../store/hooks';
 import { MyCard } from '../components/utils/MyCard';
 
@@ -40,12 +40,12 @@ try {
         <MyCard key={data.id} color={data.color} number={data.number} onPress={function (): void {
 
         } } monto={data.monto} vence={data.vence} entidad={data.entidad} logo={data.logo} />
-    */} /* <View key={data.id}>
+     /* <View key={data.id}>
         <Text>{data.rocket_name}</Text>
         <Text>{data.description}</Text>
         <View style={{ borderBottomWidth: 1, borderBottomColor: 'gray' }} />
       </View>
-    ));*/
+    ));
     <Text>Cargo</Text>
   }
    else if (cardsStatus === 'failed') {
@@ -68,4 +68,4 @@ try {
    
   );
 };
-
+*/

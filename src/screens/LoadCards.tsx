@@ -1,14 +1,14 @@
 
 
 
-
+/*
 import { useAppSelector,useAppDispatch, } from '../store/hooks';
 import { MyCard, cards } from '../components/utils/MyCard';
 //import { useGetCardsQuery } from '../store/api/cardApi';
 import { Pressable, Text } from 'react-native';
 import { View } from 'moti';
 import { useEffect, useState } from 'react';
-import { fetchCards} from '../store/api/cardApi';
+//import { fetchCards} from '../store/api/cardApi';
 
 
 
@@ -41,7 +41,7 @@ export const LoadCard = () => {
       ))}
     </View>
   );
-};*/
+};
   const [cards, setCards] = useState<cards[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -85,8 +85,8 @@ return (
           <Text>Bank Name: {card.minAmountWithoutConfirmation}</Text>
         </View>
       ))}
-    </View>
-
+    </View>*/
+/*
 ) }
       /*
 import { View ,Text} from "react-native";

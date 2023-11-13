@@ -17,7 +17,7 @@ import {
   MeasureInterface,
   RegisterArgs,
 } from "../intefaces";
-import { setRegisterTokens } from "../slices/registerSystemSlice";
+//import { setRegisterTokens } from "../slices/registerSystemSlice";
 
 export const authApi = api.injectEndpoints({
   endpoints(build) {
@@ -59,7 +59,7 @@ console.log('error login', error)         ;
             if (authToken.data) {
               const tokens = authToken.data as ResponseTokenRegister ;
               console.log('tokens (login before dispatch)', tokens)
-              dispatch(setRegisterTokens(tokens.token));
+              dispatch(setSessionTokens(tokens));
               return { data: true };
             }
             return { error: authToken.error };
