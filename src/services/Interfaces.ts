@@ -2,8 +2,10 @@
 
 export interface User {
   email:string
-  name:string
   id: string
+  username:string
+  displayName: string,
+    avatar: null | any
 }
 
 
@@ -13,7 +15,7 @@ export interface AuthToken {
 }
 export interface ResponseTokenRegister{
   user: User
-token: AuthToken,
+jwt: AuthToken,
 
 }
 

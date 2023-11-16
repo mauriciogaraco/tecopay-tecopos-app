@@ -32,7 +32,7 @@ axiosApiInstance.interceptors.request.use(
     let base_url = apiPay_configs.BASE_URL;
 
     const rute =
-      config.url?.split(`${base_url}${apiPay_configs.BASE_API_URL}`)[1] ?? "";
+      config.url?.split(`${base_url}`)[1] ?? "";
 
 
     if (session !== null && !no_authentication.includes(rute)) {
@@ -73,7 +73,7 @@ axiosApiInstance.interceptors.response.use(
         try {
           await axios
             .post(
-              `${base_url}${apiPay_configs.BASE_API_URL}/identity/refresh-token`,
+              `${base_url}/identity/refresh-token`,
               { refresh_token }
             )
             .then(async (response: AxiosResponse) => {
@@ -112,7 +112,7 @@ const get = async (path: string): Promise<AxiosResponse<object>> => {
   }
 
   const request = {
-    url: `${base_url}${apiPay_configs.BASE_API_URL}${path}`,
+    url: `${base_url}${path}`,
     method: "GET",
   };
 
@@ -131,7 +131,7 @@ const post = async (
   }
 
   const request = {
-    url: `${base_url}${apiPay_configs.BASE_API_URL}${path}`,
+    url: `${base_url}${path}`,
     method: "POST",
   };
 
@@ -150,7 +150,7 @@ const put = async (
   }
 
   const request = {
-    url: `${base_url}${apiPay_configs.BASE_API_URL}${path}`,
+    url: `${base_url}${path}`,
     method: "PUT",
   };
 
@@ -169,7 +169,7 @@ const patch = async (
   }
 
   const request = {
-    url: `${base_url}${apiPay_configs.BASE_API_URL}${path}`,
+    url: `${base_url}${path}`,
     method: "PATCH",
   };
 
@@ -188,7 +188,7 @@ const deleteAPI = async (
   }
 
   const request = {
-    url: `${base_url}${apiPay_configs.BASE_API_URL}${path}`,
+    url: `${base_url}${path}`,
     method: "DELETE",
   };
 

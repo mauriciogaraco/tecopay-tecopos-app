@@ -58,8 +58,8 @@ console.log('error login', error)         ;
             console.log('authToken', authToken)
             if (authToken.data) {
               const tokens = authToken.data as ResponseTokenRegister ;
-              console.log('tokens (login before dispatch)', tokens)
-              dispatch(setSessionTokens(tokens));
+              console.log('tokens (login before dispatch)', tokens.jwt)
+              dispatch(setSessionTokens(tokens.jwt));
               return { data: true };
             }
             return { error: authToken.error };
@@ -104,82 +104,7 @@ console.log('error login', error)         ;
         queryFn: () => ({ data: null })
        
       }) ,
-      /* 
-      loadBusinessData: build.query<Partial<GlobalDataInterface>, void>({
-        async queryFn(arg, { getState }, extraOptions, baseQuery) {
-          const state = getState() as RootState;
-          const branch = state.business.currentBranch;
-          return await Promise.all([
-            baseQuery({
-              url: `/security/user`,
-              method: "GET",
-            }),
-            baseQuery({
-              url: `/administration/my-business`,
-              method: "GET",
-            }),
-            baseQuery({
-              url: `/administration/my-branches`,
-              method: "GET",
-            }),
-            baseQuery({
-              url: `/administration/area?isActive=true&all_data=true`,
-              method: "GET",
-            }),
-            baseQuery({
-              url: `/administration/productcategory`,
-              method: "GET",
-            }),
-            baseQuery({
-              url: `/administration/salescategory`,
-              method: "GET",
-            }),
-            baseQuery({
-              url: `/administration/measures`,
-              method: "GET",
-            }),
-            baseQuery({
-              url: `/sales/statusorder`,
-              method: "GET",
-            }),
-          ])
-            .then((res) => {
-              if (branch) {
-                return {
-                  data: {
-                    // user: res[0]?.data as User,
-                    business: res[1]?.data as Business,
-                    // branches: res[2]?.data as Branch[],
-                    areas: res[3]?.data as PaginatedResponse<Area>,
-                    productCategory: res[4]
-                      ?.data as PaginatedResponse<ProductCategory>,
-                    salesCategory: res[5]
-                      ?.data as PaginatedResponse<SalesCategory>,
-                    measures: res[6]?.data as Array<MeasureInterface>,
-                    orderStatus: res[7]?.data as Array<any>,
-                  },
-                };
-              } else {
-                return {
-                  data: {
-                    user: res[0]?.data as User,
-                    business: res[1]?.data as Business,
-                    branches: res[2]?.data as Branch[],
-                    areas: res[3]?.data as PaginatedResponse<Area>,
-                    productCategory: res[4]
-                      ?.data as PaginatedResponse<ProductCategory>,
-                    salesCategory: res[5]
-                      ?.data as PaginatedResponse<SalesCategory>,
-                    measures: res[6]?.data as Array<MeasureInterface>,
-                    orderStatus: res[7]?.data as Array<any>,
-                  },
-                };
-              }
-            })
-            .catch((err) => ({ error: err }));
-        },
-        providesTags: ["Session"],
-      }), */
+   
       getUser: build.query<User,void>({
         query: () => ({
           url: `/identity/user`,
@@ -187,20 +112,7 @@ console.log('error login', error)         ;
         }),
         providesTags: ["User"],
       }),
-    /*  getBusiness: build.query<Business, void>({
-        query: () => ({
-          url: `/administration/my-business`,
-          method: "GET",
-        }),
-        providesTags: ["Business"],
-      }),*/
-     /* getBranches: build.query({
-        query: () => ({
-          url: `/administration/my-branches`,
-          method: "GET",
-        }),
-        providesTags: ["Branch"],
-      }),    */
+ 
       refreshToken: build.mutation({
         query: (token) => ({
           url: `/identity/refresh-token`,

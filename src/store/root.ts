@@ -55,7 +55,7 @@ const rootReducer = combineReducers({
   session: sessionSlice,
   cards:cardSlice,
   register:registerSlice,
-//  registerSystem: registerSystemSlice,
+
   //business: businessSlice,
  // opForm: operationFormSlice,
   //orderFilter: orderFilterSlice,

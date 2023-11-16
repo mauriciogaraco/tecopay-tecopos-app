@@ -1,7 +1,10 @@
-import React, { useEffect, useState } from 'react'
-import { Text, View, Button ,Pressable, Image, StyleSheet , ScrollView, TouchableOpacity} from 'react-native'
+
+import { Text, View, Button ,Pressable,
+   Image, StyleSheet , ScrollView, ToastAndroid, } from 'react-native'
+
 import FocusAwareStatusBar from '../components/atoms/FocusAwareStatusBar'
 
+//import { RootSiblingParent } from 'react-native-root-siblings'
 
 import { stylesRegister } from './LoginScreen'
 import { NavigationProp } from '@react-navigation/native';
@@ -17,6 +20,11 @@ import { useGetCardQuery } from '../store/api/cardApi'
 import { selectAllCards } from '../store/slices/cardSlice'
 import { MyCard } from '../components/utils/MyCard';
 import { StackMenuProps } from '../Navigator/HomeNavigation';
+import { PlaceHolderCard } from '../components/utils/PlaceHolderCard';
+import { Skeleton } from 'moti/skeleton';
+import Toast from 'react-native-toast-message';
+
+
 
 
 
@@ -31,7 +39,7 @@ interface Props {
 export const ProtectedScreen = ({navigation}:ProtectedScreenProps,{message}:Props) =>  {
 
  const {data:User,isLoading} = useGetUserQuery()
-// const {data:data  } = useGetCardQuery()
+
  //const [cards, setCards] = useState<cards[]>([]);
 // const [loading, setLoading] = useState<boolean>(true);
  //const [error, setError] = useState<string | null>(null);
@@ -43,19 +51,22 @@ const {data:data ,isError,isSuccess} = useGetCardQuery()
     navigation.navigate('PerfilScreen');
   };
 
-  const handlePress = () => {
-console.log('DAY QUE SE RETORNA ');
-console.log(data?.items)
-
-
-  };/*
+/*
   const handleCardClick = (cardId: string) => {
     // Navegar a la pantalla de detalles al hacer clic en una tarjeta
     navigation.navigate('DetallesCardCreen', {
       cardId: data?.items.i,
     });
   };*/
+const ToastPress = () => {
+console.log('Exito');
+Toast.show({
+  type: 'success',
+  text1: 'Hello',
+  text2: 'This is some something 👋'
+});
 
+}
   const handleNotifPress = () => {
     navigation.navigate('NotificationScreen');
   };/*
@@ -65,10 +76,16 @@ console.log(data?.items)
  if(isError) {
  <Text>Se jodio</Text>
  }
- /*
+ */
 if(isLoading) {
-  return <DispatchDetailsSkeleton/>
-}*/
+  
+return <Text>...LOADING</Text>
+} 
+/*
+const userCard =data?.items.filter((card)=>
+card.id === User?.id
+);
+*/
 
   return (
     <View >
@@ -85,12 +102,15 @@ if(isLoading) {
         <Pressable style={styles.btnPerfil} onPress={ handleProfilePress}>
            {/* <Image  source={require('../assets/Screenshot_2023-07-15-10-32-16-115_com.facebook.lite.jpg')} 
             style={styles.perfil}  />*/}
-            <Avatar.Icon size={50} icon="human" />
+            {(!User?.avatar) ?
+            <Text style={{fontWeight:'bold', fontSize:34, color:'#fff',textAlign:'center', justifyContent:'center'}}>
+           { User?.username.charAt(0).toUpperCase() }
+           </Text> : User.avatar}
         </Pressable>
         <View style={styles.nombreContaine}>
         <Text style={styles.bienvenido}>¡Bienvenido!!!</Text>
         
-        <Text style={styles.userName}> {User?.email} i : {User?.id}</Text>
+        <Text style={styles.userName}> {User?.username} i : {User?.id} </Text>
        
         </View>
         <View>
@@ -105,10 +125,30 @@ if(isLoading) {
          
         </View>
         <View>
-      
+          {   /*
+           ( userCard?.length === 0) ? <PlaceHolderCard/> :
+           userCard?.map(card =>
+            <MyCard key={card.id} code={card.code} color='#be0f0f' 
+                minAmountWithoutConfirmation={card.minAmountWithoutConfirmation}
+                 vence={card.expiratedAt} 
+                 onPress={()=> navigation.navigate('DetallesCardScreen',{
+                  id:card.id,
+                  amount:card.minAmountWithoutConfirmation
+                 })}
+                 />
+         
+            ) 
+                */ }
+           <MyCard onPress={()=> navigation.navigate('DetallesCardScreen',{
+            id: '2',
+            amount:"5"
+           })}  
+           color="#33B5D3" code={2356092591012533} minAmountWithoutConfirmation='3434.11'
+  entity='Gelato' vence='11/25' logo={require('../assets/images/icon.png')}/> 
              {
+             
               data?.items?.map(card =>(
-            
+                <>
                 <MyCard key={card.id} code={card.code} color='#be0f0f' 
                 minAmountWithoutConfirmation={card.minAmountWithoutConfirmation}
                  vence={card.expiratedAt} 
@@ -117,8 +157,10 @@ if(isLoading) {
                   amount:card.minAmountWithoutConfirmation
                  })}
                  />
+                 </>
               ))
-              }
+
+                }
               {/*<View>
       {data?.items.map((card) => (
         <TouchableOpacity key={card.id} onPress={() => navigation.navigate('DetallesCardScreen',{
@@ -135,9 +177,9 @@ if(isLoading) {
         </TouchableOpacity>
       ))}
       </View>*/}
-                   <MyCard 
+               { /*   <MyCard 
            color="#33B5D3" code={23899789039} minAmountWithoutConfirmation='3434.11'
-  entity='Gelato' vence='11/25' logo={require('../assets/images/icon.png')}/> 
+  entity='Gelato' vence='11/25' logo={require('../assets/images/icon.png')}/> */}
           {/* <MyCard onPress={handleDetallesfPress} 
             color="#E05E28" number="1234 5678 9101 1121" monto='3434.11'
              entidad='TecoPos' vence='11/25' logo={require('../assets/images/icon.png')}/>
@@ -146,10 +188,11 @@ if(isLoading) {
            number="1234 5678 9101 1121" monto='3434.11'
             entidad='Aceña' vence='11/25' logo={require('../assets/images/aceñaLogo.jpeg')}/>
            
-           <MyCard onPress={handleDetallesfPress}  
-           color="#33B5D3" number="2356 0925 9101 2533" monto='3434.11'
-  entidad='Gelato' vence='11/25' logo={require('../assets/images/icon.png')}/> */}
+          */}
+         <View>
         
+    
+        </View>
         </View>
         </ScrollView>
     </View>
@@ -176,17 +219,19 @@ const styles = StyleSheet.create({
  shadowOffset:{width:12, height:12}
  },
  btnPerfil :{
-  padding:10,
+  padding:2,
   borderRadius:100,
   width:50,
   alignItems:'center',
   justifyContent:'center',
+  backgroundColor:'#33B5D3',
   height:50,
   shadowColor:'#000',
   shadowOpacity:0.25,
   shadowRadius: 16.00,
   elevation:24,
-  shadowOffset:{width:12, height:12}
+  shadowOffset:{width:12, height:12},
+
  },
  perfil:{
   width:50, height:50, borderRadius:100

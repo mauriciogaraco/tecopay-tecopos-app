@@ -3,12 +3,8 @@ import { User } from "../../services/Interfaces";
 
 
 export interface LoginDataInterface {
-
-
   user: User;
-
 }
-
 
 
 export interface GlobalDataInterface {

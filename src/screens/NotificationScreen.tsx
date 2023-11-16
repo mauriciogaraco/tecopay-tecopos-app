@@ -9,6 +9,7 @@ import { palette } from '../theme/colors';
 //import TextInputController from '../components/atoms/formControls/TextInputController';
 import FocusAwareStatusBar from '../components/atoms/FocusAwareStatusBar';
 import Formulario from '../components/utils/Formulario'
+import { ToastMessage } from '../components/ToastMessge';
 
 
 interface Props extends StackScreenProps<any,any>{
@@ -39,6 +40,7 @@ export const NotificationScreen = ( {navigation}: Props) => {
          <View style={styles.historial}>
          <Text  style={{marginTop:10, fontSize:20, fontWeight:'600',textAlign:'center'}}>Transferencia Realizada Correctamente</Text>
          </View>
+         
       </View>   
       
     </ScrollView>

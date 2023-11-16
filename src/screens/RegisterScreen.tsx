@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Button, TextInput } from 'react-native-paper';
-import { Text, View,KeyboardAvoidingView,TouchableOpacity ,Platform,Image, ScrollView, StyleSheet} from 'react-native'
+import { Text, View,KeyboardAvoidingView,TouchableOpacity ,Platform,Image, ScrollView, StyleSheet, ToastAndroid} from 'react-native'
 import { Background } from '../components/Background'
 import { TecoLogo } from '../components/TecoLogo'
 import { loginStyles } from '../theme/loginTheme';
@@ -18,8 +18,9 @@ import { useForm } from 'react-hook-form';
 import { Fontisto, Ionicons } from '@expo/vector-icons';
 import TextInputController from '../components/atoms/formControls/TextInputController';
 import { validateEmail } from '../utils/validation';
-import { useLoginMutation,} from '../store/api/authApi';
-import { useRegisterMutation } from '../store/api/registerApi';
+import { useLoginMutation, useRefreshTokenMutation,} from '../store/api/authApi';
+import { useRegisterMutation } from '../store/api/authApi';
+import { AxiosError } from 'axios';
 
 interface Props extends StackScreenProps <any,any>{
 
@@ -29,7 +30,9 @@ interface Props extends StackScreenProps <any,any>{
 export const RegisterScreen = ({navigation }:Props) => {
   const [showPassword, setShowPassword] = useState(false);
   const [register, { isLoading }] = useRegisterMutation();
+  const [refresh, {isError}] = useRefreshTokenMutation()
   const [login, ] = useLoginMutation();
+  const [ErrorRegister, setErrorRegister] = useState(false);
 
   const {
     handleSubmit,
@@ -38,7 +41,7 @@ export const RegisterScreen = ({navigation }:Props) => {
     formState: { isSubmitting, isValid, isDirty },
   } = useForm({
     defaultValues: {
-      name:"",
+      displayName:"",
       username:'',
       email: "",
       password: "",
@@ -46,29 +49,27 @@ export const RegisterScreen = ({navigation }:Props) => {
   });
   
   const onSubmit = async (data: any) => {
-    const registerData = { email: data.email, password: data.password, displayName: data.displayName, username: data.username };
-    
-
-  try {
-    await register(registerData)
-    .unwrap()
-    .catch((res:any) => {
-      Toast.show({
-        type: "error",
-        text1: "Error",
-        text2: res?.data,
-        position: "top",
-        topOffset: 9,
+    const registerData = {  displayName: data.displayName, username: data.username,email: data.email, password: data.password, };
+      
+      await register(registerData)
+      .unwrap()
+      .catch((res:any) => {
+        setErrorRegister(true)
+         /*ToastAndroid.showWithGravity(
+          `${res?.data}`,
+          ToastAndroid.SHORT,
+          ToastAndroid.CENTER
+        );*/
+        Toast.show({
+          type: 'success',
+          text1: `${res.data}`,
+          text2: 'This is some something '
+        });
+        
       });
-    });
-  }
- finally {
-  const loginData = { email: data.email, password: data.password };
-  await login(loginData)
- }
-   
+  
   };
-
+  
   
     const width = Layout.window.width;
 
@@ -134,7 +135,7 @@ export const RegisterScreen = ({navigation }:Props) => {
             />
             <TextInputController
               controller={{
-                name: "name",
+                name: "displayName",
                 rules: {
                   required: {
                     value: true,

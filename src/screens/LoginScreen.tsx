@@ -2,7 +2,7 @@ import React ,{useContext, useState} from 'react'
 import { Fontisto, Ionicons } from "@expo/vector-icons";
 
 import { View, TouchableOpacity, Text, KeyboardAvoidingView, Platform, 
-  ScrollView, StyleSheet, Image,} from 'react-native'
+  ScrollView, StyleSheet, Image, ToastAndroid,} from 'react-native'
   import { TextInput, Button } from "react-native-paper";
 import { TecoLogo } from '../components/TecoLogo'
 import { loginStyles } from '../theme/loginTheme'
@@ -46,18 +46,20 @@ export const LoginScreen = ( {navigation}: Props) => {
   });
   const onSubmit = async (data: any) => {
     const loginData = { email: data.email, password: data.password };
-     const Email = { email : data.email};
-    console.log(Email);
-    await login(loginData)
-    
+     
+      await login(loginData)
       .unwrap()
       .catch((res) => {
+      {/*  ToastAndroid.showWithGravity(
+          `${res?.data}`,
+          ToastAndroid.SHORT,
+          ToastAndroid.CENTER
+        );
+        */}
         Toast.show({
-          type: "error",
-          text1: "Error",
-          text2: res?.data,
-          position: "top",
-          topOffset: 9,
+          type: 'success',
+          text1: 'Hello',
+          text2: 'This is some something '
         });
       });
   };

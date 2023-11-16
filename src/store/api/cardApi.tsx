@@ -5,6 +5,7 @@ export interface Card {
   minAmountWithoutConfirmation:string;
   expiratedAt:string
   id:string
+  holderId?:string
 }
 export interface DataOfCard {
   currentPage:number,
@@ -35,27 +36,12 @@ export const cardsApi = apiPay.injectEndpoints({
      
       getCard: build.query<DataOfCard,void>({
         query: () => ({
-          url: `/card/all`,
+          url: `/card`,
           method: "GET",
         }),
         providesTags: ["Card"],
       }),
-   /*  getBusiness: build.query<Business, void>({
-        query: () => ({
-          url: `/administration/my-business`,
-          method: "GET",
-        }),
-        providesTags: ["Business"],
-      }),*/
-    /*  getBranches: build.query({
-        query: () => ({
-          url: `/administration/my-branches`,
-          method: "GET",
-        }),
-        providesTags: ["Branch"],
-      }),   */
-   
-      
+
     
     };
   },

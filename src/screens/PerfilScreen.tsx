@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Text, View , StyleSheet, Image, Pressable} from 'react-native'
+import { Text, View , StyleSheet, Image, Pressable, Button} from 'react-native'
 import { palette } from '../theme/colors'
 import { useLogoutMutation } from '../store/api/authApi';
 import RenderItemNavList from '../components/atoms/RenderItemNavList';
@@ -15,7 +15,7 @@ import { Fontisto } from '@expo/vector-icons';
 import { LoadingPage } from '../components/containers/LoadingPage';
 import { Loading } from '../components/containers/Loading';
 import AvatarComponent from '../components/atoms/AvatarComponent';
-import { Avatar } from 'react-native-paper';
+import { Avatar, IconButton } from 'react-native-paper';
 
 
 type PerfilScreenProps = {
@@ -56,10 +56,17 @@ if(isLoading){
         </Pressable>
       
        <View style={styles.avatarContainer}>
-       <Avatar.Icon size={200} icon="human" />
+       <Pressable style={styles.avatarBtn}>
+        { (!user?.avatar) ?
+        <Text style={{fontWeight:'bold', fontSize:110, color:'#fff'
+        ,textAlign:'center', justifyContent:'center'}}>{user?.username.charAt(0).toUpperCase()}</Text>
+       
+        :user.avatar
+      }   
+       </Pressable>
        {/* <Image source={require('../assets/images/default.jpeg')} style={{width:200, height:200, borderRadius:100}}/>*/}
         <Text style={styles.username}>{user?.email}</Text>
-        <Text style={styles.subTitle}>Propietario de negocio</Text>
+        <Text style={styles.subTitle}>{user?.displayName}</Text>
       </View>
        </View>
        <View style={{marginTop:60}}>
@@ -87,6 +94,17 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginBottom: 20,
     padding: 10,
+  },
+  avatarBtn:{
+    height:170,
+    width:170,
+    justifyContent: "center",
+    alignContent: "center",
+    alignItems: "center",
+    marginBottom: 20,
+    padding: 10,
+    backgroundColor:'#33b5d3',
+    borderRadius:100
   },
   avatar: {
     height: 100,
