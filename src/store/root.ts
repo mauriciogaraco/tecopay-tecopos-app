@@ -20,14 +20,9 @@ import {
   REHYDRATE,
   persistReducer,
 } from "redux-persist";
-// import { areasApi } from "./api/areasApi";
-//import businessSlice from "./slices/businessSlice";
 
 // import hardSet from "redux-persist/es/stateReconciler/hardSet";
 import { api } from "./api/api";
-//import orderFilterSlice from "./slices/orderFilterSlice";
-//import productFormSlice from "./slices/productFormSlice";
-//import productsSlice from "./slices/productsSlice";
 import { mediaApi } from "./api/mediaApi";
 import { configReducer } from "./slices/configSlice";
 import { TypedUseSelectorHook, useDispatch, useSelector } from "react-redux";
@@ -36,9 +31,6 @@ import { apiPay } from "./api/apiPay";
 import registerSlice from "./slices/registerSlice";
 import cardSlice from "./slices/cardSlice";
 //import registerSystemSlice from "./slices/registerSystemSlice";
-
-
-
 
 const persistConfig = {
   key: "root",
@@ -49,22 +41,14 @@ const persistConfig = {
 
 const rootReducer = combineReducers({
   system: systemSlice,
- // economicCycles: economicCyclesSlice,
- // products: productsSlice,
-  //area: areaSlice,
   session: sessionSlice,
-  cards:cardSlice,
-  register:registerSlice,
-
-  //business: businessSlice,
- // opForm: operationFormSlice,
-  //orderFilter: orderFilterSlice,
-  //productForm: productFormSlice,
+  cards: cardSlice,
+  register: registerSlice,
   config: configReducer,
-  
+
   [api.reducerPath]: api.reducer,
-  [apiPay.reducerPath]:apiPay.reducer,
-  
+  [apiPay.reducerPath]: apiPay.reducer,
+
   [mediaApi.reducerPath]: mediaApi.reducer,
 });
 
@@ -77,14 +61,12 @@ export const store = configureStore({
       serializableCheck: {
         ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
       },
-    }).concat([api.middleware, mediaApi.middleware,apiPay.middleware,]),
+    }).concat([api.middleware, mediaApi.middleware, apiPay.middleware]),
 });
 
-
-export type RootState = ReturnType<typeof store.getState>
+export type RootState = ReturnType<typeof store.getState>;
 // Inferred type: {posts: PostsState, comments: CommentsState, users: UsersState}
-export type AppDispatch = typeof store.dispatch
-
+export type AppDispatch = typeof store.dispatch;
 
 export type AppThunk<ReturnType = void> = ThunkAction<
   ReturnType,

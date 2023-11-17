@@ -1,16 +1,12 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-import {  User } from "../../services/Interfaces";
+import { User } from "../../services/Interfaces";
 import { authApi } from "../api/authApi";
 import { RootState } from "../root";
 import { closeSession, refreshSession } from "./systemSlice";
 import { registerApi } from "../api/registerApi";
 
-
-
-
 interface InitialState {
-  
   user: User | undefined;
   // business: Business | undefined | null;
   isAuth: boolean;
@@ -18,8 +14,6 @@ interface InitialState {
   // branches?: Branch[] | null;
   // currentBranch: number | null;
 }
-
-
 
 const initialState: InitialState = {
   user: undefined,
@@ -43,15 +37,12 @@ const slice = createSlice({
           state.user = action.payload;
         }
       )
-      
-     
       .addMatcher(
         authApi.endpoints.register.matchFulfilled,
-        (state, {payload}) => {
+        (state, { payload }) => {
           state.isAuth = payload;
         }
-      )
-    
+      );
   },
 });
 
@@ -59,5 +50,4 @@ export default slice.reducer;
 
 export const selectCurrentUser = (state: RootState) => state.register.user;
 
-export const selectRegisterAuth = (state:RootState) => state.register.isAuth;
-
+export const selectRegisterAuth = (state: RootState) => state.register.isAuth;

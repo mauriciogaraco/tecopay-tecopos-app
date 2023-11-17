@@ -1,0 +1,11 @@
+{
+  "replaceAttrValues": {
+    "#000": "{props.fill}",
+    "#0db561": "{props.fill}",
+    "rgb(0,0,0)": "{props.fill}",
+    "none": "{props.fill}",
+    "#d31f61": "{props.fill}",
+    "#39ae41": "{props.fill}",
+    "#00aae1": "{props.fill}"
+  }
+}

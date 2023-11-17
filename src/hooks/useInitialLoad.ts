@@ -1,4 +1,4 @@
-/*import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
 import * as Font from "expo-font";
 //import * as Localization from "expo-localization";
@@ -58,88 +58,88 @@ export const useInitialLoad = () => {
       //System Configurations
       let notContinue = false;
 
-    /*  setMessage("Cargando configuraciones...");
-      let localConfigs: Array<PublicConfigs>;
-      await APIServer.get(`/public/configs`)
-        .then((resp: AxiosResponse) => {
-          localConfigs = resp.data;
-        })
-        .catch((error) => {
-          setError(
-            `Opps... ha ocurrido un error. Por favor, vuelva a intentarlo y si el problema persiste contáctenos.`
-          );
-          crashlytics().log("Loading app configurations");
-          crashlytics().recordError(error);
-          setIsLoading(false);
-          notContinue = true;
-        });
+      // setMessage("Cargando configuraciones...");
+      // let localConfigs: Array<PublicConfigs>;
+      // await APIServer.get(`/public/configs`)
+      //   .then((resp: AxiosResponse) => {
+      //     localConfigs = resp.data;
+      //   })
+      //   .catch((error) => {
+      //     setError(
+      //       `Opps... ha ocurrido un error. Por favor, vuelva a intentarlo y si el problema persiste contáctenos.`
+      //     );
+      //     crashlytics().log("Loading app configurations");
+      //     crashlytics().recordError(error);
+      //     setIsLoading(false);
+      //     notContinue = true;
+      //   });
 
-      if (notContinue) return;
+      // if (notContinue) return;
 
       //Checking Maintenance
-   /*   const is_in_maitenance =
-        localConfigs!.find((item) => item.key === "is_maintenance_management")
-          ?.value === "true";
+      // const is_in_maitenance =
+      //   localConfigs!.find((item) => item.key === "is_maintenance_management")
+      //     ?.value === "true";
 
-      if (is_in_maitenance) {
-        setIsInMaintenance(true);
-        setIsLoading(false);
-        notContinue = true;
-      }
+      // if (is_in_maitenance) {
+      //   setIsInMaintenance(true);
+      //   setIsLoading(false);
+      //   notContinue = true;
+      // }
 
-      if (notContinue) return;
+      // if (notContinue) return;
 
       //Checking latest version
-      const nativeVersion = Application.nativeApplicationVersion;
+      // const nativeVersion = Application.nativeApplicationVersion;
 
-      if (Platform.OS === "android" && Platform.Version >= 21) {
-        setIsInAppUpdate(true);
-      }
+      // if (Platform.OS === "android" && Platform.Version >= 21) {
+      //   setIsInAppUpdate(true);
+      // }
 
-      let min_version;
-      let store;
-      if (Platform.OS === "android") {
-        min_version = localConfigs!.find(
-          (item) => item.key === "management_min_version_android"
-        )?.value;
-        store = localConfigs!.find(
-          (item) => item.key === "management_url_google_play"
-        )?.value;
-      } else {
-        min_version = localConfigs!.find(
-          (item) => item.key === "management_min_version_ios"
-        )?.value;
-        store = localConfigs!.find(
-          (item) => item.key === "management_url_app_store"
-        )?.value;
-      }
+      // let min_version;
+      // let store;
+      // if (Platform.OS === "android") {
+      //   min_version = localConfigs!.find(
+      //     (item) => item.key === "management_min_version_android"
+      //   )?.value;
+      //   store = localConfigs!.find(
+      //     (item) => item.key === "management_url_google_play"
+      //   )?.value;
+      // } else {
+      //   min_version = localConfigs!.find(
+      //     (item) => item.key === "management_min_version_ios"
+      //   )?.value;
+      //   store = localConfigs!.find(
+      //     (item) => item.key === "management_url_app_store"
+      //   )?.value;
+      // }
 
-      if (min_version && nativeVersion) {
-        if (semver.gt(min_version, nativeVersion)) {
-          setNeedUpdate(true);
-          setStoreUrl(store ?? "");
-          setIsLoading(false);
-          return;
-        }
-      }*/
-/*
+      // if (min_version && nativeVersion) {
+      //   if (semver.gt(min_version, nativeVersion)) {
+      //     setNeedUpdate(true);
+      //     setStoreUrl(store ?? "");
+      //     setIsLoading(false);
+      //     return;
+      //   }
+      // }
+
       //Configuring notifications
-      try {
-        const authorizationStatus = await messaging().requestPermission();
-        if (
-          authorizationStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-          authorizationStatus === messaging.AuthorizationStatus.PROVISIONAL
-        ) {
-          let fcmToken = await messaging().getToken();
+      // try {
+      //   const authorizationStatus = await messaging().requestPermission();
+      //   if (
+      //     authorizationStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+      //     authorizationStatus === messaging.AuthorizationStatus.PROVISIONAL
+      //   ) {
+      //     let fcmToken = await messaging().getToken();
 
-          await APIServer.patch(`/identity/user`, {
-            notificationToken: fcmToken,
-          });
-        }
-      } catch (error: any) {
-        crashlytics().log("Something fail while getting notification Token");
-        crashlytics().recordError(error);
-      }
+      //     await APIServer.patch(`/identity/user`, {
+      //       notificationToken: fcmToken,
+      //     });
+      //   }
+      // } catch (error: any) {
+      //   crashlytics().log("Something fail while getting notification Token");
+      //   crashlytics().recordError(error);
+      // }
 
       //Checking user credentials
       setMessage("Comprobando credenciales de acceso...");
@@ -177,12 +177,12 @@ export const useInitialLoad = () => {
         }
       } catch (error: any) {
         dispatch(closeSession());
-        crashlytics().log("While checking access credentials");
-        crashlytics().recordError(error);
+        // crashlytics().log("While checking access credentials");
+        // crashlytics().recordError(error);
       }
     } catch (error: any) {
-      crashlytics().log("While loading app configurations");
-      crashlytics().recordError(error);
+      // crashlytics().log("While loading app configurations");
+      // crashlytics().recordError(error);
       setError("Opps.. Sorry, something has broken. Please try again.");
     } finally {
       setIsLoading(false);
@@ -204,4 +204,3 @@ export const useInitialLoad = () => {
     isInAppUpdate,
   };
 };
-*/
