@@ -1,17 +1,17 @@
 import { useEffect, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
-import * as Font from "expo-font";
+// import * as Font from "expo-font";
 //import * as Localization from "expo-localization";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+// import AsyncStorage from "@react-native-async-storage/async-storage";
 //import i18n from "i18n-js";
 import { AxiosError, AxiosResponse } from "axios";
-import * as Application from "expo-application";
-import { Platform } from "react-native";
-import semver from "semver";
+// import * as Application from "expo-application";
+// import { Platform } from "react-native";
+// import semver from "semver";
 
 //Firebase
-import crashlytics from "@react-native-firebase/crashlytics";
-import messaging from "@react-native-firebase/messaging";
+// import crashlytics from "@react-native-firebase/crashlytics";
+// import messaging from "@react-native-firebase/messaging";
 
 //import englishLanguage from "../i18n/english.json";
 //import spanishLanguage from "../i18n/spanish.json";
@@ -45,15 +45,15 @@ export const useInitialLoad = () => {
       // i18n.fallbacks = true;
 
       // Load fonts
-      await Font.loadAsync({
-        ...Ionicons.font,
-        "poppins-300": require("../../assets/fonts/Poppins-Light.ttf"),
-        "poppins-medium": require("../../assets/fonts/Poppins-Medium.ttf"),
-        "poppins-bold": require("../../assets/fonts/Poppins-Bold.ttf"),
-        "sf-300": require("../../assets/fonts/SFProDisplay-Light-1.ttf"),
-        "sf-medium": require("../../assets/fonts/SFProDisplay-Medium-1.ttf"),
-        "sf-bold": require("../../assets/fonts/SFProDisplay-Heavy-1.ttf"),
-      });
+      // await Font.loadAsync({
+      //   ...Ionicons.font,
+      //   "poppins-300": require("../../assets/fonts/Poppins-Light.ttf"),
+      //   "poppins-medium": require("../../assets/fonts/Poppins-Medium.ttf"),
+      //   "poppins-bold": require("../../assets/fonts/Poppins-Bold.ttf"),
+      //   "sf-300": require("../../assets/fonts/SFProDisplay-Light-1.ttf"),
+      //   "sf-medium": require("../../assets/fonts/SFProDisplay-Medium-1.ttf"),
+      //   "sf-bold": require("../../assets/fonts/SFProDisplay-Heavy-1.ttf"),
+      // });
 
       //System Configurations
       let notContinue = false;

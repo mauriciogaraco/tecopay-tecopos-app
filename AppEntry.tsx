@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { ErrorInfo, useContext } from "react";
 import { Linking, View } from "react-native";
 //import { useInitialLoad } from './src/hooks/useInitialLoad';
 //import { useAppDispatch } from './Redux/hooks';
@@ -15,6 +15,7 @@ import { EmptyData } from "./src/components/containers/EmptyData";
 import MainNavigator from "./src/navigator/MainNavigator";
 import { useAppDispatch } from "./src/store/hooks";
 import { useInitialLoad } from "./src/hooks/useInitialLoad";
+import CustomToast from "./src/components/atoms/CustomToast";
 
 export default function AppEntry() {
   //Initial Load
@@ -44,22 +45,22 @@ export default function AppEntry() {
 
   const { theme } = useContext(ThemeContext);
 
-  // const Fallback = ({ error, resetErrorBoundary }: FallbackProps) => {
-  //   // Call resetErrorBoundary() to reset the error boundary and retry the render.
-  //   return (
-  //     <ErrorPage
-  //       onRecovery={resetErrorBoundary}
-  //       message={"Upps... ha ocurrido un error. Si periste contáctenos."}
-  //     />
-  //   );
-  // };
+  const Fallback = ({ error, resetErrorBoundary }: FallbackProps) => {
+    // Call resetErrorBoundary() to reset the error boundary and retry the render.
+    return (
+      <ErrorPage
+        onRecovery={resetErrorBoundary}
+        message={"Upps... ha ocurrido un error. Si periste contáctenos."}
+      />
+    );
+  };
 
-  // const logError = (error: Error, info: { componentStack: string }) => {
-  //   console.log("error", error);
-  //   // Do something with the error, e.g. log to an external API
-  //   // crashlytics().log(info.componentStack);
-  //   // crashlytics().recordError(error);
-  // };
+  const logError = (error: Error, info: ErrorInfo) => {
+    console.log("error", error);
+    // Do something with the error, e.g. log to an external API
+    // crashlytics().log(info.componentStack);
+    // crashlytics().recordError(error);
+  };
   // useEffect(() => {
   //   const removeNetInfoSubscription = NetInfo.addEventListener(state => {
   //     const online = state.isConnected && state.isInternetReachable
@@ -107,13 +108,14 @@ export default function AppEntry() {
 
   return (
     <View style={{ flex: 1 }}>
-      {/* <ErrorBoundary
+      <ErrorBoundary
         FallbackComponent={Fallback}
         onReset={loadHandler}
         onError={logError}
-      > */}
-      <MainNavigator />
-      {/* </ErrorBoundary> */}
+      >
+        <MainNavigator />
+        <CustomToast />
+      </ErrorBoundary>
     </View>
   );
 }

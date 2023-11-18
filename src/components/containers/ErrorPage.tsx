@@ -14,13 +14,13 @@ interface Props {
 }
 
 export const ErrorPage = ({ message, onRecovery }: Props) => {
- /* const { theme } = useContext(ThemeContext);
+  /* const { theme } = useContext(ThemeContext);
   const i18n = new I18n({
     en: englishLanguage,
     es: spanishLanguage,
   });*/
 
-  const error = require("../../../assets/images/error.png");
+  const error = require("../../assets/images/error.png");
 
   return (
     <View style={[styles.container, { backgroundColor: palette.white }]}>
