@@ -17,7 +17,7 @@ import { store } from "./src/store/root";
 import { injectStore } from "./src/services/APIServer";
 import { injectMediaStore } from "./src/services/APIMediaServer";
 import { PaperProvider } from "react-native-paper";
-import { ThemeProvider } from "./src/context/theme/ThemeContext";
+import { ThemeProvider } from "./src/Context/theme/ThemeContext";
 import { CombinedLightTheme } from "./src/theme/colors";
 
 /*

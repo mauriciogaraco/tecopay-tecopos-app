@@ -12,8 +12,8 @@ interface Props {
 }
 
 export const EmptyData = ({ type, title, subtitle, onPress }: Props) => {
-  const logo = require("../../assets/images/error.png");
- // const { theme } = useContext(ThemeContext);
+  const logo = require("../../../assets/images/error.png");
+  // const { theme } = useContext(ThemeContext);
 
   let image;
   switch (type) {

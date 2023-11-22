@@ -26,7 +26,7 @@ import { Avatar } from "react-native-paper";
 import { useGetCardQuery } from "../store/api/cardApi";
 import { selectAllCards } from "../store/slices/cardSlice";
 import { MyCard } from "../components/utils/MyCard";
-import { StackMenuProps } from "../Navigator/HomeNavigation";
+import { StackMenuProps } from "../navigator/HomeNavigation";
 import { PlaceHolderCard } from "../components/utils/PlaceHolderCard";
 import { Skeleton } from "moti/skeleton";
 import Toast from "react-native-toast-message";
@@ -44,7 +44,7 @@ export const ProtectedScreen = (
   { navigation }: ProtectedScreenProps,
   { message }: Props
 ) => {
-  const { data: User} = useGetUserQuery();
+  const { data: User } = useGetUserQuery();
 
   //const [cards, setCards] = useState<cards[]>([]);
   // const [loading, setLoading] = useState<boolean>(true);
@@ -56,9 +56,9 @@ export const ProtectedScreen = (
     navigation.navigate("PerfilScreen");
   };
 
-const HandelRequestCards = () => {
-navigation.navigate('RequestCardScreen')
-}
+  const HandelRequestCards = () => {
+    navigation.navigate("RequestCardScreen");
+  };
 
   const handleNotifPress = () => {
     navigation.navigate("NotificationScreen");
@@ -71,45 +71,39 @@ navigation.navigate('RequestCardScreen')
  }
  */
   if (isLoading) {
-    return <DispatchDetailsSkeleton/>;
+    return <DispatchDetailsSkeleton />;
   }
   /*
 const userCard =data?.items.filter((card)=>
 card.id === User?.id
 );*/
-const userCard = data?.items
+  const userCard = data?.items;
 
-let colorEntity = '#E05E28'
-let logoEntity = require('../assets/images/icon.png');
+  let colorEntity = "#E05E28";
+  let logoEntity = require("../../assets/images/icon.png");
 
-let expirationDate = new Date()
-let formatDate:any = new Date().getDate()
-let numberFormat = 1344
+  let expirationDate = new Date();
+  let formatDate: any = new Date().getDate();
+  let numberFormat = 1344;
 
+  // un for para convertir la fecha / el color / el logo
 
-   // un for para convertir la fecha / el color / el logo
+  data?.items.forEach(function (item) {
+    expirationDate = new Date(item.expiratedAt);
+    numberFormat.toLocaleString("en-US");
+    const formatodeNumero = new Intl.NumberFormat("en-US").format(numberFormat);
 
-data?.items.forEach(function(item) {
+    formatDate = `${expirationDate.toLocaleString("default", {
+      month: "2-digit",
+    })}/${expirationDate.toLocaleString("default", { year: "2-digit" })}`;
 
-  expirationDate = new Date (item.expiratedAt);
-  numberFormat.toLocaleString('en-US')
-  const formatodeNumero = new Intl.NumberFormat('en-US').format(numberFormat)
-
-formatDate = `${expirationDate.toLocaleString('default', {month:'2-digit'})}/${expirationDate.toLocaleString('default', {year:'2-digit'})}`
-
-  if (item.issueEntity === ' El Gelato') {
-     colorEntity = '#33B5D3'
-  }
-  else if(item.issueEntity === 'Grupo Aceña') {
-    colorEntity = '#be0f0f'
-    logoEntity = require('../assets/images/aceñaLogo.jpeg')
-  }
- 
- 
-})
-
-
-
+    if (item.issueEntity === " El Gelato") {
+      colorEntity = "#33B5D3";
+    } else if (item.issueEntity === "Grupo Aceña") {
+      colorEntity = "#be0f0f";
+      logoEntity = require("../../assets/images/aceñaLogo.jpeg");
+    }
+  });
 
   return (
     <View>
@@ -118,66 +112,76 @@ formatDate = `${expirationDate.toLocaleString('default', {month:'2-digit'})}/${e
         backgroundColor="#ffffff"
         translucent={false}
       />
-     
-        <View style={styles.container}>
-          <Pressable style={styles.btnPerfil} onPress={handleProfilePress}>
-            {/* <Image  source={require('../assets/Screenshot_2023-07-15-10-32-16-115_com.facebook.lite.jpg')}
+
+      <View style={styles.container}>
+        <Pressable style={styles.btnPerfil} onPress={handleProfilePress}>
+          {/* <Image  source={require('../assets/Screenshot_2023-07-15-10-32-16-115_com.facebook.lite.jpg')}
             style={styles.perfil}  />*/}
-            {!User?.avatar ? (
-              <Text
-                style={{
-                  fontWeight: "bold",
-                  fontSize: 34,
-                  color: "#fff",
-                  textAlign: "center",
-                  justifyContent: "center",
-                }}
-              >
-                {User?.username.charAt(0).toUpperCase()}
-              </Text>
-            ) : (
-              User.avatar
-            )}
-          </Pressable>
-          <View style={styles.nombreContaine}>
-            <Text style={styles.bienvenido}>¡Bienvenido!!!</Text>
-
-            <Text style={styles.userName}>
-              {" "}
-              {User?.username} i : {User?.id}{" "}
+          {!User?.avatar ? (
+            <Text
+              style={{
+                fontWeight: "bold",
+                fontSize: 34,
+                color: "#fff",
+                textAlign: "center",
+                justifyContent: "center",
+              }}
+            >
+              {User?.username.charAt(0).toUpperCase()}
             </Text>
-          </View>
-          <View>
-            <Pressable onPress={handleNotifPress} style={styles.btnNotif}>
-              <Image
-                source={require("../assets/icons8-bell-100.png")}
-                style={{ width: 20, height: 20 }}
-              />
-            </Pressable>
-          </View>
+          ) : (
+            User.avatar
+          )}
+        </Pressable>
+        <View style={styles.nombreContaine}>
+          <Text style={styles.bienvenido}>¡Bienvenido!</Text>
+
+          <Text style={styles.userName}>
+            {" "}
+            {User?.username} i : {User?.id}{" "}
+          </Text>
         </View>
+        <View>
+          <Pressable onPress={handleNotifPress} style={styles.btnNotif}>
+            <Image
+              source={require("../../assets/icons8-bell-100.png")}
+              style={{ width: 20, height: 20 }}
+            />
+          </Pressable>
+        </View>
+      </View>
 
-        
-        <View style={{marginVertical:50}}>
+      <View style={{ marginVertical: 50 }}>
         <FlatList
-        data={data?.items}
-        renderItem={({item}) => (!item) ? <PlaceHolderCard onRequest={() => navigation.navigate('RequestCardScreen')}/> :
-       < MyCard 
-        address={item.address} 
-        issueEntity={item.issueEntity}
-        vence={formatDate}
-        logo={logoEntity}
-        onPress={()=> navigation.navigate('DetallesCardScreen',{
-          id: item.id,
-          amount:item.minAmountWithoutConfirmation
-         })}
-         color={colorEntity}/> }
+          data={data?.items}
+          renderItem={({ item }) =>
+            !item ? (
+              <PlaceHolderCard
+                onRequest={() => navigation.navigate("RequestCardScreen")}
+              />
+            ) : (
+              <MyCard
+                address={item.address}
+                issueEntity={item.issueEntity}
+                vence={formatDate}
+                logo={logoEntity}
+                onPress={() =>
+                  navigation.navigate("DetallesCardScreen", {
+                    id: item.id,
+                    amount: item.minAmountWithoutConfirmation,
+                  })
+                }
+                color={colorEntity}
+              />
+            )
+          }
+          keyExtractor={(item) => item.id}
+          ListHeaderComponent={() => (
+            <Text style={styles.misTarjetas}>Mis tarjetas</Text>
+          )}
+        />
 
-        keyExtractor={item => item.id}
-        ListHeaderComponent={() => <Text style={styles.misTarjetas}>Mis tarjetas</Text>}
-      />
-
-          {/*
+        {/*
            ( userCard?.length === 0) ? <PlaceHolderCard onRequest={() => navigation.navigate('RequestCardScreen')}  />  :
            userCard?.map(card =>
             <MyCard key={card.id} address={card.address}  
@@ -192,8 +196,8 @@ formatDate = `${expirationDate.toLocaleString('default', {month:'2-digit'})}/${e
                  />
 
             )
-               */ }
-       { /*  <MyCard
+               */}
+        {/*  <MyCard
             onPress={() =>
               navigation.navigate("DetallesCardScreen", {
                 id: "2",
@@ -205,7 +209,7 @@ formatDate = `${expirationDate.toLocaleString('default', {month:'2-digit'})}/${e
             minAmountWithoutConfirmation="3434.11"
             entity="Gelato"
             vence="11/25"
-            logo={require("../assets/images/icon.png")}
+            logo={require("../../assets/images/icon.png")}
           />/*}
          
           {/*<View>
@@ -224,10 +228,10 @@ formatDate = `${expirationDate.toLocaleString('default', {month:'2-digit'})}/${e
         </TouchableOpacity>
       ))}
       </View>*/}
-          {/*   <MyCard
+        {/*   <MyCard
            color="#33B5D3" code={23899789039} minAmountWithoutConfirmation='3434.11'
   entity='Gelato' vence='11/25' logo={require('../assets/images/icon.png')}/> */}
-          {/* <MyCard onPress={handleDetallesfPress}
+        {/* <MyCard onPress={handleDetallesfPress}
             color="#E05E28" number="1234 5678 9101 1121" monto='3434.11'
              entidad='TecoPos' vence='11/25' logo={require('../assets/images/icon.png')}/>
 
@@ -236,15 +240,14 @@ formatDate = `${expirationDate.toLocaleString('default', {month:'2-digit'})}/${e
             entidad='Aceña' vence='11/25' logo={require('../assets/images/aceñaLogo.jpeg')}/>
 
           */}
-          <View></View>
-        </View>
-     
+        <View></View>
+      </View>
     </View>
   );
 };
 const styles = StyleSheet.create({
   container: {
-    flex:1,
+    flex: 1,
     flexDirection: "row",
     margin: 10,
     justifyContent: "space-between",

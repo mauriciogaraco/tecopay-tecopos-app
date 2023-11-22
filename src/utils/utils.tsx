@@ -54,6 +54,12 @@ export function formatPrice(price?: number, currency?: string | null) {
   }).format(printPrice(price));
 }
 
+export function formatNumber(number?: number, currency?: string | null) {
+  return new Intl.NumberFormat("es", {
+    maximumFractionDigits: 2,
+  }).format(printPrice(number));
+}
+
 export function compactNumber(num: number) {
   return new Intl.NumberFormat("en", {
     style: "decimal",

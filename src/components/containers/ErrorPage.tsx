@@ -20,7 +20,7 @@ export const ErrorPage = ({ message, onRecovery }: Props) => {
     es: spanishLanguage,
   });*/
 
-  const error = require("../../assets/images/error.png");
+  const error = require("../../../assets/images/error.png");
 
   return (
     <View style={[styles.container, { backgroundColor: palette.white }]}>

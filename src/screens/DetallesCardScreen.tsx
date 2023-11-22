@@ -13,7 +13,8 @@ import { stylesRegister } from "./LoginScreen";
 import { IconButton } from "react-native-paper";
 import FocusAwareStatusBar from "../components/atoms/FocusAwareStatusBar";
 import { NavigationProp, RouteProp } from "@react-navigation/native";
-import { StackMenuProps } from "../Navigator/HomeNavigation";
+import { StackMenuProps } from "../navigator/HomeNavigation";
+import { formatNumber } from "../utils/utils";
 
 type DetallesScreenProps = {
   navigation: NavigationProp<StackMenuProps, "DetallesCardScreen">;
@@ -53,16 +54,16 @@ export const DetallesCardScreen = ({
         >
           <View style={styles.montoContainer}>
             <Image
-              source={require("../assets/logo.png")}
+              source={require("../../assets/logo.png")}
               style={styles.logoPuntos}
             />
-            <Text style={styles.textMonto}>{amount}</Text>
+            <Text style={styles.textMonto}>{formatNumber(1089.8)}</Text>
           </View>
           <View style={styles.OpeContainer}>
             <View style={styles.Operaciones}>
               <Pressable style={styles.btnOpe} onPress={handelPressPay}>
                 <Image
-                  source={require("../assets/icons8-plus-64.png")}
+                  source={require("../../assets/icons8-plus-64.png")}
                   style={styles.iconsOpe}
                 />
               </Pressable>
@@ -71,7 +72,7 @@ export const DetallesCardScreen = ({
             <View style={styles.Operaciones}>
               <Pressable style={styles.btnTransf} onPress={handelPressTransfer}>
                 <Image
-                  source={require("../assets/icons8-arrow-64.png")}
+                  source={require("../../assets/icons8-arrow-64.png")}
                   style={styles.arrowLeft}
                 />
               </Pressable>
@@ -80,7 +81,7 @@ export const DetallesCardScreen = ({
             <View style={styles.Operaciones}>
               <Pressable style={styles.btnRecibir} onPress={handelPressReceive}>
                 <Image
-                  source={require("../assets/icons8-arrow-64.png")}
+                  source={require("../../assets/icons8-arrow-64.png")}
                   style={styles.arrowRight}
                 />
               </Pressable>
@@ -89,7 +90,7 @@ export const DetallesCardScreen = ({
             <View style={styles.Operaciones}>
               <Pressable style={styles.btnNut} onPress={handelPressSettings}>
                 <Image
-                  source={require("../assets/icons8-production-order-96.png")}
+                  source={require("../../assets/icons8-production-order-96.png")}
                   style={styles.iconsOpe}
                 />
               </Pressable>
@@ -100,7 +101,6 @@ export const DetallesCardScreen = ({
           <View style={{ marginTop: 15 }}>
             <Text style={styles.ultimasOPeraciones}>Últimas Operaciones</Text>
           </View>
-          
 
           <View style={styles.historialContainer}>
             <View style={styles.historial}>
@@ -108,30 +108,30 @@ export const DetallesCardScreen = ({
                 style={{
                   alignItems: "flex-start",
                   justifyContent: "space-between",
-                  marginVertical: 10,
+                  // marginVertical: 10,
                   flexDirection: "row",
                 }}
               >
                 <View style={styles.recibirHistorial}>
                   <Image
-                    source={require("../assets/icons8-arrow-64.png")}
+                    source={require("../../assets/icons8-arrow-64.png")}
                     style={styles.arrowRight}
                   />
                 </View>
-                <View style={{ marginRight: 'auto', marginLeft:10 }}>
-                  <Text style={{ fontWeight: "700", fontSize: 18 }}>
+                <View style={{ marginRight: "auto", marginLeft: 10 }}>
+                  <Text style={{ fontWeight: "700", fontSize: 15 }}>
                     Mauricio García
                   </Text>
                   <View
                     style={{
                       flexDirection: "row",
-                      justifyContent: "space-evenly",
+                      justifyContent: "space-between",
                     }}
                   >
                     <Text
                       style={{
                         fontWeight: "700",
-                        fontSize: 15,
+                        fontSize: 14,
                         color: "#969696",
                       }}
                     >
@@ -140,7 +140,7 @@ export const DetallesCardScreen = ({
                     <Text
                       style={{
                         fontWeight: "700",
-                        fontSize: 15,
+                        fontSize: 14,
                         color: "#969696",
                       }}
                     >
@@ -150,9 +150,9 @@ export const DetallesCardScreen = ({
                 </View>
                 <View>
                   <Text
-                    style={{ fontSize: 20, color: "#00CC66", marginTop: 6 }}
+                    style={{ fontSize: 19, color: "#00CC66", marginTop: 6 }}
                   >
-                    + 8989.80
+                    {formatNumber(108989.8)}
                   </Text>
                 </View>
               </View>
@@ -168,11 +168,11 @@ export const DetallesCardScreen = ({
               >
                 <View style={styles.pagadoHistorial}>
                   <Image
-                    source={require("../assets/icons8-arrow-64.png")}
+                    source={require("../../assets/icons8-arrow-64.png")}
                     style={styles.arrowLeft}
                   />
                 </View>
-                <View style={{ marginRight: 'auto',marginLeft:10 }}>
+                <View style={{ marginRight: "auto", marginLeft: 10 }}>
                   <Text style={{ fontWeight: "700", fontSize: 18 }}>
                     Mauricio García
                   </Text>
@@ -224,8 +224,7 @@ export const DetallesCardScreen = ({
 };
 const styles = StyleSheet.create({
   container: {
-    marginHorizontal: 10,
-    marginTop: 10,
+    margin: 10,
   },
   arrowLeft: {
     width: 35,
@@ -252,23 +251,25 @@ const styles = StyleSheet.create({
   },
   montoContainer: {
     flexDirection: "row",
-    alignItems: "flex-start",
+    alignItems: "center",
   },
   logoPuntos: {
     borderRadius: 100,
     width: 25,
     height: 25,
     marginRight: 10,
-    marginTop: 15,
+    marginTop: 2,
+    marginLeft: 5,
   },
   textMonto: {
     color: "#2d2d2d",
     fontWeight: "700",
-    fontSize: 40,
+    fontSize: 25,
   },
   ultimasOPeraciones: {
     fontWeight: "700",
-    fontSize: 20,
+    fontSize: 18,
+    marginLeft: 5,
   },
   textOperaciones: {
     fontWeight: "800",
@@ -325,12 +326,12 @@ const styles = StyleSheet.create({
     marginHorizontal: 4,
   },
   historialContainer: {
-    marginTop: 10,
+    // marginTop: 10,
   },
   recibirHistorial: {
     borderRadius: 100,
-    width: 42,
-    height: 42,
+    width: 35,
+    height: 35,
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",

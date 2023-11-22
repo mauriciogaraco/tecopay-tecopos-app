@@ -7,7 +7,7 @@ import {
   ErrorBoundaryPropsWithFallback,
   FallbackProps,
 } from "react-error-boundary";
-import { ThemeContext } from "./src/context/theme/ThemeContext";
+import { ThemeContext } from "./src/Context/theme/ThemeContext";
 //import SpInAppUpdates, { IAUUpdateKind } from "sp-react-native-in-app-updates"
 import { LoadingPage } from "./src/components/containers/LoadingPage";
 import { ErrorPage } from "./src/components/containers/ErrorPage";
