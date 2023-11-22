@@ -2,12 +2,11 @@ import { NavigationProp } from "@react-navigation/native";
 import React from "react";
 import { View, Text, Image } from "react-native";
 import QRCode from "react-native-qrcode-svg";
-import { StackMenuProps } from "../navigator/HomeNavigation";
 
 import Svg, { G, Path } from "react-native-svg";
 
 type RecieveScreenProps = {
-  navigation: NavigationProp<StackMenuProps>;
+  navigation: any;
 };
 
 export const RecieveScreen = ({ navigation }: RecieveScreenProps) => {

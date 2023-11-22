@@ -7,21 +7,25 @@ import { useAppSelector } from "../store/hooks";
 import { useSelector } from "react-redux";
 import { selectCurrentAuth } from "../store/slices/sessionSlice";
 import { RootState } from "../store/root";
+import { AuthenticationParamList } from "./types";
 
-const Stack = createStackNavigator();
+const AuthenticationStack = createStackNavigator<AuthenticationParamList>();
 //const auth = useSelector(selectCurrentAuth);
 //const {isAuth} = useSelector((state:any)=> state.session)
-export const Navigator = () => {
+export const AuthNavigator = () => {
   return (
-    <Stack.Navigator
+    <AuthenticationStack.Navigator
       screenOptions={{
         headerShown: false,
         cardStyle: { backgroundColor: "white" },
       }}
     >
       {}
-      <Stack.Screen name="LoginScreen" component={LoginScreen} />
-      <Stack.Screen name="RegisterScreen" component={RegisterScreen} />
-    </Stack.Navigator>
+      <AuthenticationStack.Screen name="LoginScreen" component={LoginScreen} />
+      <AuthenticationStack.Screen
+        name="RegisterScreen"
+        component={RegisterScreen}
+      />
+    </AuthenticationStack.Navigator>
   );
 };

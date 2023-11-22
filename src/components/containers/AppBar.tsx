@@ -5,6 +5,7 @@ import { globals } from "../../theme/styles/global";
 import { useAppSelector } from "../../store/hooks";
 import Layout from "../../utils/Layout";
 import AvatarComponent from "../atoms/AvatarComponent";
+import { View } from "react-native";
 
 type AppBarProps = {
   back: {} | undefined;
@@ -37,8 +38,9 @@ export default function AppBar(props: AppBarProps) {
         titleStyle={[globals.headerTitle]}
         // style={{ width: (3 * Layout.window.width) / 5 }}
         style={{
-          alignItems: back ? "center" : "stretch",
+          alignItems: "center",
           width: (3 * Layout.window.width) / 5,
+          // backgroundColor: "pink",
         }}
         mode="center-aligned"
       />
@@ -56,7 +58,7 @@ export default function AppBar(props: AppBarProps) {
       <Appbar.Action
         animated={false}
         // onPress={openModal}
-        icon={() => <AvatarComponent size={35} uri={""} />}
+        icon={() => <View />}
       />
     </Appbar.Header>
     // </Provider>

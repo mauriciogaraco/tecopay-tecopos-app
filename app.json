@@ -40,8 +40,8 @@
           "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera."
         }
       ],
-      // "@react-native-firebase/crashlytics",
-      // "@react-native-firebase/app",
+      "@react-native-firebase/crashlytics",
+      "@react-native-firebase/app",
       "react-native-nfc-manager"
     ],
     "extra": {

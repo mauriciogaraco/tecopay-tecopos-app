@@ -1,30 +1,19 @@
-
-
-
-
 export interface Card {
-  address:string,
-  minAmountWithoutConfirmation:string;
-  expiratedAt: string,
-  color : string 
-  id:string
-  holderId?:string
-  issueEntity?: string
-  logo:any
+  address: string;
+  minAmountWithoutConfirmation: string;
+  expiratedAt: string;
+  color: string;
+  id: number;
+  holderId?: string;
+  issueEntity?: string;
+  logo: any;
 }
 export interface DataOfCard {
-  currentPage:number,
-  items:Card[]
+  currentPage: number;
+  items: Card[];
 }
 
-
-import {
-  Area,
-  AuthToken,
-  User,
-
-
-} from "../../services/Interfaces";
+import { Area, AuthToken, User } from "../../services/Interfaces";
 import { RootState } from "../root";
 import {
   EditUserDataInterface,
@@ -40,35 +29,32 @@ import { parseTwoDigitYear } from "moment";
 export const cardsApi = apiPay.injectEndpoints({
   endpoints(build) {
     return {
-     
-      getCard: build.query<DataOfCard,void>({
+      getCard: build.query<DataOfCard, void>({
         query: () => ({
           url: `/card`,
           method: "GET",
         }),
         providesTags: ["Card"],
       }),
-    
+
       request: build.mutation<boolean, PostCardArgs>({
         async queryFn(arg, { dispatch }, extraOptions, baseQuery) {
           try {
             const cardRequest = await baseQuery({
-              url:   "/cardRequest",
+              url: "/cardRequest",
               method: "POST",
               data: arg,
             });
-          
+
             if (cardRequest.data) {
-          
-          
               return { data: true };
             }
             return { error: cardRequest.error };
           } catch (error) {
-          //  crashlytics().log("Something failed while logging in the user");
-           // crashlytics().recordError(error as any);
-console.log('error login', error)         ;
-   return { error: error };
+            //  crashlytics().log("Something failed while logging in the user");
+            // crashlytics().recordError(error as any);
+            console.log("error login", error);
+            return { error: error };
           }
         },
         invalidatesTags: (result) => (result ? ["Card"] : []),
@@ -78,14 +64,7 @@ console.log('error login', error)         ;
   overrideExisting: true,
 });
 
-export const {
-  
-  useGetCardQuery,
-  useRequestMutation
- 
-} = cardsApi;
-
-
+export const { useGetCardQuery, useRequestMutation } = cardsApi;
 
 /*
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
@@ -115,14 +94,6 @@ export const cardsApi = createApi({
 export const { useGetCardsQuery } = cardsApi;
 
 */
-
-
-
-
-
-
-
-
 
 /*
 

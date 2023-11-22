@@ -13,19 +13,18 @@ import { stylesRegister } from "./LoginScreen";
 import { IconButton } from "react-native-paper";
 import FocusAwareStatusBar from "../components/atoms/FocusAwareStatusBar";
 import { NavigationProp, RouteProp } from "@react-navigation/native";
-import { StackMenuProps } from "../navigator/HomeNavigation";
 import { formatNumber } from "../utils/utils";
+import { HomeParamList } from "../navigator/types";
+import { StackScreenProps } from "@react-navigation/stack";
 
-type DetallesScreenProps = {
-  navigation: NavigationProp<StackMenuProps, "DetallesCardScreen">;
-  route: RouteProp<StackMenuProps, "DetallesCardScreen">;
-};
+interface DetallesScreenProps
+  extends StackScreenProps<HomeParamList, "CardDetailsScreen"> {}
 
 export const DetallesCardScreen = ({
   navigation,
   route,
 }: DetallesScreenProps) => {
-  const { id, amount } = route.params;
+  const { cardId, accountBalance } = route.params;
 
   const handelPressPay = () => {
     navigation.navigate("PayScreen");

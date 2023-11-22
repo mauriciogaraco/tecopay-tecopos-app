@@ -28,9 +28,11 @@ import { useLoginMutation } from "../store/api/authApi";
 import Toast from "react-native-toast-message";
 import { useForm } from "react-hook-form";
 import TextInputController from "../components/atoms/formControls/TextInputController";
+import { AuthenticationParamList } from "../navigator/types";
 //import { AuthContext } from '../../Redux/authContext'
 
-interface Props extends StackScreenProps<any, any> {}
+interface Props
+  extends StackScreenProps<AuthenticationParamList, "LoginScreen"> {}
 
 const width = Layout.window.width;
 

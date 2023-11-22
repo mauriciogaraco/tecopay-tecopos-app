@@ -26,24 +26,18 @@ import { Avatar } from "react-native-paper";
 import { useGetCardQuery } from "../store/api/cardApi";
 import { selectAllCards } from "../store/slices/cardSlice";
 import { MyCard } from "../components/utils/MyCard";
-import { StackMenuProps } from "../navigator/HomeNavigation";
 import { PlaceHolderCard } from "../components/utils/PlaceHolderCard";
 import { Skeleton } from "moti/skeleton";
 import Toast from "react-native-toast-message";
 import { useEffect } from "react";
 import { formatDate } from "../utils/utils";
+import { StackScreenProps } from "@react-navigation/stack";
+import { HomeParamList } from "../navigator/types";
 
-type ProtectedScreenProps = {
-  navigation: NavigationProp<StackMenuProps>;
-};
-interface Props {
-  message?: string | boolean;
-}
+interface ProtectedScreenProps
+  extends StackScreenProps<HomeParamList, "ProtectedScreen"> {}
 
-export const ProtectedScreen = (
-  { navigation }: ProtectedScreenProps,
-  { message }: Props
-) => {
+export const ProtectedScreen = ({ navigation }: ProtectedScreenProps) => {
   const { data: User } = useGetUserQuery();
 
   //const [cards, setCards] = useState<cards[]>([]);
@@ -53,7 +47,7 @@ export const ProtectedScreen = (
   const { data: data, isError, isSuccess, isLoading } = useGetCardQuery();
 
   const handleProfilePress = () => {
-    navigation.navigate("PerfilScreen");
+    // navigation.navigate("PerfilScreen");
   };
 
   const HandelRequestCards = () => {
@@ -61,15 +55,9 @@ export const ProtectedScreen = (
   };
 
   const handleNotifPress = () => {
-    navigation.navigate("NotificationScreen");
-  }; /*
-  const handleDetallesfPress = () => {
-    navigation.navigate('DetallesCardScreen');
+    // navigation.navigate("NotificationScreen");
   };
- if(isError) {
- <Text>Se jodio</Text>
- }
- */
+
   if (isLoading) {
     return <DispatchDetailsSkeleton />;
   }
@@ -165,17 +153,18 @@ card.id === User?.id
                 issueEntity={item.issueEntity}
                 vence={formatDate}
                 logo={logoEntity}
-                onPress={() =>
-                  navigation.navigate("DetallesCardScreen", {
-                    id: item.id,
-                    amount: item.minAmountWithoutConfirmation,
-                  })
-                }
+                onPress={() => {
+                  navigation.navigate("CardDetailsScreen", {
+                    cardId: item.id,
+                    accountBalance: Number(item.minAmountWithoutConfirmation),
+                    entityName: item.issueEntity || "Detalles",
+                  });
+                }}
                 color={colorEntity}
               />
             )
           }
-          keyExtractor={(item) => item.id}
+          keyExtractor={(item) => item.id.toString()}
           ListHeaderComponent={() => (
             <Text style={styles.misTarjetas}>Mis tarjetas</Text>
           )}
