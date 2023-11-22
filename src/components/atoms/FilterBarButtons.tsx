@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
   text: {
-    fontSize: 16,
+    fontSize: 15,
     color: palette.darkGray,
     fontWeight: "400",
     // width: "auto",
