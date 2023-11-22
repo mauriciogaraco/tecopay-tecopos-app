@@ -13,7 +13,7 @@ import { stylesRegister } from "./LoginScreen";
 import { IconButton } from "react-native-paper";
 import FocusAwareStatusBar from "../components/atoms/FocusAwareStatusBar";
 import { NavigationProp, RouteProp } from "@react-navigation/native";
-import { StackMenuProps } from "../navigator/HomeNavigation";
+import { StackMenuProps } from "../Navigator/HomeNavigation";
 
 type DetallesScreenProps = {
   navigation: NavigationProp<StackMenuProps, "DetallesCardScreen">;
@@ -100,15 +100,7 @@ export const DetallesCardScreen = ({
           <View style={{ marginTop: 15 }}>
             <Text style={styles.ultimasOPeraciones}>Últimas Operaciones</Text>
           </View>
-          <View
-            style={{
-              marginTop: 20,
-              backgroundColor: "#EFEFEF",
-              width: "100%",
-              borderRadius: 20,
-              height: 40,
-            }}
-          ></View>
+          
 
           <View style={styles.historialContainer}>
             <View style={styles.historial}>
@@ -116,7 +108,7 @@ export const DetallesCardScreen = ({
                 style={{
                   alignItems: "flex-start",
                   justifyContent: "space-between",
-                  marginVertical: 20,
+                  marginVertical: 10,
                   flexDirection: "row",
                 }}
               >
@@ -126,7 +118,7 @@ export const DetallesCardScreen = ({
                     style={styles.arrowRight}
                   />
                 </View>
-                <View style={{ marginRight: 12 }}>
+                <View style={{ marginRight: 'auto', marginLeft:10 }}>
                   <Text style={{ fontWeight: "700", fontSize: 18 }}>
                     Mauricio García
                   </Text>
@@ -139,7 +131,7 @@ export const DetallesCardScreen = ({
                     <Text
                       style={{
                         fontWeight: "700",
-                        fontSize: 14,
+                        fontSize: 15,
                         color: "#969696",
                       }}
                     >
@@ -148,7 +140,7 @@ export const DetallesCardScreen = ({
                     <Text
                       style={{
                         fontWeight: "700",
-                        fontSize: 16,
+                        fontSize: 15,
                         color: "#969696",
                       }}
                     >
@@ -160,7 +152,7 @@ export const DetallesCardScreen = ({
                   <Text
                     style={{ fontSize: 20, color: "#00CC66", marginTop: 6 }}
                   >
-                    + 128989.80
+                    + 8989.80
                   </Text>
                 </View>
               </View>
@@ -170,7 +162,7 @@ export const DetallesCardScreen = ({
                 style={{
                   alignItems: "flex-start",
                   justifyContent: "space-between",
-                  marginVertical: 20,
+                  marginVertical: 10,
                   flexDirection: "row",
                 }}
               >
@@ -180,7 +172,7 @@ export const DetallesCardScreen = ({
                     style={styles.arrowLeft}
                   />
                 </View>
-                <View style={{ marginRight: 12 }}>
+                <View style={{ marginRight: 'auto',marginLeft:10 }}>
                   <Text style={{ fontWeight: "700", fontSize: 18 }}>
                     Mauricio García
                   </Text>
@@ -193,7 +185,7 @@ export const DetallesCardScreen = ({
                     <Text
                       style={{
                         fontWeight: "700",
-                        fontSize: 14,
+                        fontSize: 15,
                         color: "#969696",
                       }}
                     >
@@ -202,7 +194,7 @@ export const DetallesCardScreen = ({
                     <Text
                       style={{
                         fontWeight: "700",
-                        fontSize: 16,
+                        fontSize: 15,
                         color: "#969696",
                       }}
                     >
@@ -236,15 +228,15 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   arrowLeft: {
-    width: 40,
-    height: 40,
+    width: 35,
+    height: 35,
     justifyContent: "center",
     alignItems: "center",
     transform: [{ rotate: "-40deg" }],
   },
   arrowRight: {
-    width: 40,
-    height: 40,
+    width: 35,
+    height: 35,
     justifyContent: "center",
     alignItems: "center",
     transform: [{ rotate: "130deg" }],
@@ -325,7 +317,7 @@ const styles = StyleSheet.create({
   },
   historial: {
     width: "96%",
-    height: 100,
+    height: 66,
 
     borderBottomWidth: 2,
     borderColor: "#969696",
@@ -337,8 +329,8 @@ const styles = StyleSheet.create({
   },
   recibirHistorial: {
     borderRadius: 100,
-    width: 50,
-    height: 50,
+    width: 42,
+    height: 42,
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
@@ -346,8 +338,8 @@ const styles = StyleSheet.create({
   },
   pagadoHistorial: {
     borderRadius: 100,
-    width: 50,
-    height: 50,
+    width: 42,
+    height: 42,
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",

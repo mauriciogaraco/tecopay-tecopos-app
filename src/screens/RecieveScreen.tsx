@@ -1,14 +1,29 @@
+import { NavigationProp } from '@react-navigation/native';
 import React from 'react'
 import {View , Text, Image} from 'react-native'
-export const RecieveScreen = () => {
+import QRCode from 'react-native-qrcode-svg';
+import { StackMenuProps } from '../Navigator/HomeNavigation';
+
+import Svg, {G, Path} from "react-native-svg"
+
+type RecieveScreenProps = {
+  navigation: NavigationProp<StackMenuProps>;
+ 
+};
+
+
+export const RecieveScreen = ({navigation}:RecieveScreenProps) => {
   return (
    <View>
      <Text style={{fontSize:30, fontWeight:'bold', textAlign:'center',marginTop:50}}>Generar Còdigo QR</Text>
       <View style={{alignItems:'center', marginTop:50}}>
-         <Image 
-         source={require('../assets/kisspng-qr-code-barcode-scanners-image-scanner-qr-codea4-5af2f1843bffd1.5776851615258709802458.jpg')}
-          style={{width:300, height:300}}/>
+   
+     {/*<QRCode
+      value={navigation.navigate('FormToTransferScreen')}
+    />*/}
+      
       </View>
+      
    </View>
   )
 }

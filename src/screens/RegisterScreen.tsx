@@ -243,10 +243,10 @@ export const RegisterScreen = ({navigation }:Props) => {
           
             
           <View style={loginStyles.newUserContainer}>
-                <Text>¿ Ya Tienes Cuenta ?
+                <Text style={{fontSize:16}}>¿Ya tienes cuenta?
                 </Text>
                <TouchableOpacity activeOpacity={0.8} onPress={ ()=> navigation.replace('LoginScreen')}>
-                 <Text style={loginStyles.btnRegisterText}>Inicia Sesión</Text>
+                 <Text style={loginStyles.btnRegisterText}>Inicia sesión</Text>
                </TouchableOpacity>
             </View>
           </View>
@@ -290,7 +290,7 @@ const styles = StyleSheet.create({
     backgroundColor: palette.white,
     borderColor: palette.icons,
     borderRadius: 100,
-    borderWidth:2,
+    
     paddingLeft:20,
     paddingVertical:5,
     marginVertical:10,

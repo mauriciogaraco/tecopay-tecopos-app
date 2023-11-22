@@ -30,7 +30,11 @@ export interface RegisterArgs {
   displayName: string;
   username:string
 }
-
+export interface PostCardArgs {
+  holderName: string,
+  observations: string,
+  priority: 'NORMAL' | "EXPRESS"
+}
 
 export interface CategoryReportInterface {
   key: number;

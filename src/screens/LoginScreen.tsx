@@ -49,17 +49,12 @@ export const LoginScreen = ( {navigation}: Props) => {
      
       await login(loginData)
       .unwrap()
-      .catch((res) => {
-      {/*  ToastAndroid.showWithGravity(
-          `${res?.data}`,
-          ToastAndroid.SHORT,
-          ToastAndroid.CENTER
-        );
-        */}
+      .catch((res:any) => {
+     
         Toast.show({
-          type: 'success',
-          text1: 'Hello',
-          text2: 'This is some something '
+          type: 'error',
+          text1: 'Error',
+          text2: `${res.data}`
         });
       });
   };
@@ -179,10 +174,10 @@ export const LoginScreen = ( {navigation}: Props) => {
               {isSubmitting ? "Iniciando sesión" : "Iniciar Sesión"}
             </Button>
         <View style={loginStyles.newUserContainer}>
-              <Text>¿ No Tienes Cuenta ?
+              <Text style={{fontSize:16}}>¿No tienes cuenta?
               </Text>
              <TouchableOpacity activeOpacity={0.8} onPress={ ()=> navigation.replace('RegisterScreen')}>
-               <Text style={loginStyles.btnRegisterText}> Registrate Aquí</Text>
+               <Text style={loginStyles.btnRegisterText}> Regístrate aquí</Text>
              </TouchableOpacity>
           </View>  
         </View>
@@ -287,7 +282,7 @@ const styles = StyleSheet.create({
     backgroundColor: palette.white,
     borderColor: palette.icons,
     borderRadius: 100,
-    borderWidth:2,
+  
     paddingLeft:20,
     paddingVertical:5,
     marginVertical:10,

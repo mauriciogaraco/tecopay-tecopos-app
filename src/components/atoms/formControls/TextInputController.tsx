@@ -33,7 +33,7 @@ export default function TextInputController(props: TextInputControllerProps) {
               onChangeText={onChange}
               onBlur={onBlur}
               outlineStyle={{
-                borderRadius: 50,
+                borderRadius: 20,
                 backgroundColor: palette.white,
               }}
               placeholderTextColor={palette.icons}

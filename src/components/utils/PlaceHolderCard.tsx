@@ -1,11 +1,32 @@
+import { NavigationProp } from '@react-navigation/native';
 import React from 'react'
 import { View , Text, StyleSheet, Image} from 'react-native'
+import { Button } from 'react-native-paper'
 
-export const PlaceHolderCard = () => {
+
+
+type PlaceHolderProps = {
+
+  onRequest: () => void,
+}
+
+export const PlaceHolderCard = ({ onRequest}:PlaceHolderProps) => {
+
+
   return (
-    <View>
-        <Text style={styles.text}>No Hay Tarjetas Asociadas </Text>
+    <View >
+       <View>
+       <Text style={styles.text}>No hay tarjetas asociadas </Text>
         <Image source={require('../../../assets/20945314.jpg')} style={{width:'100%', height:220, marginTop:30}}/>
+       </View>
+       <View style={{marginHorizontal:15, marginVertical:150}}>
+       <Button icon='plus' style={{backgroundColor:'#023E88', width:'100%'}} onPress={onRequest}>
+       <Text style={{color:'white'}}>Solicitar tarjetas</Text>
+     </Button>
+       </View>
+    
+         
+
     </View>
   )
 }

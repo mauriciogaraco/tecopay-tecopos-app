@@ -7,6 +7,7 @@ import {
   StyleSheet,
   ScrollView,
   ToastAndroid,
+  FlatList,
 } from "react-native";
 
 import FocusAwareStatusBar from "../components/atoms/FocusAwareStatusBar";
@@ -25,11 +26,12 @@ import { Avatar } from "react-native-paper";
 import { useGetCardQuery } from "../store/api/cardApi";
 import { selectAllCards } from "../store/slices/cardSlice";
 import { MyCard } from "../components/utils/MyCard";
-import { StackMenuProps } from "../navigator/HomeNavigation";
+import { StackMenuProps } from "../Navigator/HomeNavigation";
 import { PlaceHolderCard } from "../components/utils/PlaceHolderCard";
 import { Skeleton } from "moti/skeleton";
 import Toast from "react-native-toast-message";
 import { useEffect } from "react";
+import { formatDate } from "../utils/utils";
 
 type ProtectedScreenProps = {
   navigation: NavigationProp<StackMenuProps>;
@@ -42,33 +44,21 @@ export const ProtectedScreen = (
   { navigation }: ProtectedScreenProps,
   { message }: Props
 ) => {
-  const { data: User, isLoading } = useGetUserQuery();
+  const { data: User} = useGetUserQuery();
 
   //const [cards, setCards] = useState<cards[]>([]);
   // const [loading, setLoading] = useState<boolean>(true);
   //const [error, setError] = useState<string | null>(null);
 
-  const { data: data, isError, isSuccess } = useGetCardQuery();
+  const { data: data, isError, isSuccess, isLoading } = useGetCardQuery();
 
   const handleProfilePress = () => {
     navigation.navigate("PerfilScreen");
   };
 
-  /*
-  const handleCardClick = (cardId: string) => {
-    // Navegar a la pantalla de detalles al hacer clic en una tarjeta
-    navigation.navigate('DetallesCardCreen', {
-      cardId: data?.items.i,
-    });
-  };*/
-  const ToastPress = () => {
-    console.log("Exito");
-    Toast.show({
-      type: "success",
-      text1: "Hello",
-      text2: "This is some something 👋",
-    });
-  };
+const HandelRequestCards = () => {
+navigation.navigate('RequestCardScreen')
+}
 
   const handleNotifPress = () => {
     navigation.navigate("NotificationScreen");
@@ -81,13 +71,45 @@ export const ProtectedScreen = (
  }
  */
   if (isLoading) {
-    return <Text>...LOADING</Text>;
+    return <DispatchDetailsSkeleton/>;
   }
   /*
 const userCard =data?.items.filter((card)=>
 card.id === User?.id
-);
-*/
+);*/
+const userCard = data?.items
+
+let colorEntity = '#E05E28'
+let logoEntity = require('../assets/images/icon.png');
+
+let expirationDate = new Date()
+let formatDate:any = new Date().getDate()
+let numberFormat = 1344
+
+
+   // un for para convertir la fecha / el color / el logo
+
+data?.items.forEach(function(item) {
+
+  expirationDate = new Date (item.expiratedAt);
+  numberFormat.toLocaleString('en-US')
+  const formatodeNumero = new Intl.NumberFormat('en-US').format(numberFormat)
+
+formatDate = `${expirationDate.toLocaleString('default', {month:'2-digit'})}/${expirationDate.toLocaleString('default', {year:'2-digit'})}`
+
+  if (item.issueEntity === ' El Gelato') {
+     colorEntity = '#33B5D3'
+  }
+  else if(item.issueEntity === 'Grupo Aceña') {
+    colorEntity = '#be0f0f'
+    logoEntity = require('../assets/images/aceñaLogo.jpeg')
+  }
+ 
+ 
+})
+
+
+
 
   return (
     <View>
@@ -96,10 +118,7 @@ card.id === User?.id
         backgroundColor="#ffffff"
         translucent={false}
       />
-      <ScrollView
-        style={stylesRegister.scrollViewContainer}
-        showsVerticalScrollIndicator={false}
-      >
+     
         <View style={styles.container}>
           <Pressable style={styles.btnPerfil} onPress={handleProfilePress}>
             {/* <Image  source={require('../assets/Screenshot_2023-07-15-10-32-16-115_com.facebook.lite.jpg')}
@@ -138,14 +157,32 @@ card.id === User?.id
           </View>
         </View>
 
-        <View>
-          <Text style={styles.misTarjetas}>Mis tarjetas</Text>
-        </View>
-        <View>
+        
+        <View style={{marginVertical:50}}>
+        <FlatList
+        data={data?.items}
+        renderItem={({item}) => (!item) ? <PlaceHolderCard onRequest={() => navigation.navigate('RequestCardScreen')}/> :
+       < MyCard 
+        address={item.address} 
+        issueEntity={item.issueEntity}
+        vence={formatDate}
+        logo={logoEntity}
+        onPress={()=> navigation.navigate('DetallesCardScreen',{
+          id: item.id,
+          amount:item.minAmountWithoutConfirmation
+         })}
+         color={colorEntity}/> }
+
+        keyExtractor={item => item.id}
+        ListHeaderComponent={() => <Text style={styles.misTarjetas}>Mis tarjetas</Text>}
+      />
+
           {/*
-           ( userCard?.length === 0) ? <PlaceHolderCard/> :
+           ( userCard?.length === 0) ? <PlaceHolderCard onRequest={() => navigation.navigate('RequestCardScreen')}  />  :
            userCard?.map(card =>
-            <MyCard key={card.id} code={card.code} color='#be0f0f'
+            <MyCard key={card.id} address={card.address}  
+            issueEntity={card.issueEntity}
+            color= '#E05E28'
                 minAmountWithoutConfirmation={card.minAmountWithoutConfirmation}
                  vence={card.expiratedAt}
                  onPress={()=> navigation.navigate('DetallesCardScreen',{
@@ -155,8 +192,8 @@ card.id === User?.id
                  />
 
             )
-                */}
-          <MyCard
+               */ }
+       { /*  <MyCard
             onPress={() =>
               navigation.navigate("DetallesCardScreen", {
                 id: "2",
@@ -169,24 +206,8 @@ card.id === User?.id
             entity="Gelato"
             vence="11/25"
             logo={require("../assets/images/icon.png")}
-          />
-          {data?.items?.map((card) => (
-            <>
-              <MyCard
-                key={card.id}
-                code={card.code}
-                color="#be0f0f"
-                minAmountWithoutConfirmation={card.minAmountWithoutConfirmation}
-                vence={card.expiratedAt}
-                onPress={() =>
-                  navigation.navigate("DetallesCardScreen", {
-                    id: card.id,
-                    amount: card.minAmountWithoutConfirmation,
-                  })
-                }
-              />
-            </>
-          ))}
+          />/*}
+         
           {/*<View>
       {data?.items.map((card) => (
         <TouchableOpacity key={card.id} onPress={() => navigation.navigate('DetallesCardScreen',{
@@ -217,12 +238,13 @@ card.id === User?.id
           */}
           <View></View>
         </View>
-      </ScrollView>
+     
     </View>
   );
 };
 const styles = StyleSheet.create({
   container: {
+    flex:1,
     flexDirection: "row",
     margin: 10,
     justifyContent: "space-between",

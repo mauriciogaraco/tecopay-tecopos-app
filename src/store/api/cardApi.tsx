@@ -1,11 +1,16 @@
 
- 
+
+
+
 export interface Card {
-  code:number,
+  address:string,
   minAmountWithoutConfirmation:string;
-  expiratedAt:string
+  expiratedAt: string,
+  color : string 
   id:string
   holderId?:string
+  issueEntity?: string
+  logo:any
 }
 export interface DataOfCard {
   currentPage:number,
@@ -26,9 +31,11 @@ import {
   GlobalDataInterface,
   LoginArgs,
   MeasureInterface,
+  PostCardArgs,
 } from "../intefaces";
 import { cards } from "../../components/utils/MyCard";
 import { apiPay } from "./apiPay";
+import { parseTwoDigitYear } from "moment";
 
 export const cardsApi = apiPay.injectEndpoints({
   endpoints(build) {
@@ -41,8 +48,31 @@ export const cardsApi = apiPay.injectEndpoints({
         }),
         providesTags: ["Card"],
       }),
-
     
+      request: build.mutation<boolean, PostCardArgs>({
+        async queryFn(arg, { dispatch }, extraOptions, baseQuery) {
+          try {
+            const cardRequest = await baseQuery({
+              url:   "/cardRequest",
+              method: "POST",
+              data: arg,
+            });
+          
+            if (cardRequest.data) {
+          
+          
+              return { data: true };
+            }
+            return { error: cardRequest.error };
+          } catch (error) {
+          //  crashlytics().log("Something failed while logging in the user");
+           // crashlytics().recordError(error as any);
+console.log('error login', error)         ;
+   return { error: error };
+          }
+        },
+        invalidatesTags: (result) => (result ? ["Card"] : []),
+      }),
     };
   },
   overrideExisting: true,
@@ -51,6 +81,7 @@ export const cardsApi = apiPay.injectEndpoints({
 export const {
   
   useGetCardQuery,
+  useRequestMutation
  
 } = cardsApi;
 

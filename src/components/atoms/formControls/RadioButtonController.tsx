@@ -10,7 +10,7 @@ type ControlProps = Omit<ControllerProps, "render">;
 
 interface RadioButtonControllerProps {
   controller: ControlProps;
-  data: { key: any; label: string };
+  data: { key: any; label?: string };
 }
 
 export default function RadioButtonController(
@@ -32,7 +32,7 @@ export default function RadioButtonController(
             <FilterBarButtons
               isSelected={value === data.key}
               onPress={() => onChange(data.key)}
-              label={data.label}
+              label={data?.label}
             />
           </>
         )}

@@ -31,14 +31,14 @@ btnText:{
 },
 btnRegisterText:{
     color:'#023E88',
-    fontSize:20,
-    marginTop:5
+    fontSize:16,
+    marginHorizontal:10,
+    marginVertical:10
 },
 newUserContainer:{
     alignItems:'center',
     marginTop:20,
-    
-    
+    flexDirection:'row'
 },
 
 })
