@@ -1,3 +1,3 @@
-import HomeSolid from "../../../assets/icons/home (1).svg";
+import Arrow from "../../../assets/icons/angle-down.svg";
 
-export { HomeSolid };
+export { Arrow };
