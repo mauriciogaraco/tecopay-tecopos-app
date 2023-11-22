@@ -4,7 +4,7 @@
 
 export interface Card {
   address:string,
-  minAmountWithoutConfirmation:string;
+  minAmountWithoutConfirmation:number;
   expiratedAt: string,
   color : string 
   id:string

@@ -37,7 +37,7 @@ const slice = createSlice({
         state.isAuth = true;
       })
       .addMatcher(
-        authApi.endpoints.getUser.matchFulfilled,
+        authApi.endpoints.getMyUser.matchFulfilled,
         (state, action) => {
           state.user = action.payload;
         }

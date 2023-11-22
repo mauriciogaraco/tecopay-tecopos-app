@@ -3,6 +3,8 @@ import { Text,View ,StyleSheet, Pressable,Image, ScrollView, Dimensions} from 'r
 import { stylesRegister } from '../../screens/Auth/LoginScreen'
 //import Layout from './Layout';
 import { StackScreenProps } from '@react-navigation/stack';
+//import { mask } from "react-native-mask-text";
+
 
 const width = Dimensions.get('window').width;
 const height = Dimensions.get('window').height;
@@ -11,7 +13,7 @@ type CardProps = {
   color?: string;
   address:string,
   onPress?: () => void;
-  minAmountWithoutConfirmation?:string;
+  minAmountWithoutConfirmation?:number;
   vence?: string
   issueEntity?:  string
   logo?:any
@@ -21,7 +23,7 @@ type CardProps = {
   color: string;
   address: string;
   onPress?: () => void;
-  minAmountWithoutConfirmation?:string;
+  minAmountWithoutConfirmation?:number;
   vence: string;
   issueEntity: string
   logo?:any
@@ -31,7 +33,10 @@ type CardProps = {
 
  export const MyCard = ({color, address, onPress, minAmountWithoutConfirmation , vence, issueEntity ,logo}:CardProps) =>{
 
+  //const maskedCardNumber = mask(address, "9999 9999 9999")
+
   return(
+   
     <View style={stylesCard.container}>
     <View style={stylesCard.tarjetaContainer} >
 <Pressable style={{
@@ -45,7 +50,10 @@ type CardProps = {
      <Image source={logo} style={stylesCard.imagenLogo}/>
  </View>
 <View style={stylesCard.montoContainer}>
-   <Text style={stylesCard.textMonto}>{minAmountWithoutConfirmation}</Text>
+   <Text style={stylesCard.textMonto}>
+    {minAmountWithoutConfirmation?.toLocaleString('en-US',
+     { minimumFractionDigits: 2, maximumFractionDigits: 2})}</Text>
+
 </View>
 <View style={stylesCard.detallesContainer}>
   <View style={stylesCard.fechaContainer}>

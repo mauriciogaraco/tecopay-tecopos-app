@@ -18,7 +18,7 @@ export type StackMenuProps = {
   NotificationScreen:undefined,
   PerfilScreen:undefined,
   RequestCardScreen:undefined,
-  DetallesCardScreen: {id?: string, amount:string},
+  DetallesCardScreen: {id?: string, amount:number},
 
   PayScreen:undefined,
   TransferScreen:undefined,

@@ -15,6 +15,7 @@ import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
 import { NavigationProp, RouteProp } from "@react-navigation/native";
 import { StackMenuProps } from "../../navigator/HomeNavigation";
 import { formatNumber } from "../../utils/utils";
+import { MyOperations } from "../../components/atoms/MyOperations";
 
 type DetallesScreenProps = {
   navigation: NavigationProp<StackMenuProps, "DetallesCardScreen">;
@@ -103,119 +104,29 @@ export const DetallesCardScreen = ({
           </View>
 
           <View style={styles.historialContainer}>
-            <View style={styles.historial}>
-              <View
-                style={{
-                  alignItems: "flex-start",
-                  justifyContent: "space-between",
-                  // marginVertical: 10,
-                  flexDirection: "row",
-                }}
-              >
-                <View style={styles.recibirHistorial}>
-                  <Image
-                    source={require("../../../assets/icons8-arrow-64.png")}
-                    style={styles.arrowRight}
-                  />
-                </View>
-                <View style={{ marginRight: "auto", marginLeft: 10 }}>
-                  <Text style={{ fontWeight: "700", fontSize: 15 }}>
-                    Mauricio García
-                  </Text>
-                  <View
-                    style={{
-                      flexDirection: "row",
-                      justifyContent: "space-between",
-                    }}
-                  >
-                    <Text
-                      style={{
-                        fontWeight: "700",
-                        fontSize: 14,
-                        color: "#969696",
-                      }}
-                    >
-                      #4455
-                    </Text>
-                    <Text
-                      style={{
-                        fontWeight: "700",
-                        fontSize: 14,
-                        color: "#969696",
-                      }}
-                    >
-                      11/10/23
-                    </Text>
-                  </View>
-                </View>
-                <View>
-                  <Text
-                    style={{ fontSize: 19, color: "#00CC66", marginTop: 6 }}
-                  >
-                    {formatNumber(108989.8)}
-                  </Text>
-                </View>
-              </View>
-            </View>
-            <View style={styles.historial}>
-              <View
-                style={{
-                  alignItems: "flex-start",
-                  justifyContent: "space-between",
-                  marginVertical: 10,
-                  flexDirection: "row",
-                }}
-              >
-                <View style={styles.pagadoHistorial}>
-                  <Image
-                    source={require("../../../assets/icons8-arrow-64.png")}
-                    style={styles.arrowLeft}
-                  />
-                </View>
-                <View style={{ marginRight: "auto", marginLeft: 10 }}>
-                  <Text style={{ fontWeight: "700", fontSize: 18 }}>
-                    Mauricio García
-                  </Text>
-                  <View
-                    style={{
-                      flexDirection: "row",
-                      justifyContent: "space-evenly",
-                    }}
-                  >
-                    <Text
-                      style={{
-                        fontWeight: "700",
-                        fontSize: 15,
-                        color: "#969696",
-                      }}
-                    >
-                      #4455
-                    </Text>
-                    <Text
-                      style={{
-                        fontWeight: "700",
-                        fontSize: 15,
-                        color: "#969696",
-                      }}
-                    >
-                      11/10/23
-                    </Text>
-                  </View>
-                </View>
-                <View>
-                  <Text
-                    style={{
-                      fontWeight: "700",
-                      fontSize: 20,
-                      color: "#CC0000",
-                      marginTop: 6,
-                    }}
-                  >
-                    - 8989.80
-                  </Text>
-                </View>
-              </View>
-            </View>
+            
+              <MyOperations 
+               amountOpe={1000}
+               numberOpe="236"
+               user="mauricio"
+               fetchOpe="11/11/23"
+               amountColor="green"
+
+               
+               sourceOpe ={require('../../../assets/icons8-arrow-64.png')}
+              
+              />
+            
+         <MyOperations 
+          amountOpe={-2333}
+          numberOpe="256"
+          user="mauricio"
+          fetchOpe="11/12/23"
+          amountColor="red"
+
+          
+          sourceOpe ={require('../../../assets/icons8-arrow-64.png')}
+         />
           </View>
         </ScrollView>
       </View>

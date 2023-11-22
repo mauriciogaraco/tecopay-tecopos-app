@@ -105,7 +105,7 @@ console.log('error login', error)         ;
        
       }) ,
    
-      getUser: build.query<User,void>({
+      getMyUser: build.query<User,void>({
         query: () => ({
           url: `/identity/user`,
           method: "GET",
@@ -137,7 +137,7 @@ console.log('error login', error)         ;
 
 export const {
   useLoginMutation,
-  useGetUserQuery,
+  useGetMyUserQuery,
   useLogoutMutation,
   useRefreshTokenMutation,
   useEditUserMutation,
