@@ -1,17 +1,17 @@
 import React from 'react'
 import { createStackNavigator } from '@react-navigation/stack'
-import { NotificationScreen } from '../screens/NotificationScreen';
-import { ProtectedScreen } from '../screens/ProtectedScreen';
-import { PerfilScreen } from '../screens/PerfilScreen';
-import { DetallesCardScreen } from '../screens/DetallesCardScreen';
+import { NotificationScreen } from '../screens/notification/NotificationScreen';
+import { ProtectedScreen } from '../screens/home/ProtectedScreen';
+import { PerfilScreen } from '../screens/profile/PerfilScreen';
+import { DetallesCardScreen } from '../screens/home/DetallesCardScreen';
 
-import { PayScreen } from '../screens/PayScreen';
-import { TransferScreen } from '../screens/TransferScree';
-import { SettingsScreen } from '../screens/SettingsScreen';
-import { RecieveScreen } from '../screens/RecieveScreen';
+import { PayScreen } from '../screens/home/PayScreen';
+import { TransferScreen } from '../screens/home/TransferScree';
+import { SettingsScreen } from '../screens/home/SettingsScreen';
+import { RecieveScreen } from '../screens/home/RecieveScreen';
 
-import { RequestCardScreen } from '../screens/RequestCardScreen';
-import { FormToTransferScreen } from '../screens/qrcode/FormToTransferScreen';
+import { RequestCardScreen } from '../screens/home/RequestCardScreen';
+import { FormToTransferScreen } from '../components/containers/qrcode/FormToTransferScreen';
 
 export type StackMenuProps = {
   ProtectedScreen:undefined,

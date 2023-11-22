@@ -1,7 +1,7 @@
 import React from 'react'
 import {View , Text, Pressable} from 'react-native'
 import { Button } from 'react-native-paper'
-import { styles } from '../../App'
+import { styles } from '../../../App'
 export const TransferScreen = () => {
   return (
    <View>

@@ -1,22 +1,21 @@
 import React ,{useState} from 'react'
 
 import { View, TouchableOpacity, Text, KeyboardAvoidingView, Platform, 
-  ScrollView, Button, StyleSheet, Image, TextInput} from 'react-native'
+  ScrollView, Button, StyleSheet, Image, TextInput, Dimensions} from 'react-native'
 
 import { StackScreenProps } from '@react-navigation/stack';
-import Layout from '../components/utils/Layout';
-import { palette } from '../theme/colors';
+
+import { palette } from '../../theme/colors';
 //import TextInputController from '../components/atoms/formControls/TextInputController';
-import FocusAwareStatusBar from '../components/atoms/FocusAwareStatusBar';
-import Formulario from '../components/utils/Formulario'
-import { ToastMessage } from '../components/ToastMessge';
+import FocusAwareStatusBar from '../../components/atoms/FocusAwareStatusBar';
 
 
 interface Props extends StackScreenProps<any,any>{
 
 }
 
-const width = Layout.window.width;
+const width = Dimensions.get('window').width;
+const height = Dimensions.get('window').height;
 
 export const NotificationScreen = ( {navigation}: Props) => {
   

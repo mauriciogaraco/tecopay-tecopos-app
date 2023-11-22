@@ -1,7 +1,7 @@
 import axios from "axios";
 import { useAppSelector } from "../hooks";
 import { SelectToken } from "../slices/systemSlice";
-import { cards } from "../../components/utils/MyCard";
+import { cards } from "../../components/atoms/MyCard";
 
 
 

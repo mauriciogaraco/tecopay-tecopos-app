@@ -1,11 +1,12 @@
 import React from  'react'
-import { Text,View ,StyleSheet, Pressable,Image, ScrollView} from 'react-native'
-import { stylesRegister } from '../../screens/LoginScreen'
-import Layout from './Layout';
+import { Text,View ,StyleSheet, Pressable,Image, ScrollView, Dimensions} from 'react-native'
+import { stylesRegister } from '../../screens/Auth/LoginScreen'
+//import Layout from './Layout';
 import { StackScreenProps } from '@react-navigation/stack';
 
- 
-const width = Layout.window.width;
+const width = Dimensions.get('window').width;
+const height = Dimensions.get('window').height;
+
 type CardProps = {
   color?: string;
   address:string,

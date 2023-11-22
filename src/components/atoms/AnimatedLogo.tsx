@@ -1,10 +1,12 @@
-import { StyleSheet } from "react-native";
+import { Dimensions, StyleSheet } from "react-native";
 import React from "react";
 import { View } from "moti";
 import { palette } from "../../theme/colors";
-import Layout from "../utils/Layout";
 
-const logoSize = Layout.window.width * 0.2;
+const width = Dimensions.get('window').width;
+const height = Dimensions.get('window').height;
+
+const logoSize =width * 0.2;
 const logoPiecesSize = logoSize / 2.5;
 
 export default function AnimatedLogo() {

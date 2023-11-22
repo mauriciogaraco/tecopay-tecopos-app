@@ -8,13 +8,13 @@ import {
   Button,
   Pressable,
 } from "react-native";
-import { stylesCard } from "../components/utils/MyCard";
-import { stylesRegister } from "./LoginScreen";
+import { stylesCard } from "../../components/atoms/MyCard";
+import { stylesRegister } from "../Auth/LoginScreen";
 import { IconButton } from "react-native-paper";
-import FocusAwareStatusBar from "../components/atoms/FocusAwareStatusBar";
+import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
 import { NavigationProp, RouteProp } from "@react-navigation/native";
-import { StackMenuProps } from "../navigator/HomeNavigation";
-import { formatNumber } from "../utils/utils";
+import { StackMenuProps } from "../../navigator/HomeNavigation";
+import { formatNumber } from "../../utils/utils";
 
 type DetallesScreenProps = {
   navigation: NavigationProp<StackMenuProps, "DetallesCardScreen">;
@@ -54,7 +54,7 @@ export const DetallesCardScreen = ({
         >
           <View style={styles.montoContainer}>
             <Image
-              source={require("../../assets/logo.png")}
+              source={require("../../../assets/logo.png")}
               style={styles.logoPuntos}
             />
             <Text style={styles.textMonto}>{formatNumber(1089.8)}</Text>
@@ -63,7 +63,7 @@ export const DetallesCardScreen = ({
             <View style={styles.Operaciones}>
               <Pressable style={styles.btnOpe} onPress={handelPressPay}>
                 <Image
-                  source={require("../../assets/icons8-plus-64.png")}
+                  source={require("../../../assets/icons8-plus-64.png")}
                   style={styles.iconsOpe}
                 />
               </Pressable>
@@ -72,7 +72,7 @@ export const DetallesCardScreen = ({
             <View style={styles.Operaciones}>
               <Pressable style={styles.btnTransf} onPress={handelPressTransfer}>
                 <Image
-                  source={require("../../assets/icons8-arrow-64.png")}
+                  source={require("../../../assets/icons8-arrow-64.png")}
                   style={styles.arrowLeft}
                 />
               </Pressable>
@@ -81,7 +81,7 @@ export const DetallesCardScreen = ({
             <View style={styles.Operaciones}>
               <Pressable style={styles.btnRecibir} onPress={handelPressReceive}>
                 <Image
-                  source={require("../../assets/icons8-arrow-64.png")}
+                  source={require("../../../assets/icons8-arrow-64.png")}
                   style={styles.arrowRight}
                 />
               </Pressable>
@@ -90,7 +90,7 @@ export const DetallesCardScreen = ({
             <View style={styles.Operaciones}>
               <Pressable style={styles.btnNut} onPress={handelPressSettings}>
                 <Image
-                  source={require("../../assets/icons8-production-order-96.png")}
+                  source={require("../../../assets/icons8-production-order-96.png")}
                   style={styles.iconsOpe}
                 />
               </Pressable>
@@ -114,7 +114,7 @@ export const DetallesCardScreen = ({
               >
                 <View style={styles.recibirHistorial}>
                   <Image
-                    source={require("../../assets/icons8-arrow-64.png")}
+                    source={require("../../../assets/icons8-arrow-64.png")}
                     style={styles.arrowRight}
                   />
                 </View>
@@ -168,7 +168,7 @@ export const DetallesCardScreen = ({
               >
                 <View style={styles.pagadoHistorial}>
                   <Image
-                    source={require("../../assets/icons8-arrow-64.png")}
+                    source={require("../../../assets/icons8-arrow-64.png")}
                     style={styles.arrowLeft}
                   />
                 </View>

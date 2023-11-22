@@ -2,17 +2,17 @@
 import React, { useState } from 'react'
 import { View,Text , StyleSheet, TouchableOpacity, ScrollView} from 'react-native'
 import { Button, TextInput } from 'react-native-paper'
-import { palette } from '../theme/colors'
-import Layout from '../utils/Layout';
-import TextInputController from '../components/atoms/formControls/TextInputController';
+import { palette } from '../../theme/colors'
+import Layout from '../../utils/Layout';
+import TextInputController from '../../components/atoms/formControls/TextInputController';
 import { useForm } from 'react-hook-form';
-import { validateEmail } from '../utils/validation';
+import { validateEmail } from '../../utils/validation';
 import { Fontisto } from '@expo/vector-icons';
-import { loginStyles } from '../theme/loginTheme';
-import RadioButtonController from '../components/atoms/formControls/RadioButtonController';
-import { useRequestMutation } from '../store/api/cardApi';
+import { loginStyles } from '../../theme/loginTheme';
+import RadioButtonController from '../../components/atoms/formControls/RadioButtonController';
+import { useRequestMutation } from '../../store/api/cardApi';
 import Toast from 'react-native-toast-message';
-import FocusAwareStatusBar from '../components/atoms/FocusAwareStatusBar';
+import FocusAwareStatusBar from '../../components/atoms/FocusAwareStatusBar';
 import { NavigationProp } from '@react-navigation/native';
 
 

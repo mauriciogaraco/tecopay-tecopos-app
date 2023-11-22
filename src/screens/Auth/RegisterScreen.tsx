@@ -10,30 +10,32 @@ import {
   ScrollView,
   StyleSheet,
   ToastAndroid,
+  Dimensions,
 } from "react-native";
-import { Background } from "../components/Background";
-import { TecoLogo } from "../components/TecoLogo";
-import { loginStyles } from "../theme/loginTheme";
+
+import { loginStyles } from "../../theme/loginTheme";
 
 import { StackScreenProps } from "@react-navigation/stack";
-import FocusAwareStatusBar from "../components/atoms/FocusAwareStatusBar";
-import { palette } from "../theme/colors";
-import Layout from "../components/utils/Layout";
-import Formulario from "../components/utils/Formulario";
+import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
+import { palette } from "../../theme/colors";
+
+
 import { stylesRegister } from "./LoginScreen";
-import FormularioRegister from "../components/utils/FormularioRegister";
+
 import Toast from "react-native-toast-message";
 
 import { useForm } from "react-hook-form";
 import { Fontisto, Ionicons } from "@expo/vector-icons";
-import TextInputController from "../components/atoms/formControls/TextInputController";
-import { validateEmail } from "../utils/validation";
+import TextInputController from "../../components/atoms/formControls/TextInputController";
+import { validateEmail } from "../../utils/validation";
 import {
   useLoginMutation,
   useRefreshTokenMutation,
-} from "../store/api/authApi";
-import { useRegisterMutation } from "../store/api/authApi";
-import { AxiosError } from "axios";
+} from "../../store/api/authApi";
+import { useRegisterMutation } from "../../store/api/authApi";
+
+const width = Dimensions.get('window').width;
+const height = Dimensions.get('window').height;
 
 interface Props extends StackScreenProps<any, any> {}
 
@@ -83,7 +85,7 @@ export const RegisterScreen = ({ navigation }: Props) => {
       });
   };
 
-  const width = Layout.window.width;
+  
 
   return (
     <KeyboardAvoidingView
@@ -102,7 +104,7 @@ export const RegisterScreen = ({ navigation }: Props) => {
         <View style={stylesRegister.containerStyle}>
           <View style={stylesRegister.sliderContainerStyle}>
             <Image
-              source={require("../../assets/logo-w.png")}
+              source={require("../../../assets/logo-w.png")}
               resizeMode="contain"
               resizeMethod="resize"
               style={stylesRegister.logo}

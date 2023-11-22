@@ -11,28 +11,28 @@ import {
   StyleSheet,
   Image,
   ToastAndroid,
+  Dimensions,
 } from "react-native";
 import { TextInput, Button } from "react-native-paper";
-import { TecoLogo } from "../components/TecoLogo";
-import { loginStyles } from "../theme/loginTheme";
-import { validateEmail } from "../utils/validation";
+
+import { loginStyles } from "../../theme/loginTheme";
+import { validateEmail } from "../../utils/validation";
 import { StackScreenProps } from "@react-navigation/stack";
-import Layout from "../components/utils/Layout";
-import { palette } from "../theme/colors";
-//import TextInputController from '../components/atoms/formControls/TextInputController';
-import FocusAwareStatusBar from "../components/atoms/FocusAwareStatusBar";
-import Formulario from "../components/utils/Formulario";
-import FormularioRegister from "../components/utils/FormularioRegister";
-import { IconButton } from "react-native-paper";
-import { useLoginMutation } from "../store/api/authApi";
+
+import { palette } from "../../theme/colors";
+
+import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
+
+import { useLoginMutation } from "../../store/api/authApi";
 import Toast from "react-native-toast-message";
 import { useForm } from "react-hook-form";
-import TextInputController from "../components/atoms/formControls/TextInputController";
-//import { AuthContext } from '../../Redux/authContext'
+import TextInputController from "../../components/atoms/formControls/TextInputController";
+
 
 interface Props extends StackScreenProps<any, any> {}
 
-const width = Layout.window.width;
+const width = Dimensions.get('window').width;
+const height = Dimensions.get('window').height;
 
 export const LoginScreen = ({ navigation }: Props) => {
   const [showPassword, setShowPassword] = useState(false);
@@ -88,7 +88,7 @@ export const LoginScreen = ({ navigation }: Props) => {
         <View style={stylesRegister.containerStyle}>
           <View style={stylesRegister.sliderContainerStyle}>
             <Image
-              source={require("../../assets/logo-w.png")}
+              source={require("../../../assets/logo-w.png")}
               resizeMode="contain"
               resizeMethod="resize"
               style={stylesRegister.logo}

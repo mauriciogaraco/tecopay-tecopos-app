@@ -1,8 +1,8 @@
 import React from "react";
 import { createStackNavigator } from "@react-navigation/stack";
-import { LoginScreen } from "../screens/LoginScreen";
-import { RegisterScreen } from "../screens/RegisterScreen";
-import { ProtectedScreen } from "../screens/ProtectedScreen";
+import { LoginScreen } from "../screens/Auth/LoginScreen";
+import { RegisterScreen } from "../screens/Auth/RegisterScreen";
+import { ProtectedScreen } from "../screens/home/ProtectedScreen";
 import { useAppSelector } from "../store/hooks";
 import { useSelector } from "react-redux";
 import { selectCurrentAuth } from "../store/slices/sessionSlice";
@@ -11,7 +11,7 @@ import { RootState } from "../store/root";
 const Stack = createStackNavigator();
 //const auth = useSelector(selectCurrentAuth);
 //const {isAuth} = useSelector((state:any)=> state.session)
-export const Navigator = () => {
+export const AuthNavigator = () => {
   return (
     <Stack.Navigator
       screenOptions={{

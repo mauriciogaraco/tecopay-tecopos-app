@@ -33,7 +33,7 @@ import {
   MeasureInterface,
   PostCardArgs,
 } from "../intefaces";
-import { cards } from "../../components/utils/MyCard";
+import { cards } from "../../components/atoms/MyCard";
 import { apiPay } from "./apiPay";
 import { parseTwoDigitYear } from "moment";
 

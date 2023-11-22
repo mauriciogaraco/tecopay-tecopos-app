@@ -1,20 +1,20 @@
 import React, { useEffect, useState } from "react";
 import { Text, View, StyleSheet, Image, Pressable, Button } from "react-native";
-import { palette } from "../theme/colors";
-import { useLogoutMutation } from "../store/api/authApi";
-import RenderItemNavList from "../components/atoms/RenderItemNavList";
+import { palette } from "../../theme/colors";
+import { useLogoutMutation } from "../../store/api/authApi";
+import RenderItemNavList from "../../components/atoms/RenderItemNavList";
 
-import { useAppSelector } from "../store/hooks";
-import { selectCurrentUser } from "../store/slices/sessionSlice";
+import { useAppSelector } from "../../store/hooks";
+import { selectCurrentUser } from "../../store/slices/sessionSlice";
 import { NavigationProp } from "@react-navigation/native";
-import FocusAwareStatusBar from "../components/atoms/FocusAwareStatusBar";
+import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
 import { white } from "react-native-paper/lib/typescript/styles/themes/v2/colors";
 import Icon from "react-native-paper/lib/typescript/components/Icon";
 import { Fontisto } from "@expo/vector-icons";
 
-import { LoadingPage } from "../components/containers/LoadingPage";
-import { Loading } from "../components/containers/Loading";
-import AvatarComponent from "../components/atoms/AvatarComponent";
+import { LoadingPage } from "../../components/containers/LoadingPage";
+import { Loading } from "../../components/containers/Loading";
+import AvatarComponent from "../../components/atoms/AvatarComponent";
 import { Avatar, IconButton } from "react-native-paper";
 
 type PerfilScreenProps = {
@@ -51,7 +51,7 @@ if(isLoading){
             </Text>
           </View>
           <Image
-            source={require("../../assets/right-arrow.svg")}
+            source={require("../../../assets/right-arrow.svg")}
             style={{
               width: 20,
               height: 20,

@@ -6,14 +6,16 @@ import { selectCurrentAuth } from "../store/slices/sessionSlice";
 
 import { selectRegisterAuth } from "../store/slices/registerSlice";
 import { HomeNavigation } from "./HomeNavigation";
-import { Navigator } from "./Navigator";
+import { AuthNavigator } from "./AuthNavigator";
+
+
 
 export default function MainNavigatior() {
   const auth = useSelector(selectCurrentAuth);
   //const registerAuth = useSelector(selectRegisterAuth)
   return (
     <NavigationContainer>
-      {!auth ? <Navigator /> : <HomeNavigation />}
+      {!auth ? <AuthNavigator /> : <HomeNavigation />}
     </NavigationContainer>
   );
 }

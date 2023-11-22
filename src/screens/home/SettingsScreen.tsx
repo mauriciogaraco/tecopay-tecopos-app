@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { View, Text, StyleSheet, Image, Pressable } from "react-native";
 import { Button, TextInput } from "react-native-paper";
-import { palette } from "../theme/colors";
-import TextInputController from "../components/atoms/formControls/TextInputController";
+import { palette } from "../../theme/colors";
+import TextInputController from "../../components/atoms/formControls/TextInputController";
 import { useForm } from "react-hook-form";
 import { Ionicons } from "@expo/vector-icons";
-import { loginStyles } from "../theme/loginTheme";
+import { loginStyles } from "../../theme/loginTheme";
 import Toast from "react-native-toast-message";
 
 export const SettingsScreen = () => {
@@ -69,7 +69,7 @@ export const SettingsScreen = () => {
             autoCapitalize={"none"}
             keyboardType="numeric"
             returnKeyType="next"
-            right={<Image source={require("../../assets/logo.png")} />}
+            right={<Image source={require("../../../assets/logo.png")} />}
           />
           <Text style={{ fontSize: 16, fontWeight: "500", marginLeft: 10 }}>
             Pin de Seguridad

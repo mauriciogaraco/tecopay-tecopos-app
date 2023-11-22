@@ -10,28 +10,28 @@ import {
   FlatList,
 } from "react-native";
 
-import FocusAwareStatusBar from "../components/atoms/FocusAwareStatusBar";
+import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
 
 //import { RootSiblingParent } from 'react-native-root-siblings'
 
-import { stylesRegister } from "./LoginScreen";
+import { stylesRegister } from "../Auth/LoginScreen";
 import { NavigationProp } from "@react-navigation/native";
 
-import { useGetUserQuery } from "../store/api/authApi";
+import { useGetUserQuery } from "../../store/api/authApi";
 
-import DispatchDetailsSkeleton from "../components/atoms/skeletons/MySkeleton";
-import { ErrorPage } from "../components/containers/ErrorPage";
-import { MessageError } from "../components/containers/MessageError";
+import DispatchDetailsSkeleton from "../../components/atoms/skeletons/MySkeleton";
+import { ErrorPage } from "../../components/containers/ErrorPage";
+import { MessageError } from "../../components/containers/MessageError";
 import { Avatar } from "react-native-paper";
-import { useGetCardQuery } from "../store/api/cardApi";
-import { selectAllCards } from "../store/slices/cardSlice";
-import { MyCard } from "../components/utils/MyCard";
-import { StackMenuProps } from "../navigator/HomeNavigation";
-import { PlaceHolderCard } from "../components/utils/PlaceHolderCard";
+import { useGetCardQuery } from "../../store/api/cardApi";
+import { selectAllCards } from "../../store/slices/cardSlice";
+import { MyCard } from "../../components/atoms/MyCard";
+import { StackMenuProps } from "../../navigator/HomeNavigation";
+import { PlaceHolderCard } from "../../components/atoms/PlaceHolderCard";
 import { Skeleton } from "moti/skeleton";
 import Toast from "react-native-toast-message";
 import { useEffect } from "react";
-import { formatDate } from "../utils/utils";
+import { formatDate } from "../../utils/utils";
 
 type ProtectedScreenProps = {
   navigation: NavigationProp<StackMenuProps>;
@@ -44,7 +44,7 @@ export const ProtectedScreen = (
   { navigation }: ProtectedScreenProps,
   { message }: Props
 ) => {
-  const { data: User } = useGetUserQuery();
+  const { data: user } = useGetUserQuery();
 
   //const [cards, setCards] = useState<cards[]>([]);
   // const [loading, setLoading] = useState<boolean>(true);
@@ -80,7 +80,7 @@ card.id === User?.id
   const userCard = data?.items;
 
   let colorEntity = "#E05E28";
-  let logoEntity = require("../../assets/images/icon.png");
+  let logoEntity = require("../../../assets/images/icon.png");
 
   let expirationDate = new Date();
   let formatDate: any = new Date().getDate();
@@ -101,7 +101,7 @@ card.id === User?.id
       colorEntity = "#33B5D3";
     } else if (item.issueEntity === "Grupo Aceña") {
       colorEntity = "#be0f0f";
-      logoEntity = require("../../assets/images/aceñaLogo.jpeg");
+      logoEntity = require("../../../assets/images/aceñaLogo.jpeg");
     }
   });
 
@@ -117,7 +117,7 @@ card.id === User?.id
         <Pressable style={styles.btnPerfil} onPress={handleProfilePress}>
           {/* <Image  source={require('../assets/Screenshot_2023-07-15-10-32-16-115_com.facebook.lite.jpg')}
             style={styles.perfil}  />*/}
-          {!User?.avatar ? (
+          {!user?.avatar ? (
             <Text
               style={{
                 fontWeight: "bold",
@@ -127,10 +127,10 @@ card.id === User?.id
                 justifyContent: "center",
               }}
             >
-              {User?.username.charAt(0).toUpperCase()}
+              {user?.username.charAt(0).toUpperCase()}
             </Text>
           ) : (
-            User.avatar
+            user.avatar //poner el avatar component
           )}
         </Pressable>
         <View style={styles.nombreContaine}>
@@ -138,13 +138,13 @@ card.id === User?.id
 
           <Text style={styles.userName}>
             {" "}
-            {User?.username} i : {User?.id}{" "}
+            {user?.username || user?.displayName}{" "}
           </Text>
         </View>
         <View>
           <Pressable onPress={handleNotifPress} style={styles.btnNotif}>
             <Image
-              source={require("../../assets/icons8-bell-100.png")}
+              source={require("../../../assets/icons8-bell-100.png")}
               style={{ width: 20, height: 20 }}
             />
           </Pressable>
