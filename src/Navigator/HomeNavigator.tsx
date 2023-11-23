@@ -1,14 +1,13 @@
 import { createStackNavigator } from "@react-navigation/stack";
 import { HomeParamList } from "./types";
 import AppBar from "../components/containers/AppBar";
-import { ProtectedScreen } from "../screens/ProtectedScreen";
-import { DetallesCardScreen } from "../screens/DetallesCardScreen";
-import { Appbar } from "react-native-paper";
-import { PayScreen } from "../screens/PayScreen";
-import { TransferScreen } from "../screens/TransferScree";
-import { RecieveScreen } from "../screens/RecieveScreen";
-import { SettingsScreen } from "../screens/SettingsScreen";
-import { RequestCardScreen } from "../screens/RequestCardScreen";
+import { ProtectedScreen } from "../screens/home/ProtectedScreen";
+import { DetallesCardScreen } from "../screens/home/DetallesCardScreen";
+import { PayScreen } from "../screens/home/PayScreen";
+import { TransferScreen } from "../screens/home/TransferScree";
+import { RecieveScreen } from "../screens/home/RecieveScreen";
+import { SettingsScreen } from "../screens/home/SettingsScreen";
+import { RequestCardScreen } from "../screens/home/RequestCardScreen";
 
 const HomeStack = createStackNavigator<HomeParamList>();
 

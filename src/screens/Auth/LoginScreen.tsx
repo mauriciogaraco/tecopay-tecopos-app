@@ -28,18 +28,15 @@ import Toast from "react-native-toast-message";
 import { useForm } from "react-hook-form";
 
 import TextInputController from "../../components/atoms/formControls/TextInputController";
-import { AuthenticationParamList } from "../../Navigator/types";
-
-
+import { AuthenticationParamList } from "../../navigator/types";
 
 //import { AuthContext } from '../../Redux/authContext'
-
 
 interface Props
   extends StackScreenProps<AuthenticationParamList, "LoginScreen"> {}
 
-const width = Dimensions.get('window').width;
-const height = Dimensions.get('window').height;
+const width = Dimensions.get("window").width;
+const height = Dimensions.get("window").height;
 
 export const LoginScreen = ({ navigation }: Props) => {
   const [showPassword, setShowPassword] = useState(false);

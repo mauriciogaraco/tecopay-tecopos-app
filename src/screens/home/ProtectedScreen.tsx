@@ -15,46 +15,36 @@ import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
 //import { RootSiblingParent } from 'react-native-root-siblings'
 
 import { stylesRegister } from "../Auth/LoginScreen";
-import { NavigationProp } from "@react-navigation/native";
-
-
+import { CommonActions, NavigationProp } from "@react-navigation/native";
 
 import DispatchDetailsSkeleton from "../../components/atoms/skeletons/MySkeleton";
 import { ErrorPage } from "../../components/containers/ErrorPage";
 import { MessageError } from "../../components/containers/MessageError";
 import { Avatar } from "react-native-paper";
-import {  useGetCardQuery } from "../../store/api/cardApi";
+import { useGetCardQuery } from "../../store/api/cardApi";
 
 import { MyCard } from "../../components/atoms/MyCard";
-import { StackMenuProps } from "../../navigator/HomeNavigation";
 import { PlaceHolderCard } from "../../components/atoms/PlaceHolderCard";
 
 import moment from "moment";
 import { NavBar } from "../../components/atoms/NavBar";
+import { StackScreenProps } from "@react-navigation/stack";
+import { HomeParamList } from "../../Navigator/types";
 
-type ProtectedScreenProps = {
-  navigation: NavigationProp<StackMenuProps>;
-};
+interface ProtectedScreenProps
+  extends StackScreenProps<HomeParamList, "ProtectedScreen"> {}
 interface Props {
   message?: string | boolean;
 }
 
-export const ProtectedScreen = (
-  { navigation }: ProtectedScreenProps,
-  { message }: Props
-) => {
-
-
+export const ProtectedScreen = ({ navigation }: ProtectedScreenProps) => {
   //const [cards, setCards] = useState<cards[]>([]);
   // const [loading, setLoading] = useState<boolean>(true);
   //const [error, setError] = useState<string | null>(null);
 
   const { data: data, isError, isSuccess, isLoading } = useGetCardQuery();
 
-
-
-
- /*
+  /*
   const handleDetallesfPress = () => {
     navigation.navigate('DetallesCardScreen');
   };
@@ -71,25 +61,19 @@ card.id === User?.id
 );*/
   const userCard = data?.items;
 
-  
   let logoEntity = require("../../../assets/images/icon.png");
-
 
   let numberFormat = 1344;
 
   // un for para convertir la fecha / el color / el logo
 
   data?.items.forEach(function (item) {
-   
     numberFormat.toLocaleString("en-US");
     const formatodeNumero = new Intl.NumberFormat("en-US").format(numberFormat);
-     if (item.issueEntity === "Grupo Aceña") {
-      
+    if (item.issueEntity === "Grupo Aceña") {
       logoEntity = require("../../../assets/images/aceñaLogo.jpeg");
     }
   });
-
-
 
   return (
     <View>
@@ -100,13 +84,26 @@ card.id === User?.id
       />
 
       <View style={styles.container}>
-        <NavBar 
-        onProfile={()=> navigation.navigate("PerfilScreen")}
-        onNotifications={()=> navigation.navigate("NotificationScreen") }/>
+        <NavBar
+          onProfile={() => {
+            // navigation.dispatch(
+            //   CommonActions.navigate({
+            //     name: "ProfileNavigator",
+            //   })
+            // );
+            console.log("navigate");
+            //@ts-ignore
+            navigation.navigate("ProfileNavigator", {
+              screen: "PerfilScreen",
+            });
+          }}
+          //@ts-ignore
+          onNotifications={() => navigation.navigate("NotificationScreen")}
+        />
       </View>
 
       <View style={{ marginVertical: 50 }}>
-       {/* <MyCard address="23456789" color="green" minAmountWithoutConfirmation={1234} 
+        {/* <MyCard address="23456789" color="green" minAmountWithoutConfirmation={1234} 
         
         onPress={() =>
           navigation.navigate("DetallesCardScreen", {
@@ -117,24 +114,27 @@ card.id === User?.id
         />*/}
         <FlatList
           data={data?.items}
-          renderItem={({ item }) =>
-           
-             
-              <MyCard
-                address={item.address}
-                issueEntity={item.issueEntity}
-                vence={moment(item.expiratedAt).format('MM/YY')}
-                logo={logoEntity}
-                minAmountWithoutConfirmation={!item.minAmountWithoutConfirmation ? 0 :item.minAmountWithoutConfirmation}
-                onPress={() =>
-                  navigation.navigate("DetallesCardScreen", {
-                    id: item.id,
-                    amount: item.minAmountWithoutConfirmation,
-                  })
-                }
-                color={!item.color? '#cfc6c6': item.color}
-              />
-          }
+          renderItem={({ item }) => (
+            <MyCard
+              address={item.address}
+              issueEntity={item.issueEntity}
+              vence={moment(item.expiratedAt).format("MM/YY")}
+              logo={logoEntity}
+              minAmountWithoutConfirmation={
+                !item.minAmountWithoutConfirmation
+                  ? 0
+                  : item.minAmountWithoutConfirmation
+              }
+              onPress={() =>
+                navigation.navigate("CardDetailsScreen", {
+                  cardId: Number(item.id),
+                  accountBalance: item.minAmountWithoutConfirmation,
+                  entityName: item.issueEntity || "Detalles",
+                })
+              }
+              color={!item.color ? "#cfc6c6" : item.color}
+            />
+          )}
           keyExtractor={(item) => item.id}
           ListHeaderComponent={() => (
             <Text style={styles.misTarjetas}>Mis tarjetas</Text>
@@ -160,7 +160,6 @@ card.id === User?.id
             entidad='Aceña' vence='11/25' logo={require('../assets/images/aceñaLogo.jpeg')}/>
 
           */}
-        
       </View>
     </View>
   );

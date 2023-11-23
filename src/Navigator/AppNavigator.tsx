@@ -1,9 +1,10 @@
 import React from "react";
 import { createStackNavigator } from "@react-navigation/stack";
-import { AppParamList } from "./types";
 import { HomeNavigator } from "./HomeNavigator";
-import { NotificationScreen } from "../screens/NotificationScreen";
 import AppBar from "../components/containers/AppBar";
+import { NotificationScreen } from "../screens/notification/NotificationScreen";
+import { AppParamList } from "./types";
+import { ProfileNavigator } from "./ProfileNavigator";
 
 const AppStack = createStackNavigator<AppParamList>();
 
@@ -14,7 +15,7 @@ export const AppNavigator = () => {
       screenOptions={{ headerShown: false }}
     >
       <AppStack.Screen name="HomeNavigator" component={HomeNavigator} />
-      <AppStack.Screen name="ProfileNavigator" component={HomeNavigator} />
+      <AppStack.Screen name="ProfileNavigator" component={ProfileNavigator} />
       <AppStack.Screen
         name="NotificationScreen"
         options={{

@@ -1,28 +1,32 @@
 import { createStackNavigator } from "@react-navigation/stack";
 import { PerfilScreen } from "../screens/profile/PerfilScreen";
+import { ProfileParamList } from "./types";
+import AppBar from "../components/containers/AppBar";
 
-export type StackMenuProps = {
+const Stack = createStackNavigator<ProfileParamList>();
 
-    PerfilScreen:undefined,
-  
-  } 
-  
-  const Stack = createStackNavigator<StackMenuProps>();
-  
-  
-  export const HomeNavigation = () => {
-    return (
-      <Stack.Navigator screenOptions={{
-          headerShown:true, 
-          cardStyle: {backgroundColor:'white' }
-          }}>
-          
-          <Stack.Screen name='PerfilScreen' component={PerfilScreen} options={{ title: 'Perfil', headerShown:false }} />
-          
-          
-       
-          
-      </Stack.Navigator>
-    )
-  }
-  
+export const ProfileNavigator = () => {
+  return (
+    <Stack.Navigator
+      screenOptions={{
+        headerShown: true,
+        cardStyle: { backgroundColor: "white" },
+        header: ({ navigation, route, options, back }) => {
+          return (
+            <AppBar
+              title={options.title || ""}
+              back={back}
+              navigation={navigation}
+            />
+          );
+        },
+      }}
+    >
+      <Stack.Screen
+        name="PerfilScreen"
+        component={PerfilScreen}
+        options={{ title: "Perfil", headerShown: false }}
+      />
+    </Stack.Navigator>
+  );
+};

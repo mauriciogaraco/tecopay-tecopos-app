@@ -13,17 +13,11 @@ import { stylesRegister } from "../Auth/LoginScreen";
 import { IconButton } from "react-native-paper";
 import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
 import { NavigationProp, RouteProp } from "@react-navigation/native";
-<<<<<<< HEAD:src/screens/home/DetallesCardScreen.tsx
 
-import { formatNumber } from "../../utils/utils";
 import { MyOperations } from "../../components/atoms/MyOperations";
-import { HomeParamList } from "../../Navigator/types";
+import { HomeParamList } from "../../navigator/types";
 import { StackScreenProps } from "@react-navigation/stack";
-=======
-import { formatNumber } from "../utils/utils";
-//import { HomeParamList } from "../navigator/types";
-import { StackScreenProps } from "@react-navigation/stack";
->>>>>>> 3d4a3ac7ce439fc2e390529ea0bc5b7ad24cf715:src/screens/DetallesCardScreen.tsx
+import { formatNumber } from "../../utils/utils";
 
 interface DetallesScreenProps
   extends StackScreenProps<HomeParamList, "CardDetailsScreen"> {}
@@ -110,29 +104,23 @@ export const DetallesCardScreen = ({
           </View>
 
           <View style={styles.historialContainer}>
-            
-              <MyOperations 
-               amountOpe={1000}
-               numberOpe="236"
-               user="mauricio"
-               fetchOpe="11/11/23"
-               amountColor="green"
+            <MyOperations
+              amountOpe={1000}
+              numberOpe="236"
+              user="mauricio"
+              fetchOpe="11/11/23"
+              amountColor="green"
+              sourceOpe={require("../../../assets/icons8-arrow-64.png")}
+            />
 
-               
-               sourceOpe ={require('../../../assets/icons8-arrow-64.png')}
-              
-              />
-            
-         <MyOperations 
-          amountOpe={-2333}
-          numberOpe="256"
-          user="mauricio"
-          fetchOpe="11/12/23"
-          amountColor="red"
-
-          
-          sourceOpe ={require('../../../assets/icons8-arrow-64.png')}
-         />
+            <MyOperations
+              amountOpe={-2333}
+              numberOpe="256"
+              user="mauricio"
+              fetchOpe="11/12/23"
+              amountColor="red"
+              sourceOpe={require("../../../assets/icons8-arrow-64.png")}
+            />
           </View>
         </ScrollView>
       </View>

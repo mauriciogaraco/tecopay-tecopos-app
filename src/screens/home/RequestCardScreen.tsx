@@ -1,24 +1,3 @@
-<<<<<<< HEAD:src/screens/home/RequestCardScreen.tsx
-
-import React, { useState } from 'react'
-import { View,Text , StyleSheet, TouchableOpacity, ScrollView} from 'react-native'
-import { Button, TextInput } from 'react-native-paper'
-import { palette } from '../../theme/colors'
-import Layout from '../../utils/Layout';
-import TextInputController from '../../components/atoms/formControls/TextInputController';
-import { useForm } from 'react-hook-form';
-import { validateEmail } from '../../utils/validation';
-import { Fontisto } from '@expo/vector-icons';
-import { loginStyles } from '../../theme/loginTheme';
-import RadioButtonController from '../../components/atoms/formControls/RadioButtonController';
-import { useRequestMutation } from '../../store/api/cardApi';
-import Toast from 'react-native-toast-message';
-import FocusAwareStatusBar from '../../components/atoms/FocusAwareStatusBar';
-import { NavigationProp } from '@react-navigation/native';
-
-
-
-=======
 import React, { useState } from "react";
 import {
   View,
@@ -28,19 +7,18 @@ import {
   ScrollView,
 } from "react-native";
 import { Button, TextInput } from "react-native-paper";
-import { palette } from "../theme/colors";
-import Layout from "../utils/Layout";
-import TextInputController from "../components/atoms/formControls/TextInputController";
+import { palette } from "../../theme/colors";
+import Layout from "../../utils/Layout";
+import TextInputController from "../../components/atoms/formControls/TextInputController";
 import { useForm } from "react-hook-form";
-import { validateEmail } from "../utils/validation";
+import { validateEmail } from "../../utils/validation";
 import { Fontisto } from "@expo/vector-icons";
-import { loginStyles } from "../theme/loginTheme";
-import RadioButtonController from "../components/atoms/formControls/RadioButtonController";
-import { useRequestMutation } from "../store/api/cardApi";
+import { loginStyles } from "../../theme/loginTheme";
+import RadioButtonController from "../../components/atoms/formControls/RadioButtonController";
+import { useRequestMutation } from "../../store/api/cardApi";
 import Toast from "react-native-toast-message";
-import FocusAwareStatusBar from "../components/atoms/FocusAwareStatusBar";
+import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
 import { NavigationProp } from "@react-navigation/native";
->>>>>>> 3d4a3ac7ce439fc2e390529ea0bc5b7ad24cf715:src/screens/RequestCardScreen.tsx
 
 const width = Layout.window.width;
 

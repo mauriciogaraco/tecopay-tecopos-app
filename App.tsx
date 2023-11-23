@@ -21,7 +21,7 @@ import { ThemeProvider } from "./src/Context/theme/ThemeContext";
 import { CombinedLightTheme } from "./src/theme/colors";
 
 /*
-import { Navigator } from './src/Navigator/Navigator';
+import { Navigator } from './src/navigator/navigator';
 import * as Font from 'expo-font' */
 
 export default function App() {

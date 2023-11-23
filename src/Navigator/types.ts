@@ -1,5 +1,3 @@
-import { StackScreenProps } from "@react-navigation/stack";
-
 export type MainParamList = {
   AppNavigator: undefined;
   AuthenticationNavigator: undefined;
@@ -14,6 +12,9 @@ export type AppParamList = {
   HomeNavigator: undefined;
   ProfileNavigator: undefined;
   NotificationScreen: undefined;
+};
+export type ProfileParamList = {
+  PerfilScreen: undefined;
 };
 
 export type HomeParamList = {
