@@ -31,13 +31,21 @@ import { validateEmail } from "../../utils/validation";
 import {
   useLoginMutation,
   useRefreshTokenMutation,
+
 } from "../../store/api/authApi";
 import { useRegisterMutation } from "../../store/api/authApi";
+import { AuthenticationParamList } from "../../Navigator/types";
 
 const width = Dimensions.get('window').width;
 const height = Dimensions.get('window').height;
 
-interface Props extends StackScreenProps<any, any> {}
+
+
+
+
+
+interface Props
+  extends StackScreenProps<AuthenticationParamList, "RegisterScreen"> {}
 
 export const RegisterScreen = ({ navigation }: Props) => {
   const [showPassword, setShowPassword] = useState(false);

@@ -43,6 +43,7 @@
     "react-native-gesture-handler": "~2.12.0",
     "react-native-image-picker": "^7.0.2",
     "react-native-linear-gradient": "^2.8.3",
+    "react-native-mask-text": "^0.14.2",
     "react-native-nfc-manager": "^3.14.8",
     "react-native-paper": "^5.10.6",
     "react-native-qrcode-svg": "^6.2.0",

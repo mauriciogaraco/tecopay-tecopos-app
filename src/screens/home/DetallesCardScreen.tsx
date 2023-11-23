@@ -13,20 +13,26 @@ import { stylesRegister } from "../Auth/LoginScreen";
 import { IconButton } from "react-native-paper";
 import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
 import { NavigationProp, RouteProp } from "@react-navigation/native";
-import { StackMenuProps } from "../../navigator/HomeNavigation";
+<<<<<<< HEAD:src/screens/home/DetallesCardScreen.tsx
+
 import { formatNumber } from "../../utils/utils";
 import { MyOperations } from "../../components/atoms/MyOperations";
+import { HomeParamList } from "../../Navigator/types";
+import { StackScreenProps } from "@react-navigation/stack";
+=======
+import { formatNumber } from "../utils/utils";
+//import { HomeParamList } from "../navigator/types";
+import { StackScreenProps } from "@react-navigation/stack";
+>>>>>>> 3d4a3ac7ce439fc2e390529ea0bc5b7ad24cf715:src/screens/DetallesCardScreen.tsx
 
-type DetallesScreenProps = {
-  navigation: NavigationProp<StackMenuProps, "DetallesCardScreen">;
-  route: RouteProp<StackMenuProps, "DetallesCardScreen">;
-};
+interface DetallesScreenProps
+  extends StackScreenProps<HomeParamList, "CardDetailsScreen"> {}
 
 export const DetallesCardScreen = ({
   navigation,
   route,
 }: DetallesScreenProps) => {
-  const { id, amount } = route.params;
+  const { cardId, accountBalance } = route.params;
 
   const handelPressPay = () => {
     navigation.navigate("PayScreen");

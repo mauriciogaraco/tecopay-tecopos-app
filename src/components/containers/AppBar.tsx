@@ -3,15 +3,9 @@ import { Appbar, Avatar, Provider } from "react-native-paper";
 import { FontAwesome5 } from "@expo/vector-icons";
 import { globals } from "../../theme/styles/global";
 import { useAppSelector } from "../../store/hooks";
-import { colors } from "../../theme/colors";
-import ModalBranches from "./ModalBranches";
-import {
-  selectMode,
-  selectCurrentBusiness,
-  selectBranches,
-} from "../../store/slices/businessSlice";
 import Layout from "../../utils/Layout";
 import AvatarComponent from "../atoms/AvatarComponent";
+import { View } from "react-native";
 
 type AppBarProps = {
   back: {} | undefined;
@@ -23,20 +17,8 @@ type AppBarProps = {
 export default function AppBar(props: AppBarProps) {
   const { back, search, title, navigation, route } = props;
 
-  const business = useAppSelector(selectCurrentBusiness);
-  const branches = useAppSelector(selectBranches);
-
   const leftAction = () => {
     back && navigation.goBack();
-  };
-
-  const [toggleModal, setToggleModal] = useState(false);
-
-  const openModal = () => {
-    if (branches?.length !== 0) {
-      // setToggleModal(true);
-      navigation.navigate("BusinessBranchScreen");
-    }
   };
 
   return (
@@ -56,8 +38,9 @@ export default function AppBar(props: AppBarProps) {
         titleStyle={[globals.headerTitle]}
         // style={{ width: (3 * Layout.window.width) / 5 }}
         style={{
-          alignItems: back ? "center" : "stretch",
+          alignItems: "center",
           width: (3 * Layout.window.width) / 5,
+          // backgroundColor: "pink",
         }}
         mode="center-aligned"
       />
@@ -74,12 +57,9 @@ export default function AppBar(props: AppBarProps) {
       )}
       <Appbar.Action
         animated={false}
-        onPress={openModal}
-        icon={() => (
-          <AvatarComponent size={35} uri={business?.logo?.thumbnail} />
-        )}
+        // onPress={openModal}
+        icon={() => <View />}
       />
-      <ModalBranches visible={toggleModal} toggle={setToggleModal} />
     </Appbar.Header>
     // </Provider>
   );

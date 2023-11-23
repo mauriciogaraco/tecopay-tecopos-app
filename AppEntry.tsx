@@ -12,11 +12,10 @@ import { ThemeContext } from "./src/Context/theme/ThemeContext";
 import { LoadingPage } from "./src/components/containers/LoadingPage";
 import { ErrorPage } from "./src/components/containers/ErrorPage";
 import { EmptyData } from "./src/components/containers/EmptyData";
-
-import { useAppDispatch } from "./src/store/hooks";
 import { useInitialLoad } from "./src/hooks/useInitialLoad";
 import CustomToast from "./src/components/atoms/CustomToast";
-import MainNavigator from "./src/Navigator/MainNavigator";
+import MainNavigator from './src/Navigator/MainNavigator'
+
 
 export default function AppEntry() {
   //Initial Load
