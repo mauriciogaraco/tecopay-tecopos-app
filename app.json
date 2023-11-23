@@ -13,7 +13,8 @@
       "backgroundColor": "#ffffff"
     },
     "updates": {
-      "fallbackToCacheTimeout": 0
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/7f5b78ab-06de-4cd8-b39f-a6dad70ce6bd"
     },
     "assetBundlePatterns": ["**/*"],
     "ios": {
@@ -26,7 +27,8 @@
       },
       "permissions": [
         "android.permission.CAMERA",
-        "android.permission.RECORD_AUDIO"
+        "android.permission.RECORD_AUDIO",
+        "android.permission.NFC"
       ],
       "package": "com.tecopay.tecopayapp"
     },
@@ -40,14 +42,17 @@
           "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera."
         }
       ],
-      "@react-native-firebase/crashlytics",
-      "@react-native-firebase/app",
+      // "@react-native-firebase/crashlytics",
+      // "@react-native-firebase/app",
       "react-native-nfc-manager"
     ],
     "extra": {
       "eas": {
         "projectId": "7f5b78ab-06de-4cd8-b39f-a6dad70ce6bd"
       }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
     }
   }
 }
