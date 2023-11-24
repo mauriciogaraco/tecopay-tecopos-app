@@ -15,9 +15,10 @@ import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
 import { NavigationProp, RouteProp } from "@react-navigation/native";
 
 import { MyOperations } from "../../components/atoms/MyOperations";
-import { HomeParamList } from "../../navigator/types";
+import { HomeParamList } from "../../Navigator/types";
 import { StackScreenProps } from "@react-navigation/stack";
 import { formatNumber } from "../../utils/utils";
+import OperationSkeleton from "../../components/atoms/skeletons/OperationSkeleton";
 
 interface DetallesScreenProps
   extends StackScreenProps<HomeParamList, "CardDetailsScreen"> {}
@@ -26,7 +27,7 @@ export const DetallesCardScreen = ({
   navigation,
   route,
 }: DetallesScreenProps) => {
-  const { cardId, accountBalance } = route.params;
+  const { cardId, accountBalance,entityName } = route.params;
 
   const handelPressPay = () => {
     navigation.navigate("PayScreen");
@@ -35,7 +36,11 @@ export const DetallesCardScreen = ({
     navigation.navigate("TransferScreen");
   };
   const handelPressReceive = () => {
-    navigation.navigate("RecieveScreen");
+    navigation.navigate("RecieveScreen",{
+      cardId: cardId,
+      accountBalance : accountBalance,
+      entityName:entityName
+    });
   };
   const handelPressSettings = () => {
     navigation.navigate("SettingsScreen");
@@ -104,6 +109,7 @@ export const DetallesCardScreen = ({
           </View>
 
           <View style={styles.historialContainer}>
+            
             <MyOperations
               amountOpe={1000}
               numberOpe="236"
@@ -111,6 +117,7 @@ export const DetallesCardScreen = ({
               fetchOpe="11/11/23"
               amountColor="green"
               sourceOpe={require("../../../assets/icons8-arrow-64.png")}
+              arrowOpe={styles.arrowRight}
             />
 
             <MyOperations
@@ -120,6 +127,7 @@ export const DetallesCardScreen = ({
               fetchOpe="11/12/23"
               amountColor="red"
               sourceOpe={require("../../../assets/icons8-arrow-64.png")}
+              arrowOpe={styles.arrowLeft}
             />
           </View>
         </ScrollView>

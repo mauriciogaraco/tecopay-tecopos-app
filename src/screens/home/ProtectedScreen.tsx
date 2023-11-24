@@ -31,6 +31,7 @@ import { NavBar } from "../../components/atoms/NavBar";
 import { StackScreenProps } from "@react-navigation/stack";
 import { HomeParamList } from "../../Navigator/types";
 
+
 interface ProtectedScreenProps
   extends StackScreenProps<HomeParamList, "ProtectedScreen"> {}
 interface Props {
@@ -103,15 +104,16 @@ card.id === User?.id
       </View>
 
       <View style={{ marginVertical: 50 }}>
-        {/* <MyCard address="23456789" color="green" minAmountWithoutConfirmation={1234} 
+         <MyCard address="23456789" color="green" minAmountWithoutConfirmation={1234} 
         
         onPress={() =>
-          navigation.navigate("DetallesCardScreen", {
-            id: '23',
-            amount: 232
+          navigation.navigate("CardDetailsScreen", {
+            cardId: 23,
+            accountBalance:0,
+            entityName:'Gelato'
           })
         }
-        />*/}
+        />
         <FlatList
           data={data?.items}
           renderItem={({ item }) => (
@@ -130,6 +132,7 @@ card.id === User?.id
                   cardId: Number(item.id),
                   accountBalance: item.minAmountWithoutConfirmation,
                   entityName: item.issueEntity || "Detalles",
+                  
                 })
               }
               color={!item.color ? "#cfc6c6" : item.color}

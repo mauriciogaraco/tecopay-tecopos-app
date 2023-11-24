@@ -10,7 +10,7 @@ type MyOpeProps = {
   numberOpe:string
   amountOpe:number
   amountColor:string
-  
+  arrowOpe:any,
 }
 
 export const MyOperations = ({sourceOpe,fetchOpe,amountOpe, numberOpe, user, amountColor}:MyOpeProps) => {
@@ -58,7 +58,7 @@ export const MyOperations = ({sourceOpe,fetchOpe,amountOpe, numberOpe, user, amo
                         marginLeft:10
                       }}
                     >
-                      {moment(fetchOpe).format('DD/MM/YY')}
+                      {moment(fetchOpe).format("MM/YY")}
                     </Text>
                   </View>
                 </View>

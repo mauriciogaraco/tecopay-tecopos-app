@@ -23,6 +23,7 @@ import {
   LoginArgs,
   MeasureInterface,
   PostCardArgs,
+  TransferArgs,
 } from "../intefaces";
 
 import { apiPay } from "./apiPay";
@@ -33,7 +34,7 @@ export const cardsApi = apiPay.injectEndpoints({
     return {
       getCard: build.query<DataOfCard, void>({
         query: () => ({
-          url: `/card`,
+          url: `/card/mycards`,
           method: "GET",
         }),
         providesTags: ["Card"],
@@ -55,7 +56,29 @@ export const cardsApi = apiPay.injectEndpoints({
           } catch (error) {
             //  crashlytics().log("Something failed while logging in the user");
             // crashlytics().recordError(error as any);
-            console.log("error login", error);
+            
+            return { error: error };
+          }
+        },
+        invalidatesTags: (result) => (result ? ["Card"] : []),
+      }),
+      transfer: build.mutation<boolean, TransferArgs>({
+        async queryFn(arg, { dispatch }, extraOptions, baseQuery) {
+          try {
+            const transferRequest = await baseQuery({
+              url: "/account/transfer",
+              method: "POST",
+              data: arg,
+            });
+
+            if (transferRequest.data) {
+              return { data: true };
+            }
+            return { error: transferRequest.error };
+          } catch (error) {
+            //  crashlytics().log("Something failed while logging in the user");
+            // crashlytics().recordError(error as any);
+            
             return { error: error };
           }
         },
@@ -66,4 +89,4 @@ export const cardsApi = apiPay.injectEndpoints({
   overrideExisting: true,
 });
 
-export const { useGetCardQuery, useRequestMutation } = cardsApi;
+export const { useGetCardQuery, useRequestMutation, useTransferMutation } = cardsApi;

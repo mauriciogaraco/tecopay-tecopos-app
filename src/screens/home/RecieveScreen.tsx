@@ -1,15 +1,18 @@
 import { NavigationProp } from "@react-navigation/native";
+import { StackScreenProps } from "@react-navigation/stack";
 import React from "react";
-import { View, Text, Image } from "react-native";
+import { View, Text, Image, Pressable } from "react-native";
 import QRCode from "react-native-qrcode-svg";
+import { HomeParamList } from "../../Navigator/types";
 
-import Svg, { G, Path } from "react-native-svg";
+interface RecieveScreenProps
+  extends StackScreenProps<HomeParamList, "RecieveScreen"> {}
 
-type RecieveScreenProps = {
-  navigation: any;
-};
 
-export const RecieveScreen = ({ navigation }: RecieveScreenProps) => {
+export const RecieveScreen = ({ navigation,route }: RecieveScreenProps) => {
+
+  const { cardId, accountBalance,entityName } = route.params;
+
   return (
     <View>
       <Text
@@ -23,10 +26,10 @@ export const RecieveScreen = ({ navigation }: RecieveScreenProps) => {
         Generar Còdigo QR
       </Text>
       <View style={{ alignItems: "center", marginTop: 50 }}>
-        {/* icon svg */}
-        {/* <Arrow height={50} width={50} /> */}
+       
 
-        {/* <QRCode value={"http://www.google.com"} enableLinearGradient={false} /> */}
+         <QRCode value={`${cardId},${accountBalance},${entityName}`} enableLinearGradient={false} size={250}/> 
+         
       </View>
     </View>
   );

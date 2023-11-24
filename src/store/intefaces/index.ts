@@ -35,6 +35,12 @@ export interface PostCardArgs {
   observations: string,
   priority: 'NORMAL' | "EXPRESS"
 }
+export interface TransferArgs {
+  senderAccountId:string | number,
+  receiverAccountId:string | number,
+  amount:string | number
+ 
+}
 
 export interface CategoryReportInterface {
   key: number;
