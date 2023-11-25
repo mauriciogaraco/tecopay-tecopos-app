@@ -8,8 +8,9 @@ import { TransferScreen } from "../screens/home/TransferScree";
 import { RecieveScreen } from "../screens/home/RecieveScreen";
 import { SettingsScreen } from "../screens/home/SettingsScreen";
 import { RequestCardScreen } from "../screens/home/RequestCardScreen";
-import { ScanerScreen } from "../screens/home/scaner/ScannerScreen";
+
 import { FormToTransferScreen } from "../screens/home/FormToTransferScreen";
+import ScannerScreen from "../screens/home/scaner/ScannerScreen";
 
 const HomeStack = createStackNavigator<HomeParamList>();
 
@@ -56,8 +57,8 @@ export const HomeNavigator = () => {
         options={{ title: "Transferir" }}
       />
       <HomeStack.Screen
-        name="ScanerScreen"
-        component={ScanerScreen}
+        name="ScannerScreen"
+        component={ScannerScreen}
         options={{ title: "Transferir" }}
       />
       <HomeStack.Screen

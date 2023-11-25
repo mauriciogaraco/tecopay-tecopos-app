@@ -8,12 +8,57 @@ import { globals } from "../../../theme/styles/global";
 export default function OperationSkeleton() {
   return (
     <View style={[globals.container, { padding: 10 }]}>
+      
       <View style={styles.itemContainer}>
+            <View style={{marginTop:50}}>
+            <Skeleton
+              height={25}
+              width={'55%'}
+             
+              colorMode="light"
+              colors={skeletonsColors}
+            />
+            </View>
+            <View style={[styles.row, { justifyContent: "space-between",marginTop:50 }]}>
+            <Skeleton
+              height={50}
+              width={50}
+              radius={"round"}
+              colorMode="light"
+              colors={skeletonsColors}
+            />
+              <Skeleton
+              height={50}
+              width={50}
+              radius={"round"}
+              colorMode="light"
+              colors={skeletonsColors}
+            />
+              <Skeleton
+              height={50}
+              width={50}
+              radius={"round"}
+              colorMode="light"
+              colors={skeletonsColors}
+            />
+               <Skeleton
+              height={50}
+              width={50}
+              radius={"round"}
+              colorMode="light"
+              colors={skeletonsColors}
+            />
+            </View>
         
+        <View style={{height:100, width: "95%",}}>
+
+        </View>
+        <Divider/>
+     <View style={{marginBottom:30}}></View>
       {Array.from({ length: 3}).map((_, index) => {
           return (
             <View key={index}>
-            <View style={[styles.row, { justifyContent: "space-between" }]} >
+            <View style={[styles.column, { justifyContent: "space-between" }]} >
             <Skeleton
               height={40}
               width={40}
@@ -82,4 +127,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     marginVertical: 10,
   },
+  column:{
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingHorizontal: 10,
+    marginVertical: 10,
+  }
 });

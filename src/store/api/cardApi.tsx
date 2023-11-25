@@ -1,27 +1,11 @@
-export interface Card {
 
-  address:string,
-  minAmountWithoutConfirmation:number;
-  expiratedAt: string,
-  color : string 
-  id:string
-  holderId?:string
-  issueEntity?: string
-  logo:any
-
-}
-export interface DataOfCard {
-  currentPage: number;
-  items: Card[];
-}
 
 import { Area, AuthToken, User } from "../../services/Interfaces";
 import { RootState } from "../root";
 import {
-  EditUserDataInterface,
-  GlobalDataInterface,
-  LoginArgs,
-  MeasureInterface,
+ 
+  DataOfCard,
+  DataOfOperations,
   PostCardArgs,
   TransferArgs,
 } from "../intefaces";
@@ -39,12 +23,19 @@ export const cardsApi = apiPay.injectEndpoints({
         }),
         providesTags: ["Card"],
       }),
+      getOperations: build.query<DataOfOperations, void>({
+        query: () => ({
+          url: `/accountopp`,
+          method: "GET",
+        }),
+        providesTags: ["Card"],
+      }),
 
       request: build.mutation<boolean, PostCardArgs>({
         async queryFn(arg, { dispatch }, extraOptions, baseQuery) {
           try {
             const cardRequest = await baseQuery({
-              url: "/cardRequest",
+              url: "/cardRequest/newRequest",
               method: "POST",
               data: arg,
             });
@@ -89,4 +80,10 @@ export const cardsApi = apiPay.injectEndpoints({
   overrideExisting: true,
 });
 
-export const { useGetCardQuery, useRequestMutation, useTransferMutation } = cardsApi;
+export const {
+   useGetCardQuery, 
+   useGetOperationsQuery,
+  useRequestMutation,
+   useTransferMutation ,
+  
+  } = cardsApi;

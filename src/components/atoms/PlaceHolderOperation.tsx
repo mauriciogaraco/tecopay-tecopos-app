@@ -18,13 +18,7 @@ export const PlaceHolderOperation = ({ onRequest }: PlaceHolderProps) => {
         />
       </View>
       <View style={{ marginHorizontal: 15, marginVertical: 150 }}>
-        <Button
-          icon="plus"
-          style={{ backgroundColor: "#023E88", width: "100%" }}
-          onPress={onRequest}
-        >
-          <Text style={{ color: "white" }}>Solicitar tarjetas</Text>
-        </Button>
+       
       </View>
     </View>
   );

@@ -104,7 +104,7 @@ card.id === User?.id
       </View>
 
       <View style={{ marginVertical: 50 }}>
-         <MyCard address="23456789" color="green" minAmountWithoutConfirmation={1234} 
+       {/*  <MyCard address="23456789" color="green" minAmountWithoutConfirmation={1234} 
         
         onPress={() =>
           navigation.navigate("CardDetailsScreen", {
@@ -113,7 +113,7 @@ card.id === User?.id
             entityName:'Gelato'
           })
         }
-        />
+     /> */} 
         <FlatList
           data={data?.items}
           renderItem={({ item }) => (

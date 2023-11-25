@@ -234,7 +234,7 @@ const styles = StyleSheet.create({
   },
 
   btnLogIn: {
-     marginTop: 280, // usa los flex style para posicionar los elementos
+     marginTop: 200, // usa los flex style para posicionar los elementos
     width: 240,
 
     // height: 50,

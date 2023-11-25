@@ -10,8 +10,15 @@ import TextInputController from "../../components/atoms/formControls/TextInputCo
 import { Button, TextInput } from "react-native-paper";
 import { Fontisto } from "@expo/vector-icons";
 import { palette } from "../../theme/colors";
+import { HomeParamList } from "../../Navigator/types";
+import { StackScreenProps } from "@react-navigation/stack";
 
-export function FormToTransferScreen() {
+interface FormToTranferScreenProps
+  extends StackScreenProps<HomeParamList, "FormToTransferScreen"> {}
+
+export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps) {
+
+   const {senderCardId , recieverCardScreen} = route.params
       
     const [tranfer, { isSuccess, status }] = useTransferMutation();
      
@@ -22,8 +29,8 @@ export function FormToTransferScreen() {
         formState: { isSubmitting, isValid, isDirty },
       } = useForm({
         defaultValues: {
-            senderAccountId: "",
-            receiverAccountId: "",
+            senderAccountId: `${senderCardId}`,
+            receiverAccountId: `${recieverCardScreen}`,
             amount:""
         },
       });
@@ -51,7 +58,7 @@ export function FormToTransferScreen() {
           text2: ` Transferencia realizada `,
         });
         console.log(status);
-        //navigation.navigate("ProtectedScreen");
+        navigation.navigate("ProtectedScreen");
       }
     
      return (
@@ -126,7 +133,7 @@ export function FormToTransferScreen() {
                 right={
                   <TextInput.Icon
                     icon={() => (
-                      <Fontisto name="ban" size={22} color="#c1c1c1" />
+                      <Fontisto name="arrow-left" size={22} color="#c1c1c1" />
                     )}
                     color={(isTextInputFocused) => "#c1c1c1"}
                   />

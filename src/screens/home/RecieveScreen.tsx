@@ -11,7 +11,7 @@ interface RecieveScreenProps
 
 export const RecieveScreen = ({ navigation,route }: RecieveScreenProps) => {
 
-  const { cardId, accountBalance,entityName } = route.params;
+  const { cardId, accountBalance,entityName,adress } = route.params;
 
   return (
     <View>
@@ -28,7 +28,7 @@ export const RecieveScreen = ({ navigation,route }: RecieveScreenProps) => {
       <View style={{ alignItems: "center", marginTop: 50 }}>
        
 
-         <QRCode value={`${cardId},${accountBalance},${entityName}`} enableLinearGradient={false} size={250}/> 
+         <QRCode value={`${cardId}`} enableLinearGradient={false} size={250}/> 
          
       </View>
     </View>
