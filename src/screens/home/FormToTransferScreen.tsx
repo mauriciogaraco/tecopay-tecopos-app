@@ -107,7 +107,7 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
                 right={
                   <TextInput.Icon
                     icon={() => (
-                      <Fontisto name="arrow-right" size={22} color="#c1c1c1" />
+                      <Fontisto name="arrow-left" size={22} color="#c1c1c1" />
                     )}
                     color={(isTextInputFocused) => "#c1c1c1"}
                   />
@@ -133,7 +133,7 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
                 right={
                   <TextInput.Icon
                     icon={() => (
-                      <Fontisto name="arrow-left" size={22} color="#c1c1c1" />
+                      <Fontisto name="arrow-right" size={22} color="#c1c1c1" />
                     )}
                     color={(isTextInputFocused) => "#c1c1c1"}
                   />
@@ -158,14 +158,7 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
                 autoCapitalize={"none"}
                 
                 returnKeyType="next"
-                right={
-                    <TextInput.Icon
-                      icon={() => (
-                        <Fontisto name="person" size={22} color="#c1c1c1" />
-                      )}
-                      color={(isTextInputFocused) => "#c1c1c1"}
-                    />
-                  }
+               
                 outlineStyle={{ borderRadius: 20 }}
               />
             </View>
