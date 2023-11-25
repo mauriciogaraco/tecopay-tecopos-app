@@ -9,11 +9,14 @@ type MyOpeProps = {
   sourceOpe:any
   numberOpe:string
   amountOpe:number
-  amountColor:string
-  
+  amountColor:string | any
+  arrowOpe:any,
+  buttonOpe:any,
+  signOpe?:string
 }
 
-export const MyOperations = ({sourceOpe,fetchOpe,amountOpe, numberOpe, user, amountColor}:MyOpeProps) => {
+export const MyOperations = ({sourceOpe,fetchOpe,amountOpe,
+   numberOpe, user, amountColor, buttonOpe, arrowOpe,signOpe}:MyOpeProps) => {
   return (
       <View style={styles.historial}>
       <View
@@ -24,10 +27,10 @@ export const MyOperations = ({sourceOpe,fetchOpe,amountOpe, numberOpe, user, amo
                   flexDirection: "row",
                 }}
               >
-                <View style={styles.recibirHistorial}>
+                <View style={buttonOpe}>
                   <Image
                     source={sourceOpe}
-                    style={styles.arrowRight}
+                    style={arrowOpe}
                   />
                 </View>
                 <View style={{ marginRight: "auto", marginLeft: 10 }}>
@@ -58,15 +61,15 @@ export const MyOperations = ({sourceOpe,fetchOpe,amountOpe, numberOpe, user, amo
                         marginLeft:10
                       }}
                     >
-                      {moment(fetchOpe).format('DD/MM/YY')}
+                      {moment(fetchOpe).format("DD/MM/YY")}
                     </Text>
                   </View>
                 </View>
                 <View>
                   <Text
-                    style={{ fontSize: 19, color: amountColor, marginTop: 6 }}
+                    style={amountColor}
                   >
-                    {formatNumber(amountOpe)}
+                   {signOpe} {formatNumber(amountOpe)}
                   </Text>
                 </View>
               </View>  
@@ -190,8 +193,8 @@ const styles = StyleSheet.create({
     },
     pagadoHistorial: {
       borderRadius: 100,
-      width: 42,
-      height: 42,
+      width: 35,
+      height: 35,
       flexDirection: "row",
       justifyContent: "center",
       alignItems: "center",

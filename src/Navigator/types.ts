@@ -26,7 +26,15 @@ export type HomeParamList = {
   };
   SettingsScreen: undefined;
   PayScreen: undefined;
-  TransferScreen: undefined;
-  RecieveScreen: undefined;
+
+  TransferScreen: {cardId:number, entityName?:string, adress?:string};
+
+  RecieveScreen: {cardId:number,entityName?: string;
+    accountBalance?: number; adress?:string
+  };
+  FormToTransferScreen: {senderCardId?:string | number, recieverCardScreen?:string | number |undefined}
+
+
   RequestCardScreen: undefined;
+  ScannerScreen: {senderCardId:string |number}
 };

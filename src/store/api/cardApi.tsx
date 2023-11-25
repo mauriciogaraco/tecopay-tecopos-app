@@ -1,28 +1,13 @@
-export interface Card {
 
-  address:string,
-  minAmountWithoutConfirmation:number;
-  expiratedAt: string,
-  color : string 
-  id:string
-  holderId?:string
-  issueEntity?: string
-  logo:any
-
-}
-export interface DataOfCard {
-  currentPage: number;
-  items: Card[];
-}
 
 import { Area, AuthToken, User } from "../../services/Interfaces";
 import { RootState } from "../root";
 import {
-  EditUserDataInterface,
-  GlobalDataInterface,
-  LoginArgs,
-  MeasureInterface,
+ 
+  DataOfCard,
+  DataOfOperations,
   PostCardArgs,
+  TransferArgs,
 } from "../intefaces";
 
 import { apiPay } from "./apiPay";
@@ -33,7 +18,14 @@ export const cardsApi = apiPay.injectEndpoints({
     return {
       getCard: build.query<DataOfCard, void>({
         query: () => ({
-          url: `/card`,
+          url: `/card/mycards`,
+          method: "GET",
+        }),
+        providesTags: ["Card"],
+      }),
+      getOperations: build.query<DataOfOperations, void>({
+        query: () => ({
+          url: `/accountopp`,
           method: "GET",
         }),
         providesTags: ["Card"],
@@ -43,7 +35,7 @@ export const cardsApi = apiPay.injectEndpoints({
         async queryFn(arg, { dispatch }, extraOptions, baseQuery) {
           try {
             const cardRequest = await baseQuery({
-              url: "/cardRequest",
+              url: "/cardRequest/newRequest",
               method: "POST",
               data: arg,
             });
@@ -55,7 +47,29 @@ export const cardsApi = apiPay.injectEndpoints({
           } catch (error) {
             //  crashlytics().log("Something failed while logging in the user");
             // crashlytics().recordError(error as any);
-            console.log("error login", error);
+            
+            return { error: error };
+          }
+        },
+        invalidatesTags: (result) => (result ? ["Card"] : []),
+      }),
+      transfer: build.mutation<boolean, TransferArgs>({
+        async queryFn(arg, { dispatch }, extraOptions, baseQuery) {
+          try {
+            const transferRequest = await baseQuery({
+              url: "/account/transfer",
+              method: "POST",
+              data: arg,
+            });
+
+            if (transferRequest.data) {
+              return { data: true };
+            }
+            return { error: transferRequest.error };
+          } catch (error) {
+            //  crashlytics().log("Something failed while logging in the user");
+            // crashlytics().recordError(error as any);
+            
             return { error: error };
           }
         },
@@ -66,4 +80,10 @@ export const cardsApi = apiPay.injectEndpoints({
   overrideExisting: true,
 });
 
-export const { useGetCardQuery, useRequestMutation } = cardsApi;
+export const {
+   useGetCardQuery, 
+   useGetOperationsQuery,
+  useRequestMutation,
+   useTransferMutation ,
+  
+  } = cardsApi;

@@ -14,7 +14,7 @@ import { ErrorPage } from "./src/components/containers/ErrorPage";
 import { EmptyData } from "./src/components/containers/EmptyData";
 import { useInitialLoad } from "./src/hooks/useInitialLoad";
 import CustomToast from "./src/components/atoms/CustomToast";
-import { MainNavigator } from "./src/navigator/MainNavigator";
+import { MainNavigator } from "./src/Navigator/MainNavigator";
 
 export default function AppEntry() {
   //Initial Load

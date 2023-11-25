@@ -7,17 +7,18 @@ import {
   StyleSheet,
   Button,
   Pressable,
+  FlatList,
 } from "react-native";
-import { stylesCard } from "../../components/atoms/MyCard";
-import { stylesRegister } from "../Auth/LoginScreen";
-import { IconButton } from "react-native-paper";
+
 import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
 import { NavigationProp, RouteProp } from "@react-navigation/native";
 
 import { MyOperations } from "../../components/atoms/MyOperations";
-import { HomeParamList } from "../../navigator/types";
+import { HomeParamList } from "../../Navigator/types";
 import { StackScreenProps } from "@react-navigation/stack";
 import { formatNumber } from "../../utils/utils";
+import OperationSkeleton from "../../components/atoms/skeletons/OperationSkeleton";
+import { useGetOperationsQuery } from "../../store/api/cardApi";
 
 interface DetallesScreenProps
   extends StackScreenProps<HomeParamList, "CardDetailsScreen"> {}
@@ -26,20 +27,33 @@ export const DetallesCardScreen = ({
   navigation,
   route,
 }: DetallesScreenProps) => {
-  const { cardId, accountBalance } = route.params;
+
+    const { data: data, isError, isSuccess, isLoading } = useGetOperationsQuery();
+
+  const { cardId, accountBalance,entityName } = route.params;
 
   const handelPressPay = () => {
     navigation.navigate("PayScreen");
   };
   const handelPressTransfer = () => {
-    navigation.navigate("TransferScreen");
+    navigation.navigate("TransferScreen",{
+      cardId: cardId,
+      entityName:entityName
+    });
   };
   const handelPressReceive = () => {
-    navigation.navigate("RecieveScreen");
+    navigation.navigate("RecieveScreen",{
+      cardId: cardId,
+      accountBalance : accountBalance,
+      entityName:entityName
+    });
   };
   const handelPressSettings = () => {
     navigation.navigate("SettingsScreen");
   };
+  if(isLoading){
+    return <OperationSkeleton/>
+  }
 
   return (
     <View>
@@ -49,16 +63,13 @@ export const DetallesCardScreen = ({
         translucent={false}
       />
       <View style={styles.container}>
-        <ScrollView
-          style={stylesRegister.scrollViewContainer}
-          showsVerticalScrollIndicator={false}
-        >
+        
           <View style={styles.montoContainer}>
             <Image
               source={require("../../../assets/logo.png")}
               style={styles.logoPuntos}
             />
-            <Text style={styles.textMonto}>{formatNumber(1089.8)}</Text>
+            <Text style={styles.textMonto}>{formatNumber(accountBalance)}</Text>
           </View>
           <View style={styles.OpeContainer}>
             <View style={styles.Operaciones}>
@@ -104,30 +115,56 @@ export const DetallesCardScreen = ({
           </View>
 
           <View style={styles.historialContainer}>
+          <FlatList
+          data={data?.items}
+          renderItem={({ item }) => (
             <MyOperations
-              amountOpe={1000}
-              numberOpe="236"
-              user="mauricio"
-              fetchOpe="11/11/23"
-              amountColor="green"
-              sourceOpe={require("../../../assets/icons8-arrow-64.png")}
-            />
-
-            <MyOperations
+            amountOpe={item.amount}
+            numberOpe="236"
+            user={item.account.name}
+            fetchOpe={item.createdAt}
+            amountColor={(item.amount > 0)? styles.textMore : styles.textLess}
+            sourceOpe={require("../../../assets/icons8-arrow-64.png")}
+            buttonOpe={(item.amount > 0)? styles.earnHistorial: styles.paymentHistorial}
+            arrowOpe={(item.amount > 0)? styles.arrowRight : styles.arrowLeft}
+            signOpe={(item.amount > 0)? '':'-'}
+          />
+          )}
+          keyExtractor={(item) => item.id}
+         
+          ListEmptyComponent={
+           <Text style={{justifyContent:'center',textAlign:'center', marginTop:20}}>No Hay Operaaciones</Text>
+          }
+        />
+            
+       
+           {/* <MyOperations
               amountOpe={-2333}
               numberOpe="256"
               user="mauricio"
               fetchOpe="11/12/23"
               amountColor="red"
               sourceOpe={require("../../../assets/icons8-arrow-64.png")}
-            />
+              arrowOpe={styles.arrowLeft}
+            />*/}
+
           </View>
-        </ScrollView>
+        
       </View>
     </View>
   );
 };
 const styles = StyleSheet.create({
+  textLess:{
+    fontSize: 19,
+     color: '#CC0000',
+      marginTop: 6
+  },
+  textMore:{
+    fontSize: 19,
+     color: '#00CC66',
+      marginTop: 6
+  },
   container: {
     margin: 10,
   },
@@ -233,7 +270,7 @@ const styles = StyleSheet.create({
   historialContainer: {
     // marginTop: 10,
   },
-  recibirHistorial: {
+  earnHistorial: {
     borderRadius: 100,
     width: 35,
     height: 35,
@@ -242,10 +279,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: "#00CC66",
   },
-  pagadoHistorial: {
+  paymentHistorial: {
     borderRadius: 100,
-    width: 42,
-    height: 42,
+    width: 35,
+    height: 35,
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
