@@ -1,12 +1,7 @@
 import {
   Text,
   View,
-  Button,
-  Pressable,
-  Image,
   StyleSheet,
-  ScrollView,
-  ToastAndroid,
   FlatList,
 } from "react-native";
 
@@ -39,9 +34,7 @@ interface Props {
 }
 
 export const ProtectedScreen = ({ navigation }: ProtectedScreenProps) => {
-  //const [cards, setCards] = useState<cards[]>([]);
-  // const [loading, setLoading] = useState<boolean>(true);
-  //const [error, setError] = useState<string | null>(null);
+
 
   const { data: data, isError, isSuccess, isLoading } = useGetCardQuery();
 
@@ -104,16 +97,7 @@ card.id === User?.id
       </View>
 
       <View style={{ marginVertical: 50 }}>
-       {/*  <MyCard address="23456789" color="green" minAmountWithoutConfirmation={1234} 
-        
-        onPress={() =>
-          navigation.navigate("CardDetailsScreen", {
-            cardId: 23,
-            accountBalance:0,
-            entityName:'Gelato'
-          })
-        }
-     /> */} 
+  
         <FlatList
           data={data?.items}
           renderItem={({ item }) => (

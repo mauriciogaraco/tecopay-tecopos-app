@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import { Ionicons } from "@expo/vector-icons";
 import { loginStyles } from "../../theme/loginTheme";
 import Toast from "react-native-toast-message";
+import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
 
 export const SettingsScreen = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -39,6 +40,11 @@ export const SettingsScreen = () => {
   });
   return (
     <View>
+        <FocusAwareStatusBar
+        barStyle={"dark-content"}
+        backgroundColor="#ffffff"
+        translucent={false}
+      />
       <View style={{ marginTop: 30 }}>
         <Text style={styles.text}>Emitida: Tecopos</Text>
         <Text style={styles.text}>Fecha de Creada: 09 de octubre de 2023</Text>

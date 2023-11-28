@@ -1,15 +1,16 @@
   import React from 'react'
-import { Pressable, View , Image, StyleSheet, Text} from 'react-native'
+import { Pressable, View , Image, StyleSheet, Text, ScrollView} from 'react-native'
 import { formatDate, formatNumber } from '../../utils/utils'
 import moment from 'moment'
+import { stylesRegister } from '../../screens/Auth/LoginScreen'
 
 type MyOpeProps = {
   fetchOpe:string,
-  user:string
-  sourceOpe:any
-  numberOpe:string
-  amountOpe:number
-  amountColor:string | any
+  user:string,
+  sourceOpe:any,
+  numberOpe:string,
+  amountOpe:number,
+  amountColor:string | any,
   arrowOpe:any,
   buttonOpe:any,
   signOpe?:string
@@ -18,7 +19,9 @@ type MyOpeProps = {
 export const MyOperations = ({sourceOpe,fetchOpe,amountOpe,
    numberOpe, user, amountColor, buttonOpe, arrowOpe,signOpe}:MyOpeProps) => {
   return (
-      <View style={styles.historial}>
+
+    
+    <View style={styles.historial}>
       <View
                 style={{
                   alignItems: "flex-start",
@@ -73,13 +76,13 @@ export const MyOperations = ({sourceOpe,fetchOpe,amountOpe,
                   </Text>
                 </View>
               </View>  
-              </View>
+         </View>
+        
+              
   )
 }
 const styles = StyleSheet.create({
-    container: {
-      margin: 10,
-    },
+    
     arrowLeft: {
       width: 35,
       height: 35,
@@ -137,39 +140,8 @@ const styles = StyleSheet.create({
       justifyContent: "center",
       alignItems: "center",
     },
-    btnOpe: {
-      borderRadius: 100,
-      width: 50,
-      height: 50,
-      justifyContent: "center",
-      alignItems: "center",
-      backgroundColor: "#0077B2",
-    },
-    btnTransf: {
-      borderRadius: 100,
-      width: 50,
-      height: 50,
-      marginLeft: 10,
-      justifyContent: "center",
-      alignItems: "center",
-      backgroundColor: "#0096C7",
-    },
-    btnRecibir: {
-      borderRadius: 100,
-      width: 50,
-      height: 50,
-      justifyContent: "center",
-      alignItems: "center",
-      backgroundColor: "#00B4D8",
-    },
-    btnNut: {
-      borderRadius: 100,
-      width: 50,
-      height: 50,
-      justifyContent: "center",
-      alignItems: "center",
-      backgroundColor: "#023E88",
-    },
+ 
+ 
     historial: {
       width: "96%",
       height: 66,
@@ -179,9 +151,7 @@ const styles = StyleSheet.create({
       justifyContent: "center",
       marginHorizontal: 4,
     },
-    historialContainer: {
-      // marginTop: 10,
-    },
+
     recibirHistorial: {
       borderRadius: 100,
       width: 35,

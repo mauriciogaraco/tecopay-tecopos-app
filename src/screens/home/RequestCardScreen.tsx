@@ -181,7 +181,7 @@ export const RequestCardScreen = ({ navigation }: ReuqestScreenProps) => {
                   fontWeight: "700",
                 }}
               >
-                {isSubmitting ? "Confirmando" : "Confirmar"}
+                {isSubmitting ? "Confirmando   " : "Confirmar"}
               </Button>
             </View>
           </View>

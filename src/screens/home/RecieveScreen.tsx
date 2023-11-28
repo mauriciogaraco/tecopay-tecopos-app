@@ -4,6 +4,7 @@ import React from "react";
 import { View, Text, Image, Pressable } from "react-native";
 import QRCode from "react-native-qrcode-svg";
 import { HomeParamList } from "../../Navigator/types";
+import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
 
 interface RecieveScreenProps
   extends StackScreenProps<HomeParamList, "RecieveScreen"> {}
@@ -13,6 +14,11 @@ export const RecieveScreen = ({ navigation, route }: RecieveScreenProps) => {
 
   return (
     <View>
+        <FocusAwareStatusBar
+        barStyle={"dark-content"}
+        backgroundColor="#ffffff"
+        translucent={false}
+      />
       <Text
         style={{
           fontSize: 30,

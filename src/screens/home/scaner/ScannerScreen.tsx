@@ -1,9 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View, Button } from 'react-native';
+import { Dimensions, StyleSheet, Text, TouchableOpacity, View ,} from 'react-native';
 import { BarCodeScanner } from 'expo-barcode-scanner';
 import { Camera } from 'expo-camera';
 import { StackScreenProps } from '@react-navigation/stack';
 import { HomeParamList } from '../../../Navigator/types';
+import { Button } from 'react-native-paper';
+import { palette } from '../../../theme/colors';
+import FocusAwareStatusBar from '../../../components/atoms/FocusAwareStatusBar';
+
 
 interface QrData  {
   cardId:number,
@@ -15,7 +19,9 @@ interface ArgQr {
 interface ScannerScreenProps
   extends StackScreenProps<HomeParamList, "ScannerScreen"> {}
 
-  
+  const width = Dimensions.get("window").width;
+const height = Dimensions.get("window").height;
+
 export default function ScannerScreen({navigation, route}:ScannerScreenProps) {
   const [hasPermission, setHasPermission] = useState<null | boolean>(null);
   const [scanned, setScanned] = useState(false);
@@ -41,11 +47,19 @@ export default function ScannerScreen({navigation, route}:ScannerScreenProps) {
 
   const renderCamera = () => {
     return (
+      <View>
+          <FocusAwareStatusBar
+        barStyle={"dark-content"}
+        backgroundColor="#ffffff"
+        translucent={false}
+      />
       <View style={styles.cameraContainer}>
         <BarCodeScanner
           onBarCodeScanned={scanned ? undefined : handleBarCodeScanned}
           style={styles.camera}
         />
+     
+      </View>
       </View>
     );
   };
@@ -55,25 +69,34 @@ export default function ScannerScreen({navigation, route}:ScannerScreenProps) {
   }
 
   if (hasPermission === false) {
-    return (
-      <View style={styles.container}>
-        <Text style={styles.title}>Camera permission not granted</Text>
-      </View>
-    );
+    navigation.pop()
   }
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Welcome to the Barcode Scanner App!</Text>
-      <Text style={styles.paragraph}>Scan a barcode to start your job.</Text>
+      <View>
+      
+      <Button
+                style={{marginVertical:20, marginHorizontal:10, }}
+                mode="contained"
+                buttonColor={palette.white}
+                rippleColor={palette.datesFilter}
+                
+                textColor= '#3c3838'
+                loading={!scanned}
+               
+                labelStyle={{
+                  fontSize: 15,
+                  fontWeight: "700",
+                }}
+              >
+                {!scanned ? "Escaneando el Còdigo Qr    " : "Código escaneado"}
+              </Button>
+      </View>
+      
+ 
       {renderCamera()}
-      <TouchableOpacity
-        style={styles.button}
-        onPress={() => setScanned(false)}
-        disabled={scanned}
-      >
-        <Text style={styles.buttonText}>Scan QR to Start your job</Text>
-      </TouchableOpacity>
+    
     </View>
   );
 }
@@ -94,7 +117,7 @@ const styles = StyleSheet.create({
     marginBottom: 40,
   },
   cameraContainer: {
-    width: '100%',
+    width: width * 1.20,
     aspectRatio: 1,
     overflow: 'hidden',
     borderRadius: 10,
@@ -103,15 +126,18 @@ const styles = StyleSheet.create({
   camera: {
     flex: 1,
   },
+ 
+  buttonText: {
+    color: 'white',
+    fontSize: 16,
+    fontWeight: 'bold',
+     textAlign:'center'
+  },
   button: {
     backgroundColor: 'blue',
     paddingHorizontal: 20,
     paddingVertical: 10,
     borderRadius: 5,
-  },
-  buttonText: {
-    color: 'white',
-    fontSize: 16,
-    fontWeight: 'bold',
+    justifyContent:'center'
   },
 });
