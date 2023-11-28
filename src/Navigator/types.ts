@@ -20,17 +20,19 @@ export type ProfileParamList = {
 export type HomeParamList = {
   ProtectedScreen: undefined;
   CardDetailsScreen: {
-    cardId: number;
+    cardId : number;
+    code:string | number
+    id:number
     entityName: string;
     accountBalance: number;
   };
   SettingsScreen: undefined;
   PayScreen: undefined;
 
-  TransferScreen: {cardId:number, entityName?:string, adress?:string};
+  TransferScreen: {cardId:number, entityName?:string, adress?:string ,code: string | number};
 
   RecieveScreen: {cardId:number,entityName?: string;
-    accountBalance?: number; adress?:string
+    accountBalance?: number; code:string | number
   };
   FormToTransferScreen: {senderCardId?:string | number, recieverCardScreen?:string | number |undefined}
 

@@ -11,7 +11,7 @@ interface TransferScreenProps
   const height = Dimensions.get("window").height;
 export const TransferScreen = ({navigation, route}:TransferScreenProps) => {
 
-  const { cardId, entityName } = route.params;
+  const { cardId, entityName, code } = route.params;
   
    
   
@@ -33,7 +33,7 @@ export const TransferScreen = ({navigation, route}:TransferScreenProps) => {
      <View style={{marginTop: width * 0.6}}>
       <Button icon='camera'
        style={{backgroundColor:'#023E88', marginHorizontal:20}} 
-       onPress={()=> navigation.navigate('ScannerScreen',{senderCardId:cardId})}>
+       onPress={()=> navigation.navigate('ScannerScreen',{senderCardId:code})}>
         <Text style={{color:'white'}}>Activar Càmara</Text>
       </Button>
      </View>
