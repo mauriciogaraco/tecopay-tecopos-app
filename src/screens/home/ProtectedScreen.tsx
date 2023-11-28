@@ -7,7 +7,6 @@ import {
 
 import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
 
-//import { RootSiblingParent } from 'react-native-root-siblings'
 
 import { stylesRegister } from "../Auth/LoginScreen";
 import { CommonActions, NavigationProp } from "@react-navigation/native";
@@ -36,16 +35,17 @@ interface Props {
 export const ProtectedScreen = ({ navigation }: ProtectedScreenProps) => {
 
 
-  const { data: data, isError, isSuccess, isLoading } = useGetCardQuery();
+  const { data: data, isError, isSuccess, isLoading,error } = useGetCardQuery();
 
   /*
   const handleDetallesfPress = () => {
     navigation.navigate('DetallesCardScreen');
-  };
+  };*/
+/*
  if(isError) {
- <Text>Se jodio</Text>
- }
- */
+ <ErrorPage onRecovery={()=> reportError} message={`${error}`}/>
+ }*/
+ 
   if (isLoading) {
     return <DispatchDetailsSkeleton />;
   }
@@ -116,7 +116,8 @@ card.id === User?.id
                   cardId: Number(item.id),
                   accountBalance: item.minAmountWithoutConfirmation,
                   entityName: item.issueEntity || "Detalles",
-                  
+                  id: Number(item.id),
+                  code: item.address
                 })
               }
               color={!item.color ? "#cfc6c6" : item.color}

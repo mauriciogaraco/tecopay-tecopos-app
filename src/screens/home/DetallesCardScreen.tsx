@@ -8,6 +8,7 @@ import {
   Button,
   Pressable,
   FlatList,
+  Dimensions,
 } from "react-native";
 
 import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
@@ -16,25 +17,30 @@ import { NavigationProp, RouteProp } from "@react-navigation/native";
 import { MyOperations } from "../../components/atoms/MyOperations";
 import { HomeParamList } from "../../Navigator/types";
 import { StackScreenProps } from "@react-navigation/stack";
-import { formatNumber } from "../../utils/utils";
+import { formatDate, formatNumber } from "../../utils/utils";
 import OperationSkeleton from "../../components/atoms/skeletons/OperationSkeleton";
 import { useGetOperationsQuery } from "../../store/api/cardApi";
 import { useAppSelector } from "../../store/hooks";
 import { selectCurrentUser } from "../../store/slices/sessionSlice";
 import { ButtonOperation } from "../../components/atoms/ButtonOperation";
+import { PlaceHolderOpe } from "../../components/atoms/PlaceHolderOpe";
 
 interface DetallesScreenProps
   extends StackScreenProps<HomeParamList, "CardDetailsScreen"> {}
+
+  const width = Dimensions.get("window").width;
+const height = Dimensions.get("window").height;
+
 
 export const DetallesCardScreen = ({
   navigation,
   route,
 }: DetallesScreenProps) => {
-  const { cardId, accountBalance,entityName } = route.params;
-    const { data: data, isError, isSuccess, isLoading } = useGetOperationsQuery(cardId);
+  const { cardId, accountBalance,entityName, id ,code} = route.params;
+    const { data: data, isError, isSuccess, isLoading } = useGetOperationsQuery(id);
 
     const user = useAppSelector(selectCurrentUser);
-
+    
 
   const handelPressPay = () => {
     navigation.navigate("PayScreen");
@@ -42,14 +48,16 @@ export const DetallesCardScreen = ({
   const handelPressTransfer = () => {
     navigation.navigate("TransferScreen",{
       cardId: cardId,
-      entityName:entityName
+      entityName:entityName,
+      code:code
     });
   };
   const handelPressReceive = () => {
     navigation.navigate("RecieveScreen",{
       cardId: cardId,
       accountBalance : accountBalance,
-      entityName:entityName
+      entityName:entityName,
+      code: code
     });
   };
   const handelPressSettings = () => {
@@ -73,7 +81,7 @@ export const DetallesCardScreen = ({
   }
 
   return (
-    <View>
+    <View style={{flex:1}}>
       <FocusAwareStatusBar
         barStyle={"dark-content"}
         backgroundColor="#ffffff"
@@ -121,7 +129,7 @@ export const DetallesCardScreen = ({
               />
           </View>
    
-         <View style={{marginTop:10}}>
+         <View style={styles.historial}>
           <FlatList
           data={data?.items}
           renderItem={({ item }) => (
@@ -139,10 +147,10 @@ export const DetallesCardScreen = ({
           )}
           keyExtractor={(item) => item.id}
           ListHeaderComponent={() => (
-            <Text style={styles.ultimasOPeraciones}>Mis tarjetas</Text>
+            <Text style={styles.ultimasOPeraciones}>Operaciones realizadas</Text>
           )}
           ListEmptyComponent={
-           <Text style={{justifyContent:'center',textAlign:'center', marginTop:40, fontSize:20,fontWeight:'600'}}>No hay Operaciones</Text>
+          <PlaceHolderOpe/>
           }
         />
         </View>
@@ -272,7 +280,8 @@ const styles = StyleSheet.create({
   },
   historial: {
     width: "96%",
-    height: 66,
+    height: height * 0.70,
+    marginTop:30,
 
     borderBottomWidth: 2,
     borderColor: "#969696",

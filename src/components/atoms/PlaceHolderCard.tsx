@@ -1,11 +1,14 @@
 import { NavigationProp } from "@react-navigation/native";
 import React from "react";
-import { View, Text, StyleSheet, Image } from "react-native";
+import { View, Text, StyleSheet, Image, Dimensions } from "react-native";
 import { Button } from "react-native-paper";
 
 type PlaceHolderProps = {
   onRequest: () => void;
 };
+
+const width = Dimensions.get("window").width;
+const height = Dimensions.get("window").height;
 
 export const PlaceHolderCard = ({ onRequest }: PlaceHolderProps) => {
   return (
@@ -14,10 +17,10 @@ export const PlaceHolderCard = ({ onRequest }: PlaceHolderProps) => {
         <Text style={styles.text}>No hay tarjetas asociadas </Text>
         <Image
           source={require("../../../assets/20945314.jpg")}
-          style={{ width: "100%", height: 220, marginTop: 30 }}
+          style={{ width: width, height:width * 0.7, marginTop: 30 }}
         />
       </View>
-      <View style={{ marginHorizontal: 15, marginVertical: 150 }}>
+      <View style={{ marginHorizontal: 15, marginTop: width * 0.26 }}>
         <Button
           icon="plus"
           style={{ backgroundColor: "#023E88", width: "100%" }}

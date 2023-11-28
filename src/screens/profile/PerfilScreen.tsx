@@ -50,15 +50,7 @@ if(isLoading){
               Back{" "}
             </Text>
           </View>
-          <Image
-            source={require("../../../assets/right-arrow.svg")}
-            style={{
-              width: 20,
-              height: 20,
-              borderRadius: 100,
-              tintColor: "white",
-            }}
-          />
+        
         </Pressable>
 
         <View style={styles.avatarContainer}>
