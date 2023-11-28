@@ -9,10 +9,8 @@ import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
 interface RecieveScreenProps
   extends StackScreenProps<HomeParamList, "RecieveScreen"> {}
 
-
-export const RecieveScreen = ({ navigation,route }: RecieveScreenProps) => {
-
-  const { cardId, accountBalance,entityName,adress } = route.params;
+export const RecieveScreen = ({ navigation, route }: RecieveScreenProps) => {
+  const { cardId, accountBalance, entityName, adress } = route.params;
 
   return (
     <View>
@@ -32,10 +30,7 @@ export const RecieveScreen = ({ navigation,route }: RecieveScreenProps) => {
         Generar Còdigo QR
       </Text>
       <View style={{ alignItems: "center", marginTop: 50 }}>
-       
-
-         <QRCode value={`${cardId}`} enableLinearGradient={false} size={250}/> 
-         
+        <QRCode value={`${cardId}`} enableLinearGradient={false} size={250} />
       </View>
     </View>
   );
