@@ -7,6 +7,7 @@ import { globals } from "../../../theme/styles/global";
 
 export default function OperationSkeleton() {
   return (
+
     <View style={[globals.container, { padding: 10 }]}>
       
       <View style={styles.itemContainer}>
@@ -78,16 +79,10 @@ export default function OperationSkeleton() {
           </View>
           <Divider />
           </View>
+          
           );
         })}
-
-      
- 
-      
-
-      
-
-      
+        
       </View>
       <View
         style={{

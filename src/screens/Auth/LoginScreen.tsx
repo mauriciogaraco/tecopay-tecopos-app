@@ -28,7 +28,7 @@ import Toast from "react-native-toast-message";
 import { useForm } from "react-hook-form";
 
 import TextInputController from "../../components/atoms/formControls/TextInputController";
-import { AuthenticationParamList } from "../../navigator/types";
+import { AuthenticationParamList } from "../../Navigator/types";
 
 //import { AuthContext } from '../../Redux/authContext'
 

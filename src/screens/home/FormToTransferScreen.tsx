@@ -86,7 +86,7 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
                 >
                 </View>
               </View>
-
+              <View><Text style={{fontSize:20}}>Cuenta remitente</Text></View>
               <TextInputController
                 controller={{
                   name: "senderAccountId",
@@ -98,21 +98,16 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
                   },
                   control: control as any,
                 }}
-                style={styles.input}
+                style={styles.newInput}
                 placeholder="cuenta remitente"
                 dense
-                textColor={palette.secondary}
+                disabled
+                textColor= '#000'
                 autoCapitalize={"none"}
                 returnKeyType="next"
-                right={
-                  <TextInput.Icon
-                    icon={() => (
-                      <Fontisto name="arrow-left" size={22} color="#c1c1c1" />
-                    )}
-                    color={(isTextInputFocused) => "#c1c1c1"}
-                  />
-                }
+              
               />
+              <View><Text style={{fontSize:20}}>Cuenta receptora</Text></View>
                <TextInputController
                 controller={{
                   name: "receiverAccountId",
@@ -124,21 +119,16 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
                   },
                   control: control as any,
                 }}
-                style={styles.input}
+                style={styles.newInput}
                 placeholder="cuenta a transferir"
                 dense
-                textColor={palette.secondary}
+                disabled
+                textColor= '#000'
                 autoCapitalize={"none"}
                 returnKeyType="next"
-                right={
-                  <TextInput.Icon
-                    icon={() => (
-                      <Fontisto name="arrow-right" size={22} color="#c1c1c1" />
-                    )}
-                    color={(isTextInputFocused) => "#c1c1c1"}
-                  />
-                }
+               
               />
+              <View><Text style={{fontSize:20}}>Introducir el monto</Text></View>
               <TextInputController
                 controller={{
                   name: "amount",
@@ -160,6 +150,14 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
                 returnKeyType="next"
                
                 outlineStyle={{ borderRadius: 20 }}
+                right={
+                  <TextInput.Icon
+                    icon={() => (
+                      <Fontisto name="arrow-right" size={22} color="#c1c1c1" />
+                    )}
+                    color={(isTextInputFocused) => "#c1c1c1"}
+                  />
+                }
               />
             </View>
             <View >
@@ -221,15 +219,17 @@ const styles = StyleSheet.create({
       paddingVertical: 5,
       marginVertical: 5,
     },
-    inputObservations: {
+    newInput :{
       width: 280,
-      height: 200,
+      height: 35,
       backgroundColor: palette.white,
-      borderColor: palette.icons,
+      borderColor: palette.white,
+      // borderRadius: 100,
       // paddingLeft: 20,
       paddingVertical: 5,
-      marginVertical: 2,
+      marginVertical: 5,
     },
+  
   
     btnLogIn: {
        marginTop: 280, // usa los flex style para posicionar los elementos

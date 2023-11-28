@@ -23,9 +23,9 @@ export const cardsApi = apiPay.injectEndpoints({
         }),
         providesTags: ["Card"],
       }),
-      getOperations: build.query<DataOfOperations, void>({
-        query: () => ({
-          url: `/accountopp`,
+      getOperations: build.query<DataOfOperations, number | string>({
+        query: (cardId) => ({
+          url: `/accountopp/?accountoppId=${cardId}`,
           method: "GET",
         }),
         providesTags: ["Card"],

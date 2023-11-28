@@ -59,7 +59,7 @@ export const HomeNavigator = () => {
       <HomeStack.Screen
         name="ScannerScreen"
         component={ScannerScreen}
-        options={{ title: "Transferir" }}
+        options={{ title: "Escanear código Qr" }}
       />
       <HomeStack.Screen
         name="RecieveScreen"
@@ -80,7 +80,7 @@ export const HomeNavigator = () => {
        <HomeStack.Screen
         name="FormToTransferScreen"
         component={FormToTransferScreen}
-        options={{ title: "Form to Transfer" }}
+        options={{ title: "Transferir Saldo" }}
       />
     </HomeStack.Navigator>
   );
