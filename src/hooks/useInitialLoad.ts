@@ -10,7 +10,7 @@ import { AxiosError, AxiosResponse } from "axios";
 // import semver from "semver";
 
 //Firebase
-// import crashlytics from "@react-native-firebase/crashlytics";
+import crashlytics from "@react-native-firebase/crashlytics";
 // import messaging from "@react-native-firebase/messaging";
 
 //import englishLanguage from "../i18n/english.json";
@@ -177,12 +177,12 @@ export const useInitialLoad = () => {
         }
       } catch (error: any) {
         dispatch(closeSession());
-        // crashlytics().log("While checking access credentials");
-        // crashlytics().recordError(error);
+        crashlytics().log("While checking access credentials");
+        crashlytics().recordError(error);
       }
     } catch (error: any) {
-      // crashlytics().log("While loading app configurations");
-      // crashlytics().recordError(error);
+      crashlytics().log("While loading app configurations");
+      crashlytics().recordError(error);
       setError("Opps.. Sorry, something has broken. Please try again.");
     } finally {
       setIsLoading(false);
