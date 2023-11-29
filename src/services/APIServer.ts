@@ -9,7 +9,6 @@ import { closeSession, setSessionTokens } from "../store/slices/systemSlice";
 
 const no_authentication = ["/identity/login", "/identity/refresh-token", "identity/user/register"];
 
-//const no_include_business = ["/administration/my-branches"];
 
 const axiosApiInstance = axios.create();
 
@@ -30,16 +29,14 @@ axiosApiInstance.interceptors.request.use(
     const session = store.getState().system.sessionTokens;
     let base_url = api_configs.BASE_URL;
 
- //   console.log("base_url", base_url);
-   // console.log("session (token) request interceptor", session);
+
 
     const rute =
       config.url?.split(`${base_url}${api_configs.BASE_API_URL}`)[1] ?? "";
 
-  //  console.log("rute", rute);
+
     if (session !== null && !no_authentication.includes(rute)) {
-   //   console.log("auth token must be added");
-   //   console.log("session?.token", session?.token);
+  ;
       config.headers = {
         ...config.headers,
         Authorization: `Bearer ${session?.token}`,
@@ -94,7 +91,7 @@ axiosApiInstance.interceptors.response.use(
             })
             // Reset all de store data when token refresh fails
             .catch(async (error) => {
-             // console.log("error post ===> ", JSON.stringify(error));
+      
               store.dispatch(closeSession());
               return Promise.reject(error);
             });
