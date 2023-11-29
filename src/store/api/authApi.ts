@@ -17,7 +17,7 @@ import {
 
   RegisterArgs,
 } from "../intefaces";
-//import { setRegisterTokens } from "../slices/registerSystemSlice";
+
 
 export const authApi = api.injectEndpoints({
   endpoints(build) {
@@ -33,7 +33,7 @@ export const authApi = api.injectEndpoints({
             console.log('authToken', authToken)
             if (authToken.data) {
               const tokens = authToken.data as AuthToken;
-              console.log('tokens (login before dispatch)', tokens)
+             
               dispatch(setSessionTokens(tokens));
               return { data: true };
             }
@@ -64,7 +64,7 @@ console.log('error login', error)         ;
             }
             return { error: authToken.error };
           } catch (error) {
-            crashlytics().log("Something failed while logging in the user");
+            crashlytics().log("Something failed while register  the user");
             crashlytics().recordError(error as any);
 console.log('error login', error)         ;
    return { error: error };
@@ -84,7 +84,7 @@ console.log('error login', error)         ;
             return { error: authToken.error };
           } catch (error) {
             dispatch(closeSession());
-            crashlytics().log("Something failed while logging in the user");
+            crashlytics().log("Something failed while logout  the user");
             crashlytics().recordError(error as any);
             console.log(error);
             return { error: error };

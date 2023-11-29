@@ -5,7 +5,7 @@
         "version": "1.0.0",
         "owner": "tecopay",
         "orientation": "portrait",
-        "icon": "./assets/icon.png",
+        "icon": "./assets/logo-tecopay.png",
         "userInterfaceStyle": "light",
         "splash": {
             "image": "./assets/splash.png",
@@ -27,7 +27,7 @@
             "versionCode": 2,
             "googleServicesFile": "./google-services.json",
             "adaptiveIcon": {
-                "foregroundImage": "./assets/adaptive-icon.png",
+                "foregroundImage": "./assets/logo-tecopay.png",
                 "backgroundColor": "#ffffff"
             },
             "permissions": [

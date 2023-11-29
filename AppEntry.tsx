@@ -57,7 +57,7 @@ export default function AppEntry() {
   const logError = (error: Error, info: ErrorInfo) => {
     console.log("error", error);
     // Do something with the error, e.g. log to an external API
-   // crashlytics().log(info.componentStack);
+    crashlytics().log(info.componentStack);
      crashlytics().recordError(error);
   };
   // useEffect(() => {
