@@ -128,7 +128,7 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
                 returnKeyType="next"
                
               />
-              <View><Text style={{fontSize:20}}>Introducir el monto</Text></View>
+              <View><Text style={{fontSize:20,marginVertical:20}}>Introducir el monto</Text></View>
               <TextInputController
                 controller={{
                   name: "amount",
@@ -232,7 +232,7 @@ const styles = StyleSheet.create({
   
   
     btnLogIn: {
-       marginTop: 280, // usa los flex style para posicionar los elementos
+       marginTop: '60%', // usa los flex style para posicionar los elementos
       
     
       width: 240,
