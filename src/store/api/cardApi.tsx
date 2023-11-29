@@ -1,7 +1,6 @@
 
 
-import { Area, AuthToken, User } from "../../services/Interfaces";
-import { RootState } from "../root";
+import crashlytics from "@react-native-firebase/crashlytics";
 import {
  
   DataOfCard,
@@ -11,7 +10,7 @@ import {
 } from "../intefaces";
 
 import { apiPay } from "./apiPay";
-import { parseTwoDigitYear } from "moment";
+
 
 export const cardsApi = apiPay.injectEndpoints({
   endpoints(build) {
@@ -45,8 +44,8 @@ export const cardsApi = apiPay.injectEndpoints({
             }
             return { error: cardRequest.error };
           } catch (error) {
-            //  crashlytics().log("Something failed while logging in the user");
-            // crashlytics().recordError(error as any);
+              crashlytics().log("Something failed while requesting the cards");
+             crashlytics().recordError(error as any);
             
             return { error: error };
           }
@@ -67,8 +66,8 @@ export const cardsApi = apiPay.injectEndpoints({
             }
             return { error: transferRequest.error };
           } catch (error) {
-            //  crashlytics().log("Something failed while logging in the user");
-            // crashlytics().recordError(error as any);
+              crashlytics().log("Something failed while transfer the amount");
+             crashlytics().recordError(error as any);
             
             return { error: error };
           }

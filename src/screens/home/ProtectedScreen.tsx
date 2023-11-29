@@ -7,7 +7,7 @@ import {
 
 import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
 
-
+import { mask } from "react-native-mask-text";
 import { stylesRegister } from "../Auth/LoginScreen";
 import { CommonActions, NavigationProp } from "@react-navigation/native";
 
@@ -61,13 +61,13 @@ card.id === User?.id
 
   // un for para convertir la fecha / el color / el logo
 
-  data?.items.forEach(function (item) {
+/*  data?.items.forEach(function (item) {
     numberFormat.toLocaleString("en-US");
     const formatodeNumero = new Intl.NumberFormat("en-US").format(numberFormat);
     if (item.issueEntity === "Grupo Aceña") {
       logoEntity = require("../../../assets/images/aceñaLogo.jpeg");
     }
-  });
+  });*/
 
   return (
     <View>
@@ -102,7 +102,7 @@ card.id === User?.id
           data={data?.items}
           renderItem={({ item }) => (
             <MyCard
-              address={item.address}
+              address={mask(item.address,"9999 9999 9999")}
               issueEntity={item.issueEntity}
               vence={moment(item.expiratedAt).format("MM/YY")}
               logo={logoEntity}

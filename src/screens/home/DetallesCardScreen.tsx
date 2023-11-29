@@ -99,13 +99,13 @@ export const DetallesCardScreen = ({
           <View style={styles.OpeContainer}>
            
             
-              <ButtonOperation
+             {/* <ButtonOperation
                onOperation={handelPressPay}
                textOpe="Pagar"
                ImageOpe={require('../../../assets/icons8-plus-64.png')}
                colorButtonOpe={styles.btnOpe}
                iconOpe={styles.iconsOpe}
-              />
+              />*/}
                <ButtonOperation
                onOperation={handelPressTransfer}
                textOpe="Transferir"
@@ -152,6 +152,8 @@ export const DetallesCardScreen = ({
           ListEmptyComponent={
           <PlaceHolderOpe/>
           }
+          showsHorizontalScrollIndicator={false}
+          showsVerticalScrollIndicator={false}
         />
         </View>
             

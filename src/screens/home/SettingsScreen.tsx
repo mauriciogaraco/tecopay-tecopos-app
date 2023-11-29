@@ -52,7 +52,7 @@ export const SettingsScreen = () => {
           Fecha de Vencimiento: 10 de noviembre de 2030
         </Text>
       </View>
-      <View style={{ marginVertical: 100, marginHorizontal: 40 }}>
+     {/* <View style={{ marginVertical: 100, marginHorizontal: 40 }}>
         <View>
           <Text style={{ fontSize: 16, fontWeight: "500", marginLeft: 10 }}>
             Importe mínimo
@@ -128,7 +128,7 @@ export const SettingsScreen = () => {
             Aceptar
           </Button>
         </View>
-      </View>
+          </View>*/}
     </View>
   );
 };
