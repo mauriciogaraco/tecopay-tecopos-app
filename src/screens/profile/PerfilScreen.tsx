@@ -16,6 +16,7 @@ import { LoadingPage } from "../../components/containers/LoadingPage";
 import { Loading } from "../../components/containers/Loading";
 import AvatarComponent from "../../components/atoms/AvatarComponent";
 import { Avatar, IconButton } from "react-native-paper";
+import { globals } from "../../theme/styles/global";
 
 type PerfilScreenProps = {
   navigation: NavigationProp<any>;
@@ -34,13 +35,9 @@ if(isLoading){
 }*/
 
   return (
-    <View>
-      <FocusAwareStatusBar
-        barStyle={"dark-content"}
-        backgroundColor="#023E88"
-        translucent={false}
-      />
-      <View
+    <>
+    
+    {/*  <View
         style={{ backgroundColor: palette.primary, width: "100%", height: 400 }}
       >
         <Pressable onPress={handelHomePress}>
@@ -71,19 +68,57 @@ if(isLoading){
               user.avatar
             )}
           </Pressable>
-          {/* <Image source={require('../assets/images/default.jpeg')} style={{width:200, height:200, borderRadius:100}}/>*/}
-          <Text style={styles.username}>{user?.email}</Text>
-          <Text style={styles.subTitle}>{user?.displayName}</Text>
-        </View>
-      </View>
+          {// <Image source={require('../assets/images/default.jpeg')} style={{width:200, height:200, borderRadius:100}}/>}
+         
+       </View>
+      </View> 
       <View style={{ marginTop: 60 }}>
         <RenderItemNavList
           text="Cerrar Sesión"
           onPress={() => logout()}
           icon={"sign-out-alt"}
         />
+      </View> */}
+      
+        <View style={[globals.container]}>
+      <View style={styles.avatarContainer}>
+        <AvatarComponent
+          size={100}
+          uri={user?.avatar?.thumbnail || (
+            <Text
+              style={{
+                fontWeight: "bold",
+                fontSize: 110,
+                color: "#fff",
+                textAlign: "center",
+                justifyContent: "center",
+              }}
+            >
+              {user?.username.charAt(0).toUpperCase()}
+            </Text> )}
+          userPlaceholder={true}
+        />
+         <Text style={styles.username}>{user?.email}</Text>
+          <Text style={styles.subTitle}>{user?.displayName}</Text>
       </View>
+      <Text style={styles.sectionTitle}>Perfil</Text>
+    
+      <RenderItemNavList
+        text="Cerrar Sesión"
+        onPress={() => logout()}
+        icon={"sign-out-alt"}
+      />
+     
+     
+      
+      <FocusAwareStatusBar
+        barStyle={"dark-content"}
+        backgroundColor='#023E88'
+        translucent={false}
+      />
     </View>
+      
+    </>
   );
 };
 
@@ -128,7 +163,7 @@ const styles = StyleSheet.create({
     // marginTop: 10,
     textAlign: "center",
     fontSize: 15,
-    color: palette.icons,
+    color: palette.white,
   },
 });
 /*

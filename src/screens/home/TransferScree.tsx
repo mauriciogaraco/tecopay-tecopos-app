@@ -1,9 +1,10 @@
 import { StackScreenProps } from '@react-navigation/stack'
 import React from 'react'
 import {View , Text, Pressable,Image , Dimensions} from 'react-native'
-import { Button } from 'react-native-paper'
+import { Button, TextInput } from 'react-native-paper'
 import { HomeParamList } from '../../Navigator/types'
 import FocusAwareStatusBar from '../../components/atoms/FocusAwareStatusBar'
+import { Fontisto } from '@expo/vector-icons'
 
 interface TransferScreenProps
   extends StackScreenProps<HomeParamList, "TransferScreen"> {}
@@ -31,11 +32,18 @@ export const TransferScreen = ({navigation, route}:TransferScreenProps) => {
         }}
        />
      <View style={{marginTop: width * 0.6}}>
-      <Button icon='camera'
+      <Pressable  
+                 
+              
        style={{backgroundColor:'#023E88', marginHorizontal:20}} 
        onPress={()=> navigation.navigate('ScannerScreen',{senderCardId:code})}>
-        <Text style={{color:'white'}}>Activar Càmara</Text>
-      </Button>
+        <Text style={{color:'white'}}> <TextInput.Icon
+                    icon={() => (
+                      <Fontisto name="camera" size={22} color="#ffffff" />
+                    )}
+                    color={(isTextInputFocused) => "#ffffff"}
+                  />Activar Cámara</Text>
+      </Pressable>
      </View>
    </View>
   )

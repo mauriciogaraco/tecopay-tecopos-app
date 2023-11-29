@@ -9,12 +9,12 @@ import {
 
 
 } from "../../services/Interfaces";
-import { RootState } from "../root";
+import crashlytics from "@react-native-firebase/crashlytics";
 import {
-  EditUserDataInterface,
-  GlobalDataInterface,
+ // EditUserDataInterface,
+
   LoginArgs,
-  MeasureInterface,
+
   RegisterArgs,
 } from "../intefaces";
 //import { setRegisterTokens } from "../slices/registerSystemSlice";
@@ -39,8 +39,8 @@ export const authApi = api.injectEndpoints({
             }
             return { error: authToken.error };
           } catch (error) {
-          //  crashlytics().log("Something failed while logging in the user");
-           // crashlytics().recordError(error as any);
+            crashlytics().log("Something failed while logging in the user");
+            crashlytics().recordError(error as any);
 console.log('error login', error)         ;
    return { error: error };
           }
@@ -64,8 +64,8 @@ console.log('error login', error)         ;
             }
             return { error: authToken.error };
           } catch (error) {
-          //  crashlytics().log("Something failed while logging in the user");
-           // crashlytics().recordError(error as any);
+            crashlytics().log("Something failed while logging in the user");
+            crashlytics().recordError(error as any);
 console.log('error login', error)         ;
    return { error: error };
           }
@@ -84,8 +84,8 @@ console.log('error login', error)         ;
             return { error: authToken.error };
           } catch (error) {
             dispatch(closeSession());
-          //  crashlytics().log("Something failed while logging in the user");
-            //crashlytics().recordError(error as any);
+            crashlytics().log("Something failed while logging in the user");
+            crashlytics().recordError(error as any);
             console.log(error);
             return { error: error };
           }
@@ -121,14 +121,14 @@ console.log('error login', error)         ;
         }),
         invalidatesTags: ["Session"],
       }),
-      editUser: build.mutation<User, EditUserDataInterface>({
+     /* editUser: build.mutation<User, EditUserDataInterface>({
         query: (data) => ({
           url: `/identity/security/user`,
           data: data,
           method: "PATCH",
         }),
         invalidatesTags: ["User"],
-      }),
+      }),*/
     
     };
   },
@@ -140,6 +140,6 @@ export const {
   useGetMyUserQuery,
   useLogoutMutation,
   useRefreshTokenMutation,
-  useEditUserMutation,
+ // useEditUserMutation,
   useRegisterMutation,
 } = authApi;

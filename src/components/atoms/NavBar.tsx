@@ -42,14 +42,14 @@ export const NavBar = ({onProfile, onNotifications}:NavBarProps) => {
             {user?.username || user?.displayName}{" "}
           </Text>
         </View>
-        <View>
+       {/* <View>
           <Pressable onPress={onNotifications} style={styles.btnNotif}>
             <Image
               source={require("../../../assets/icons8-bell-100.png")}
               style={{ width: 20, height: 20 }}
             />
           </Pressable>
-        </View>
+        </View>*/}
     </>
   )
 }

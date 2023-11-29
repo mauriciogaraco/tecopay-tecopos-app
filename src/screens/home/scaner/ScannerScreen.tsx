@@ -90,7 +90,7 @@ export default function ScannerScreen({navigation, route}:ScannerScreenProps) {
                   fontWeight: "700",
                 }}
               >
-                {!scanned ? "Escaneando el Còdigo Qr    " : "Código escaneado"}
+                {!scanned ? "Escaneando el Código QR    " : "Código escaneado"}
               </Button>
       </View>
       

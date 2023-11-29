@@ -1,7 +1,7 @@
 import React, { ErrorInfo, useContext } from "react";
 import { Linking, View } from "react-native";
-//import { useInitialLoad } from './src/hooks/useInitialLoad';
-//import { useAppDispatch } from './Redux/hooks';
+
+import  crashlytics from '@react-native-firebase/crashlytics'
 import {
   ErrorBoundary,
   ErrorBoundaryPropsWithFallback,
@@ -57,8 +57,8 @@ export default function AppEntry() {
   const logError = (error: Error, info: ErrorInfo) => {
     console.log("error", error);
     // Do something with the error, e.g. log to an external API
-    // crashlytics().log(info.componentStack);
-    // crashlytics().recordError(error);
+   // crashlytics().log(info.componentStack);
+     crashlytics().recordError(error);
   };
   // useEffect(() => {
   //   const removeNetInfoSubscription = NetInfo.addEventListener(state => {
@@ -118,6 +118,4 @@ export default function AppEntry() {
     </View>
   );
 }
-/*<View>
-       <MainNavigatior/>
-    </View>*/
+
