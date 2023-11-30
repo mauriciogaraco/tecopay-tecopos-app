@@ -42,12 +42,12 @@ const slice = createSlice({
           state.user = action.payload;
         }
       )
-      .addMatcher(
+      /*.addMatcher(
         authApi.endpoints.editUser.matchFulfilled,
         (state, action) => {
           state.user = action.payload;
         }
-      )
+      )*/
      
       .addMatcher(
         authApi.endpoints.login.matchFulfilled,

@@ -25,7 +25,7 @@ export const ProfileNavigator = () => {
       <Stack.Screen
         name="PerfilScreen"
         component={PerfilScreen}
-        options={{ title: "Perfil", headerShown: false }}
+        options={{ title: "Perfil", headerShown: true }}
       />
     </Stack.Navigator>
   );

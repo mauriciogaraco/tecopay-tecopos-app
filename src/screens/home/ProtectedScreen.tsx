@@ -24,6 +24,9 @@ import moment from "moment";
 import { NavBar } from "../../components/atoms/NavBar";
 import { StackScreenProps } from "@react-navigation/stack";
 import { HomeParamList } from "../../Navigator/types";
+import { useEffect } from "react";
+import { useRefreshTokenMutation } from "../../store/api/authApi";
+import { refreshSession } from "../../store/slices/systemSlice";
 
 
 interface ProtectedScreenProps
@@ -34,6 +37,21 @@ interface Props {
 
 export const ProtectedScreen = ({ navigation }: ProtectedScreenProps) => {
 
+ /* const  [refreshSession] = useRefreshTokenMutation();
+
+  useEffect(() => {
+    (async () => {
+      const onTransfer = async (data: any) => {
+        const Data = {
+         
+        };
+        await refreshSession(TransferData)
+          .unwrap()
+        
+      };
+    })();
+  }, []);
+*/
 
   const { data: data, isError, isSuccess, isLoading,error } = useGetCardQuery();
 
@@ -53,11 +71,11 @@ export const ProtectedScreen = ({ navigation }: ProtectedScreenProps) => {
 const userCard =data?.items.filter((card)=>
 card.id === User?.id
 );*/
-  const userCard = data?.items;
+  
 
   let logoEntity = require("../../../assets/images/icon.png");
 
-  let numberFormat = 1344;
+  
 
   // un for para convertir la fecha / el color / el logo
 
@@ -107,17 +125,20 @@ card.id === User?.id
               vence={moment(item.expiratedAt).format("MM/YY")}
               logo={logoEntity}
               minAmountWithoutConfirmation={
-                !item.minAmountWithoutConfirmation
+                !item.account.amount
                   ? 0
-                  : item.minAmountWithoutConfirmation
+                  : item.account.amount
               }
               onPress={() =>
                 navigation.navigate("CardDetailsScreen", {
                   cardId: Number(item.id),
-                  accountBalance: item.minAmountWithoutConfirmation,
+                  accountBalance: item.account.amount,
                   entityName: item.issueEntity || "Detalles",
                   id: Number(item.id),
-                  code: item.address
+                  code: item.address,
+                acountAdress: item.account.address,
+                expiratedAt: item.expiratedAt
+    
                 })
               }
               color={!item.color ? "#cfc6c6" : item.color}

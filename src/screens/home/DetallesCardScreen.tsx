@@ -25,6 +25,7 @@ import { selectCurrentUser } from "../../store/slices/sessionSlice";
 import { ButtonOperation } from "../../components/atoms/ButtonOperation";
 import { PlaceHolderOpe } from "../../components/atoms/PlaceHolderOpe";
 
+
 interface DetallesScreenProps
   extends StackScreenProps<HomeParamList, "CardDetailsScreen"> {}
 
@@ -36,11 +37,14 @@ export const DetallesCardScreen = ({
   navigation,
   route,
 }: DetallesScreenProps) => {
-  const { cardId, accountBalance,entityName, id ,code} = route.params;
+  const { cardId, accountBalance,entityName, id ,code, acountAdress, expiratedAt} = route.params;
     const { data: data, isError, isSuccess, isLoading } = useGetOperationsQuery(id);
 
     const user = useAppSelector(selectCurrentUser);
-    
+
+    const userCard =data?.items.filter((item)=>
+item.accountAddress === acountAdress
+);
 
   const handelPressPay = () => {
     navigation.navigate("PayScreen");
@@ -61,24 +65,15 @@ export const DetallesCardScreen = ({
     });
   };
   const handelPressSettings = () => {
-    navigation.navigate("SettingsScreen");
+    navigation.navigate("SettingsScreen",{
+      expiratedAt: expiratedAt,
+      entityName:entityName
+    });
   };
   if(isLoading){
     return <OperationSkeleton/>
   }
-  const renderItem = ({item}:any) => {
-    <MyOperations
-    amountOpe={item.amount}
-    numberOpe="236"
-    user={item.account.name}
-    fetchOpe={item.createdAt}
-    amountColor={(item.amount > 0)? styles.textMore : styles.textLess}
-    sourceOpe={require("../../../assets/icons8-arrow-64.png")}
-    buttonOpe={(item.amount > 0)? styles.earnHistorial: styles.paymentHistorial}
-    arrowOpe={(item.amount > 0)? styles.arrowRight : styles.arrowLeft}
-    signOpe={(item.amount > 0)? '':'-'}
-  />
-  }
+ 
 
   return (
     <View style={{flex:1}}>
@@ -109,21 +104,21 @@ export const DetallesCardScreen = ({
                <ButtonOperation
                onOperation={handelPressTransfer}
                textOpe="Transferir"
-               ImageOpe={require('../../../assets/icons8-arrow-64.png')}
+               ImageOpe={'arrow'}
                colorButtonOpe={styles.btnTransf}
                iconOpe={styles.arrowLeft}
               />
                <ButtonOperation
                onOperation={handelPressReceive}
                textOpe="Recibir"
-               ImageOpe={require('../../../assets/icons8-arrow-64.png')}
+               ImageOpe={'arrow'}
                colorButtonOpe={styles.btnRecibir}
                iconOpe={styles.arrowRight}
               />
               <ButtonOperation
                onOperation={handelPressSettings}
                textOpe="Ajustes"
-               ImageOpe={require('../../../assets/icons8-production-order-96.png')}
+               ImageOpe={'nut'}
                colorButtonOpe={styles.btnNut}
                iconOpe={styles.iconsOpe}
               />
@@ -131,18 +126,18 @@ export const DetallesCardScreen = ({
    
          <View style={styles.historial}>
           <FlatList
-          data={data?.items}
+          data={userCard}
           renderItem={({ item }) => (
             <MyOperations
             amountOpe={item.amount}
-            numberOpe="236"
-            user={item.account.name}
+            numberOpe={item.id}
+            user={user?.displayName || user?.username}
             fetchOpe={item.createdAt}
-            amountColor={(item.amount > 0)? styles.textMore : styles.textLess}
-            sourceOpe={require("../../../assets/icons8-arrow-64.png")}
-            buttonOpe={(item.amount > 0)? styles.earnHistorial: styles.paymentHistorial}
-            arrowOpe={(item.amount > 0)? styles.arrowRight : styles.arrowLeft}
-            signOpe={(item.amount > 0)? '':'-'}
+            amountColor={(item.operation === 'CREDIT')? styles.textMore : styles.textLess}
+            sourceOpe= 'arrow'
+            buttonOpe={(item.operation === 'CREDIT')? styles.earnHistorial: styles.paymentHistorial}
+            arrowOpe={(item.operation === 'CREDIT')? styles.arrowRight : styles.arrowLeft}
+            signOpe={(item.operation === 'CREDIT')? '':'-'}
           />
           )}
           keyExtractor={(item) => item.id}
@@ -190,18 +185,20 @@ const styles = StyleSheet.create({
   
   },
   arrowLeft: {
-    width: 35,
-    height: 35,
+    width: 26,
+    height: 26,
     justifyContent: "center",
     alignItems: "center",
     transform: [{ rotate: "-40deg" }],
+    
   },
   arrowRight: {
-    width: 35,
-    height: 35,
+    width: 26,
+    height: 26,
     justifyContent: "center",
     alignItems: "center",
     transform: [{ rotate: "130deg" }],
+    
   },
   OpeContainer: {
     marginTop: 10,
@@ -241,11 +238,12 @@ const styles = StyleSheet.create({
     marginTop: 3,
   },
   iconsOpe: {
-    width: 40,
-    height: 40,
+    width: 10,
+    height: 10,
     justifyContent: "center",
     alignItems: "center",
     tintColor:'white'
+    
   },
   btnOpe: {
     borderRadius: 100,
