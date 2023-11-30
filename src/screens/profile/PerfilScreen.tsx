@@ -17,6 +17,7 @@ import { Loading } from "../../components/containers/Loading";
 import AvatarComponent from "../../components/atoms/AvatarComponent";
 import { Avatar, IconButton } from "react-native-paper";
 import { globals } from "../../theme/styles/global";
+import { useDispatch } from "react-redux";
 
 type PerfilScreenProps = {
   navigation: NavigationProp<any>;
@@ -25,83 +26,38 @@ type PerfilScreenProps = {
 export const PerfilScreen = ({ navigation }: PerfilScreenProps) => {
   const [logout, { isLoading }] = useLogoutMutation();
   const user = useAppSelector(selectCurrentUser);
+const dispatch = useDispatch()
 
-  const handelHomePress = () => {
-    navigation.navigate("ProtectedScreen");
-  };
-  /*
+  
 if(isLoading){
   return <Loading/>
-}*/
+}
 
   return (
     <>
     
-    {/*  <View
-        style={{ backgroundColor: palette.primary, width: "100%", height: 400 }}
-      >
-        <Pressable onPress={handelHomePress}>
-          <View style={{ flexDirection: "row", marginLeft: 10 }}>
-            <Fontisto name="arrow-left" size={30} color="#fff" />
-            <Text style={{ color: "white", margin: 10, fontSize: 20 }}>
-              Back{" "}
-            </Text>
-          </View>
-        
-        </Pressable>
-
-        <View style={styles.avatarContainer}>
-          <Pressable style={styles.avatarBtn}>
-            {!user?.avatar ? (
-              <Text
-                style={{
-                  fontWeight: "bold",
-                  fontSize: 110,
-                  color: "#fff",
-                  textAlign: "center",
-                  justifyContent: "center",
-                }}
-              >
-                {user?.username.charAt(0).toUpperCase()}
-              </Text>
-            ) : (
-              user.avatar
-            )}
-          </Pressable>
-          {// <Image source={require('../assets/images/default.jpeg')} style={{width:200, height:200, borderRadius:100}}/>}
-         
-       </View>
-      </View> 
-      <View style={{ marginTop: 60 }}>
-        <RenderItemNavList
-          text="Cerrar Sesión"
-          onPress={() => logout()}
-          icon={"sign-out-alt"}
-        />
-      </View> */}
-      
         <View style={[globals.container]}>
       <View style={styles.avatarContainer}>
-        <AvatarComponent
-          size={100}
-          uri={user?.avatar?.thumbnail || (
+      
+        <Pressable style={styles.avatar}>
             <Text
               style={{
                 fontWeight: "bold",
-                fontSize: 110,
+                fontSize: 70,
                 color: "#fff",
                 textAlign: "center",
                 justifyContent: "center",
               }}
             >
               {user?.username.charAt(0).toUpperCase()}
-            </Text> )}
-          userPlaceholder={true}
-        />
-         <Text style={styles.username}>{user?.email}</Text>
-          <Text style={styles.subTitle}>{user?.displayName}</Text>
+            </Text> 
+            </Pressable>   
+        
+            
+         <Text style={styles.username}>{user?.displayName || user?.username }</Text>
+          <Text style={styles.subTitle}>{user?.email }</Text>
       </View>
-      <Text style={styles.sectionTitle}>Perfil</Text>
+      {/*<Text style={styles.sectionTitle}>Perfil</Text>*/}
     
       <RenderItemNavList
         text="Cerrar Sesión"
@@ -113,7 +69,7 @@ if(isLoading){
       
       <FocusAwareStatusBar
         barStyle={"dark-content"}
-        backgroundColor='#023E88'
+        backgroundColor='#ffffff'
         translucent={false}
       />
     </View>
@@ -163,7 +119,7 @@ const styles = StyleSheet.create({
     // marginTop: 10,
     textAlign: "center",
     fontSize: 15,
-    color: palette.white,
+   // color: palette.white,
   },
 });
 /*

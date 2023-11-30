@@ -3,15 +3,11 @@ import { User } from "../../services/Interfaces";
 export interface Operations{
 
   id: string,
-   operation: "credit" | "debit",
+   operation: "CREDIT" | "DEBIT",
   description : string,
   amount: number,
   createdAt: string,
-  account: {
-    id: number,
-    name: string,
-    code: string
-}
+  accountAddress: string | number
 }
 export interface DataOfOperations {
   currentPage: number;
@@ -27,7 +23,12 @@ export interface Card {
   holderId?:string
   issueEntity?: string
   logo:any
-
+  account: {
+    name: null,
+    address: string,
+    amount: number,
+    currency: string
+},
 }
 export interface DataOfCard {
   currentPage: number;
@@ -57,8 +58,8 @@ export interface PostCardArgs {
   priority: 'NORMAL' | "EXPRESS"
 }
 export interface TransferArgs {
-  senderAccountId:string | number,
-  receiverAccountId:string | number,
+  source:string | number,
+  target:string | number,
   amount:string | number
  
 }

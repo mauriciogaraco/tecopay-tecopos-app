@@ -18,7 +18,7 @@ interface FormToTranferScreenProps
 
 export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps) {
 
-   const {senderCardId , recieverCardScreen} = route.params
+   const {source , target} = route.params
       
     const [tranfer, { isSuccess, status }] = useTransferMutation();
      
@@ -29,16 +29,16 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
         formState: { isSubmitting, isValid, isDirty },
       } = useForm({
         defaultValues: {
-            senderAccountId: `${senderCardId}`,
-            receiverAccountId: `${recieverCardScreen}`,
+            source: `${source}`,
+            target: `${target}`,
             amount:""
         },
       });
 
       const onTransfer = async (data: any) => {
         const TransferData = {
-            senderAccountId: data.senderAccountId,
-            receiverAccountId: data.receiverAccountId,
+            source: data.source,
+            target: data.target,
             amount: data.amount
         };
         await tranfer(TransferData)
@@ -89,13 +89,8 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
               <View><Text style={{fontSize:20}}>Cuenta remitente</Text></View>
               <TextInputController
                 controller={{
-                  name: "senderAccountId",
-                  rules: {
-                    required: {
-                      value: true,
-                      message: "Nombre requerido",
-                    },
-                  },
+                  name: "source",
+                 
                   control: control as any,
                 }}
                 style={styles.newInput}
@@ -107,20 +102,15 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
                 returnKeyType="next"
               
               />
-              <View><Text style={{fontSize:20}}>Cuenta receptora</Text></View>
+              <View><Text style={{fontSize:20}}>Cuenta a transferir</Text></View>
                <TextInputController
                 controller={{
-                  name: "receiverAccountId",
-                  rules: {
-                    required: {
-                      value: true,
-                      message: "Nombre requerido",
-                    },
-                  },
+                  name: "target",
+                 
                   control: control as any,
                 }}
                 style={styles.newInput}
-                placeholder="cuenta a transferir"
+                
                 dense
                 disabled
                 textColor= '#000'

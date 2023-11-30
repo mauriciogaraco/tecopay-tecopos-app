@@ -1,5 +1,6 @@
 import React from 'react'
 import { View ,Text,Image, Dimensions} from 'react-native'
+import NoOpeation from '../../../assets/no-operation.svg'
 
 const width = Dimensions.get("window").width;
 const height = Dimensions.get("window").height;
@@ -10,7 +11,8 @@ export const PlaceHolderOpe = () => {
     <View style={{marginTop:'10%'}}>
     <Text style={{justifyContent:'center',textAlign:'center', marginTop:40, fontSize:16,fontWeight:'600'}}>No hay operaciones para mostrar</Text>
    <View style={{justifyContent:'center',alignItems:'center',marginVertical:'10%'}}>
-    <Image source={require('../../../assets/no-hay-operaciones.jpg')} style={{width:width , height:height * 0.3}}/>
+    
+    <NoOpeation width={width} height={height* 0.3}/>
     </View>
     </View> 
   )

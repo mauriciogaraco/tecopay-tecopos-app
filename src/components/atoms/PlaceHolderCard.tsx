@@ -1,7 +1,10 @@
 import { NavigationProp } from "@react-navigation/native";
 import React from "react";
-import { View, Text, StyleSheet, Image, Dimensions } from "react-native";
+import { View, Text, StyleSheet, Image, Dimensions, Pressable } from "react-native";
 import { Button } from "react-native-paper";
+
+import Card from '../../../assets/Credit card.svg'
+import { Fontisto } from "@expo/vector-icons";
 
 type PlaceHolderProps = {
   onRequest: () => void;
@@ -15,19 +18,18 @@ export const PlaceHolderCard = ({ onRequest }: PlaceHolderProps) => {
     <View>
       <View>
         <Text style={styles.text}>No hay tarjetas asociadas </Text>
-        <Image
-          source={require("../../../assets/20945314.jpg")}
-          style={{ width: width, height:width * 0.7, marginTop: 30 }}
-        />
+      
+        <Card  width={width} height={width } />
       </View>
-      <View style={{ marginHorizontal: 15, marginTop: width * 0.26 }}>
+      <View style={{ marginHorizontal: 15, marginTop:20 }}>
         <Button
-          icon="plus"
+          icon="plus" textColor="white"
           style={{ backgroundColor: "#023E88", width: "100%" }}
           onPress={onRequest}
         >
           <Text style={{ color: "white" }}>Solicitar tarjetas</Text>
         </Button>
+   
       </View>
     </View>
   );
@@ -42,4 +44,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginTop: 60,
   },
+
+  
 });

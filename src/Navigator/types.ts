@@ -22,11 +22,13 @@ export type HomeParamList = {
   CardDetailsScreen: {
     cardId : number;
     code:string | number
+    acountAdress: string | number
     id:number
     entityName: string;
     accountBalance: number;
+    expiratedAt: string 
   };
-  SettingsScreen: undefined;
+  SettingsScreen: {expiratedAt: string ,entityName: string;} ;
   PayScreen: undefined;
 
   TransferScreen: {cardId:number, entityName?:string, adress?:string ,code: string | number};
@@ -34,9 +36,9 @@ export type HomeParamList = {
   RecieveScreen: {cardId:number,entityName?: string;
     accountBalance?: number; code:string | number
   };
-  FormToTransferScreen: {senderCardId?:string | number, recieverCardScreen?:string | number |undefined}
+  FormToTransferScreen: {source?:string | number, target?:string | number |undefined}
 
 
   RequestCardScreen: undefined;
-  ScannerScreen: {senderCardId:string |number}
+  ScannerScreen: {source:string |number}
 };

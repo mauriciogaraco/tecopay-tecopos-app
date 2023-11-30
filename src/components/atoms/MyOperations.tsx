@@ -3,11 +3,15 @@ import { Pressable, View , Image, StyleSheet, Text, ScrollView} from 'react-nati
 import { formatDate, formatNumber } from '../../utils/utils'
 import moment from 'moment'
 import { stylesRegister } from '../../screens/Auth/LoginScreen'
+import { JsxAST } from 'react-native-svg/lib/typescript/xml'
+
+import SvgBtn from '../../../assets/right-arrow.svg'
+
 
 type MyOpeProps = {
   fetchOpe:string,
-  user:string,
-  sourceOpe:any,
+  user:string | undefined,
+  sourceOpe?: any | JsxAST,
   numberOpe:string,
   amountOpe:number,
   amountColor:string | any,
@@ -31,10 +35,15 @@ export const MyOperations = ({sourceOpe,fetchOpe,amountOpe,
                 }}
               >
                 <View style={buttonOpe}>
-                  <Image
+                 {/* <Image
                     source={sourceOpe}
                     style={arrowOpe}
-                  />
+                  />*/}
+                  {/*<SvgBtn style={arrowOpe} fill={'#fff'}/>*/}
+                  {
+                    (sourceOpe === 'arrow'?<SvgBtn style={arrowOpe} fill={'#fff'}/>: null )
+                  }
+                  
                 </View>
                 <View style={{ marginRight: "auto", marginLeft: 10 }}>
                   <Text style={{ fontWeight: "700", fontSize: 15 }}>

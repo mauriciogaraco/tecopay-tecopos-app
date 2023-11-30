@@ -42,6 +42,11 @@ export const NavBar = ({onProfile, onNotifications}:NavBarProps) => {
             {user?.username || user?.displayName}{" "}
           </Text>
         </View>
+        <View>
+        
+
+   
+        </View>
        {/* <View>
           <Pressable onPress={onNotifications} style={styles.btnNotif}>
             <Image
@@ -81,7 +86,7 @@ const styles = StyleSheet.create({
       width: 50,
       alignItems: "center",
       justifyContent: "center",
-      backgroundColor: "#33B5D3",
+      backgroundColor: "#023E88",
       height: 50,
       shadowColor: "#000",
       shadowOpacity: 0.25,

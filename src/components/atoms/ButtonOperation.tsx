@@ -1,7 +1,8 @@
 import React from 'react'
 import { Pressable, View,StyleSheet , Text, Image} from 'react-native'
 
-
+import SvgBtn from '../../../assets/right-arrow.svg'
+import SvgNut from '../../../assets/setting.svg'
 
 
 type OpeProps = {
@@ -18,10 +19,14 @@ export const ButtonOperation = ({ImageOpe, onOperation, colorButtonOpe, textOpe,
         
             <View style={styles.Operaciones}>
               <Pressable style={colorButtonOpe} onPress={onOperation}>
-                 <Image
+                {/* <Image
                   source={ImageOpe}
                   style={iconOpe}
-                />
+                />*/}
+                {
+                    (ImageOpe === 'arrow'?<SvgBtn style={iconOpe} fill={'#ffffff'}/> :
+                     <SvgNut width={38} height={38} fill={'#ffffff'}/> )
+                  }
               </Pressable>
               <Text style={styles.textOperaciones}>{textOpe}</Text>
         

@@ -26,7 +26,7 @@ export default function ScannerScreen({navigation, route}:ScannerScreenProps) {
   const [hasPermission, setHasPermission] = useState<null | boolean>(null);
   const [scanned, setScanned] = useState(false);
 
-  const {senderCardId} = route.params
+  const {source} = route.params
 
   useEffect(() => {
     (async () => {
@@ -40,8 +40,8 @@ export default function ScannerScreen({navigation, route}:ScannerScreenProps) {
 
     console.log(`ESTA ES LA CARD: ${card}`)
     navigation.navigate('FormToTransferScreen',{
-      senderCardId: senderCardId,
-      recieverCardScreen: card
+      source: source,
+      target: card
     })
   };
 

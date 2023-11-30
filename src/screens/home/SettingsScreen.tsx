@@ -8,8 +8,25 @@ import { Ionicons } from "@expo/vector-icons";
 import { loginStyles } from "../../theme/loginTheme";
 import Toast from "react-native-toast-message";
 import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
+import { StackScreenProps } from "@react-navigation/stack";
+import { HomeParamList } from "../../Navigator/types";
 
-export const SettingsScreen = () => {
+
+import moment from 'moment';
+import 'moment/locale/es'; // Importa el idioma español para moment
+
+
+
+
+interface SettingssScreenProps
+  extends StackScreenProps<HomeParamList, "SettingsScreen"> {}
+
+
+export const SettingsScreen = ({route}:SettingssScreenProps) => {
+
+ const {entityName,expiratedAt} = route.params
+    const [date, setDate] = useState(new Date());
+
   const [showPassword, setShowPassword] = useState(false);
 
   const onSubmit = () => {
@@ -38,6 +55,11 @@ export const SettingsScreen = () => {
       password: "",
     },
   });
+  const formatDate = (date: any) => {
+    moment.locale('es'); // Establece el idioma a español para moment
+    return moment(date).format('D [de] MMMM [de] YYYY');
+  };
+
   return (
     <View>
         <FocusAwareStatusBar
@@ -46,10 +68,11 @@ export const SettingsScreen = () => {
         translucent={false}
       />
       <View style={{ marginTop: 30 }}>
-        <Text style={styles.text}>Emitida: Tecopos</Text>
+        <Text style={styles.text}>Emitida:    {entityName}</Text>
         <Text style={styles.text}>Fecha de Creada: 09 de octubre de 2023</Text>
         <Text style={styles.text}>
-          Fecha de Vencimiento: 10 de noviembre de 2030
+          Fecha de Vencimiento:{'                                        '} 
+          {formatDate(expiratedAt)}
         </Text>
       </View>
      {/* <View style={{ marginVertical: 100, marginHorizontal: 40 }}>
@@ -137,6 +160,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "bold",
     marginHorizontal: 20,
+    marginVertical:6
   },
   input: {
     width: "100%",

@@ -1,10 +1,12 @@
 import { StackScreenProps } from '@react-navigation/stack'
 import React from 'react'
-import {View , Text, Pressable,Image , Dimensions} from 'react-native'
+import {View , Text, Pressable,Image , Dimensions,StyleSheet} from 'react-native'
 import { Button, TextInput } from 'react-native-paper'
 import { HomeParamList } from '../../Navigator/types'
 import FocusAwareStatusBar from '../../components/atoms/FocusAwareStatusBar'
 import { Fontisto } from '@expo/vector-icons'
+
+import ScannerSvg from '../../../assets/scanner.svg'
 
 interface TransferScreenProps
   extends StackScreenProps<HomeParamList, "TransferScreen"> {}
@@ -24,31 +26,37 @@ export const TransferScreen = ({navigation, route}:TransferScreenProps) => {
         backgroundColor="#ffffff"
         translucent={false}
       />
-     <Text style={{fontSize:30, fontWeight:'bold', textAlign:'center',marginTop:50}}>Escanear el código QR</Text>
-     <Image source={require('../../../assets/4133449.jpg')}
+     <Text style={{fontSize:30, fontWeight:'bold', textAlign:'center',marginTop:'10%'}}>Escanear el código QR</Text>
+    {/* <Image source={require('../../../assets/4133449.jpg')}
        style={{width: width ,
        
          height:width /2, marginVertical:10, marginTop:50,
         }}
-       />
-     <View style={{marginTop: width * 0.6}}>
+       />*/}
+      <ScannerSvg width={width} height={width  } style={{marginTop:'10%', marginVertical:10}}/>
+     <View style={{marginTop: width * 0.18}}>
       <Pressable  
                  
               
-       style={{backgroundColor:'#023E88', marginHorizontal:20}} 
-       onPress={()=> navigation.navigate('ScannerScreen',{senderCardId:code})}>
-        <Text style={{color:'white'}}> <TextInput.Icon
-                    icon={() => (
-                      <Fontisto name="camera" size={22} color="#ffffff" />
-                    )}
-                    color={(isTextInputFocused) => "#ffffff"}
-                  />Activar Cámara</Text>
+       style={styles.btnLogIn} 
+       onPress={()=> navigation.navigate('ScannerScreen',{source:code})}>
+        <Text style={{color:'white', textAlign:'center',fontSize:16 }}> 
+                    
+                      <Fontisto name="camera" size={22} color="#ffffff" />{'    '} Activar Cámara</Text>
       </Pressable>
      </View>
    </View>
   )
 }
+const styles = StyleSheet.create({
+  btnLogIn: {
+    
+    width: width *0.8,
+    // height: 50,
+    backgroundColor:"#023E88",
+    marginHorizontal:40,
+    paddingVertical:10,
+    borderRadius:30
 
-/*
-
-*/ 
+  },
+})
