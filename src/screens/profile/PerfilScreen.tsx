@@ -8,14 +8,10 @@ import { useAppSelector } from "../../store/hooks";
 import { selectCurrentUser } from "../../store/slices/sessionSlice";
 import { NavigationProp } from "@react-navigation/native";
 import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
-import { white } from "react-native-paper/lib/typescript/styles/themes/v2/colors";
-import Icon from "react-native-paper/lib/typescript/components/Icon";
-import { Fontisto } from "@expo/vector-icons";
 
-import { LoadingPage } from "../../components/containers/LoadingPage";
 import { Loading } from "../../components/containers/Loading";
 import AvatarComponent from "../../components/atoms/AvatarComponent";
-import { Avatar, IconButton } from "react-native-paper";
+
 import { globals } from "../../theme/styles/global";
 import { useDispatch } from "react-redux";
 
@@ -42,11 +38,12 @@ if(isLoading){
         <Pressable style={styles.avatar}>
             <Text
               style={{
-                fontWeight: "bold",
+           
                 fontSize: 70,
                 color: "#fff",
                 textAlign: "center",
                 justifyContent: "center",
+                fontFamily:'Poppins-Medium'
               }}
             >
               {user?.username.charAt(0).toUpperCase()}
@@ -79,11 +76,7 @@ if(isLoading){
 };
 
 const styles = StyleSheet.create({
-  sectionTitle: {
-    fontWeight: "500",
-    marginLeft: 30,
-    marginVertical: 5,
-  },
+
   avatarContainer: {
     justifyContent: "center",
     alignContent: "center",
@@ -114,11 +107,13 @@ const styles = StyleSheet.create({
     textAlign: "center",
     fontSize: 16,
     fontWeight: "500",
+    fontFamily:'Poppins-Medium'
   },
   subTitle: {
     // marginTop: 10,
     textAlign: "center",
     fontSize: 15,
+    fontFamily:'Poppins-Light'
    // color: palette.white,
   },
 });

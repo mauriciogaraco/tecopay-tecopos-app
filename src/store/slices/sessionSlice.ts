@@ -10,7 +10,7 @@ import { closeSession, refreshSession } from "./systemSlice";
 
 interface InitialState {
   
-  user: User | undefined;
+  user: User | null;
   // business: Business | undefined | null;
   isAuth: boolean;
   // plan?: string;
@@ -21,7 +21,7 @@ interface InitialState {
 
 
 const initialState: InitialState = {
-  user: undefined,
+  user: null,
   isAuth: false,
   // plan: "",
 };
@@ -62,7 +62,8 @@ const slice = createSlice({
         }
       )
       .addMatcher(authApi.endpoints.logout.matchFulfilled, () => initialState)
-      .addMatcher(authApi.endpoints.logout.matchRejected, () => initialState);
+      .addMatcher(authApi.endpoints.logout.matchRejected, () => initialState)
+   
   },
 });
 

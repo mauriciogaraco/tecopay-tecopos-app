@@ -125,6 +125,8 @@ item.accountAddress === acountAdress
           </View>
    
          <View style={styles.historial}>
+       
+         
           <FlatList
           data={userCard}
           renderItem={({ item }) => (
@@ -173,12 +175,14 @@ const styles = StyleSheet.create({
   textLess:{
     fontSize: 19,
      color: '#CC0000',
-      marginTop: 6
+      marginTop: 6,
+      fontFamily :'Poppins-Medium'
   },
   textMore:{
     fontSize: 19,
      color: '#00CC66',
-      marginTop: 6
+      marginTop: 6,
+     fontFamily :'Poppins-Medium'
   },
   container: {
     margin: 10,
@@ -225,11 +229,13 @@ const styles = StyleSheet.create({
     color: "#2d2d2d",
     fontWeight: "700",
     fontSize: 25,
+    fontFamily:'Poppins-Light'
   },
   ultimasOPeraciones: {
-    fontWeight: "700",
-    fontSize: 18,
+   // fontWeight: "700",
+    fontSize: 16,
     marginLeft: 5,
+    fontFamily:'Poppins-Bold'
   },
   textOperaciones: {
     fontWeight: "800",

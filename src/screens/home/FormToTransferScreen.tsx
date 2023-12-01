@@ -136,7 +136,7 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
                 dense
                 textColor={palette.secondary}
                 autoCapitalize={"none"}
-                
+                keyboardType="numeric"
                 returnKeyType="next"
                
                 outlineStyle={{ borderRadius: 20 }}
@@ -191,6 +191,7 @@ const styles = StyleSheet.create({
       fontWeight: "bold",
       fontSize: 22,
       alignSelf: "center",
+      fontFamily:'Poppins-Medium'
     },
   
     formContainer: {

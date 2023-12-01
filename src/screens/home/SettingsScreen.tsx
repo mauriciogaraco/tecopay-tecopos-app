@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, Text, StyleSheet, Image, Pressable } from "react-native";
+import { View, Text, StyleSheet, Image, Pressable, Dimensions } from "react-native";
 import { Button, TextInput } from "react-native-paper";
 import { palette } from "../../theme/colors";
 import TextInputController from "../../components/atoms/formControls/TextInputController";
@@ -11,12 +11,14 @@ import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
 import { StackScreenProps } from "@react-navigation/stack";
 import { HomeParamList } from "../../Navigator/types";
 
-
+import SettingSvg from '../../../assets/12291283_Wavy_Tech-31_Single-12.svg'
 import moment from 'moment';
 import 'moment/locale/es'; // Importa el idioma español para moment
 
 
 
+const width = Dimensions.get("window").width;
+const height = Dimensions.get("window").height;
 
 interface SettingssScreenProps
   extends StackScreenProps<HomeParamList, "SettingsScreen"> {}
@@ -67,13 +69,16 @@ export const SettingsScreen = ({route}:SettingssScreenProps) => {
         backgroundColor="#ffffff"
         translucent={false}
       />
-      <View style={{ marginTop: 30 }}>
-        <Text style={styles.text}>Emitida:    {entityName}</Text>
-        <Text style={styles.text}>Fecha de Creada: 09 de octubre de 2023</Text>
+      <View style={{ marginTop: height * 0.15 }}>
+        <Text style={styles.text}>Emitida por:    {entityName}</Text>
+        
         <Text style={styles.text}>
           Fecha de Vencimiento:{'                                        '} 
           {formatDate(expiratedAt)}
         </Text>
+      </View>
+      <View>
+         <SettingSvg width={width} height={height*0.5}/>
       </View>
      {/* <View style={{ marginVertical: 100, marginHorizontal: 40 }}>
         <View>
@@ -157,10 +162,11 @@ export const SettingsScreen = ({route}:SettingssScreenProps) => {
 };
 const styles = StyleSheet.create({
   text: {
-    fontSize: 16,
-    fontWeight: "bold",
+    fontSize: 20,
+    textAlign:'center',
     marginHorizontal: 20,
-    marginVertical:6
+    marginVertical:6,
+    fontFamily:'Poppins-Medium'
   },
   input: {
     width: "100%",

@@ -21,10 +21,11 @@ export const RecieveScreen = ({ navigation, route }: RecieveScreenProps) => {
       />
       <Text
         style={{
-          fontSize: 30,
-          fontWeight: "bold",
+          fontSize: 26,
+          
           textAlign: "center",
           marginTop: 50,
+          fontFamily:'Poppins-Medium'
         }}
       >
         Generar Código QR

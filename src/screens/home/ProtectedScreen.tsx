@@ -8,13 +8,10 @@ import {
 import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
 
 import { mask } from "react-native-mask-text";
-import { stylesRegister } from "../Auth/LoginScreen";
-import { CommonActions, NavigationProp } from "@react-navigation/native";
+
 
 import DispatchDetailsSkeleton from "../../components/atoms/skeletons/MySkeleton";
-import { ErrorPage } from "../../components/containers/ErrorPage";
-import { MessageError } from "../../components/containers/MessageError";
-import { Avatar } from "react-native-paper";
+
 import { useGetCardQuery } from "../../store/api/cardApi";
 
 import { MyCard } from "../../components/atoms/MyCard";
@@ -24,9 +21,7 @@ import moment from "moment";
 import { NavBar } from "../../components/atoms/NavBar";
 import { StackScreenProps } from "@react-navigation/stack";
 import { HomeParamList } from "../../Navigator/types";
-import { useEffect } from "react";
-import { useRefreshTokenMutation } from "../../store/api/authApi";
-import { refreshSession } from "../../store/slices/systemSlice";
+
 
 
 interface ProtectedScreenProps
@@ -37,32 +32,12 @@ interface Props {
 
 export const ProtectedScreen = ({ navigation }: ProtectedScreenProps) => {
 
- /* const  [refreshSession] = useRefreshTokenMutation();
 
-  useEffect(() => {
-    (async () => {
-      const onTransfer = async (data: any) => {
-        const Data = {
-         
-        };
-        await refreshSession(TransferData)
-          .unwrap()
-        
-      };
-    })();
-  }, []);
-*/
 
-  const { data: data, isError, isSuccess, isLoading,error } = useGetCardQuery();
+  const { data: data,  isLoading } = useGetCardQuery();
 
-  /*
-  const handleDetallesfPress = () => {
-    navigation.navigate('DetallesCardScreen');
-  };*/
-/*
- if(isError) {
- <ErrorPage onRecovery={()=> reportError} message={`${error}`}/>
- }*/
+ 
+
  
   if (isLoading) {
     return <DispatchDetailsSkeleton />;
@@ -76,16 +51,6 @@ card.id === User?.id
   let logoEntity = require("../../../assets/images/icon.png");
 
   
-
-  // un for para convertir la fecha / el color / el logo
-
-/*  data?.items.forEach(function (item) {
-    numberFormat.toLocaleString("en-US");
-    const formatodeNumero = new Intl.NumberFormat("en-US").format(numberFormat);
-    if (item.issueEntity === "Grupo Aceña") {
-      logoEntity = require("../../../assets/images/aceñaLogo.jpeg");
-    }
-  });*/
 
   return (
     <View>
@@ -154,7 +119,7 @@ card.id === User?.id
             />
           }
         />
-
+         
         {/*
        
         {/*   <MyCard
@@ -225,6 +190,7 @@ const styles = StyleSheet.create({
   userName: {
     fontSize: 16,
     fontWeight: "bold",
+    fontFamily:'Poppins-Bold'
   },
   misTarjetas: {
     fontSize: 18,
@@ -232,5 +198,6 @@ const styles = StyleSheet.create({
     marginHorizontal: 20,
     top: 30,
     marginBottom: 50,
+    fontFamily:'Poppins-Light'
   },
 });
