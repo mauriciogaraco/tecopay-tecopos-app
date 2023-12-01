@@ -1,14 +1,36 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { createStackNavigator } from "@react-navigation/stack";
 import { HomeNavigator } from "./HomeNavigator";
 import AppBar from "../components/containers/AppBar";
 import { NotificationScreen } from "../screens/notification/NotificationScreen";
 import { AppParamList } from "./types";
 import { ProfileNavigator } from "./ProfileNavigator";
+import { useLazyLoadInitialDataQuery } from "../store/api/authApi";
+import crashlytics from "@react-native-firebase/crashlytics";
+import { LoadingPage } from "../components/containers/LoadingPage";
 
 const AppStack = createStackNavigator<AppParamList>();
 
 export const AppNavigator = () => {
+  const [loadData, { isLoading, isFetching }] = useLazyLoadInitialDataQuery();
+
+  const init = async () => {
+    await loadData()
+      .unwrap()
+      .catch((error: any) => {
+        crashlytics().log("Something failed while loading initial data");
+        crashlytics().recordError(error);
+      });
+  };
+
+  useEffect(() => {
+    init();
+  }, []);
+
+  if (isLoading || isFetching) {
+    return <LoadingPage title="" />;
+  }
+
   return (
     <AppStack.Navigator
       initialRouteName="HomeNavigator"
