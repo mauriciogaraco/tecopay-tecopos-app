@@ -2,7 +2,8 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 import { RootState } from '../root';
-import { Card, cardsApi } from '../api/cardApi';
+import { Card } from '../intefaces';
+
 
 
 

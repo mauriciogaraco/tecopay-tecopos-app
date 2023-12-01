@@ -27,7 +27,7 @@ export const PlaceHolderCard = ({ onRequest }: PlaceHolderProps) => {
           style={{ backgroundColor: "#023E88", width: "100%" }}
           onPress={onRequest}
         >
-          <Text style={{ color: "white" }}>Solicitar tarjetas</Text>
+          <Text style={{ color: "white", fontFamily:'Poppins-Medium' }}>Solicitar tarjetas</Text>
         </Button>
    
       </View>
@@ -43,6 +43,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     marginTop: 60,
+    fontFamily:'Poppins-Medium'
   },
 
   

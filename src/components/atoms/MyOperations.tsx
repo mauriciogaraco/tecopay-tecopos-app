@@ -35,11 +35,7 @@ export const MyOperations = ({sourceOpe,fetchOpe,amountOpe,
                 }}
               >
                 <View style={buttonOpe}>
-                 {/* <Image
-                    source={sourceOpe}
-                    style={arrowOpe}
-                  />*/}
-                  {/*<SvgBtn style={arrowOpe} fill={'#fff'}/>*/}
+                
                   {
                     (sourceOpe === 'arrow'?<SvgBtn style={arrowOpe} fill={'#fff'}/>: null )
                   }
@@ -71,6 +67,7 @@ export const MyOperations = ({sourceOpe,fetchOpe,amountOpe,
                         fontSize: 14,
                         color: "#969696",
                         marginLeft:10
+                        
                       }}
                     >
                       {moment(fetchOpe).format("DD/MM/YY")}

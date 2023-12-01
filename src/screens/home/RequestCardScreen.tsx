@@ -94,7 +94,7 @@ export const RequestCardScreen = ({ navigation }: ReuqestScreenProps) => {
                   style={{
                     flexDirection: "row",
                     justifyContent: "space-evenly",
-                    // marginBottom: 150,
+                
                     padding: 4,
                   }}
                 >
@@ -200,13 +200,6 @@ const styles = StyleSheet.create({
     // backgroundColor: "#20a17c",
   },
 
-  textLogIn: {
-    // marginTop: 15,
-    fontWeight: "bold",
-    fontSize: 22,
-    alignSelf: "center",
-  },
-
   formContainer: {
     // flex: 1,
     paddingVertical: 20,
@@ -234,8 +227,8 @@ const styles = StyleSheet.create({
   },
 
   btnLogIn: {
-     marginTop: 200, // usa los flex style para posicionar los elementos
-    width: 240,
+     marginTop: '70%', // usa los flex style para posicionar los elementos
+    width: width * 0.7,
 
     // height: 50,
   },
@@ -251,27 +244,6 @@ export const stylesRegister = StyleSheet.create({
     height: width / 1,
     marginBottom: 30,
   },
-  sliderContainerStyle: {
-    backgroundColor: palette.primary,
-    borderRadius: width,
-    width: width * 2,
-    height: width * 2,
-    // marginLeft: -(width / 2),
-    position: "absolute",
-    bottom: 0,
-    overflow: "hidden",
-    alignSelf: "center",
-    justifyContent: "flex-end",
-    // alignItems: "center",
-  },
-  logo: {
-    width: width - 100,
-    height: 400,
-    // marginTop: 350,
-    // marginLeft: 235,
-    alignSelf: "center",
-    // backgroundColor: "pink",
-  },
 
   viewContainer: {
     marginRight: 40,
@@ -279,13 +251,6 @@ export const stylesRegister = StyleSheet.create({
     // marginTop: 20,
     // flex: 1,
     // backgroundColor: "#20a17c",
-  },
-
-  textLogIn: {
-    marginTop: 15,
-    fontWeight: "bold",
-    fontSize: 20,
-    alignSelf: "center",
   },
 
   formContainer: {
@@ -296,9 +261,5 @@ export const stylesRegister = StyleSheet.create({
     // backgroundColor: "#3425ad",
   },
 
-  btnLogIn: {
-    marginTop: 20,
-    width: 240,
-    // height: 50,
-  },
+ 
 });

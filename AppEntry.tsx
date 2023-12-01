@@ -16,7 +16,16 @@ import { useInitialLoad } from "./src/hooks/useInitialLoad";
 import CustomToast from "./src/components/atoms/CustomToast";
 import { MainNavigator } from "./src/Navigator/MainNavigator";
 
+import { useFonts } from 'expo-font';
+
 export default function AppEntry() {
+
+  const [fontsLoaded] = useFonts({
+    'Poppins-Light': require('./assets/fonts/Poppins-Light.ttf'),
+    'Poppins-Medium': require('./assets/fonts/Poppins-Medium.ttf'),
+    'Poppins-Bold': require('./assets/fonts/Poppins-Bold.ttf'),
+  })
+  
   //Initial Load
   const {
     isLoading,

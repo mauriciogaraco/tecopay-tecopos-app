@@ -139,6 +139,7 @@ export const {
   useLoginMutation,
   useGetMyUserQuery,
   useLogoutMutation,
+  useLogOutMutation,
   useRefreshTokenMutation,
  // useEditUserMutation,
   useRegisterMutation,
