@@ -21,29 +21,27 @@ import {
   persistReducer,
 } from "redux-persist";
 
-// import hardSet from "redux-persist/es/stateReconciler/hardSet";
+
 import { api } from "./api/api";
 import { mediaApi } from "./api/mediaApi";
 import { configReducer } from "./slices/configSlice";
-import { TypedUseSelectorHook, useDispatch, useSelector } from "react-redux";
-//import CardSlices from "./slices/CardSlices";
+
 import { apiPay } from "./api/apiPay";
-import registerSlice from "./slices/registerSlice";
 import cardSlice from "./slices/cardSlice";
-//import registerSystemSlice from "./slices/registerSystemSlice";
+
 
 const persistConfig = {
   key: "root",
   storage: AsyncStorage,
-  // stateReconciler: autoMergeLevel1,
-  whitelist: ["system", "session", "config", "cards", "registerSystem"],
+
+  whitelist: ["system", "session", "config", "cards"],
 };
 
 const rootReducer = combineReducers({
   system: systemSlice,
   session: sessionSlice,
   cards: cardSlice,
-  register: registerSlice,
+
   config: configReducer,
 
   [api.reducerPath]: api.reducer,

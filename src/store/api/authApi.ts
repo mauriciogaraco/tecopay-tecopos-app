@@ -34,7 +34,7 @@ export const authApi = api.injectEndpoints({
               method: "POST",
               data: arg,
             });
-            console.log('authToken', authToken)
+            
             if (authToken.data) {
               const tokens = authToken.data as AuthToken;
              
@@ -45,7 +45,7 @@ export const authApi = api.injectEndpoints({
           } catch (error) {
             crashlytics().log("Something failed while logging in the user");
             crashlytics().recordError(error as any);
-console.log('error login', error)         ;
+
    return { error: error };
           }
         },
@@ -59,7 +59,7 @@ console.log('error login', error)         ;
               method: "POST",
               data: arg,
             });
-            console.log('authToken', authToken)
+            
             if (authToken.data) {
               const tokens = authToken.data as ResponseTokenRegister ;
             
@@ -70,7 +70,7 @@ console.log('error login', error)         ;
           } catch (error) {
             crashlytics().log("Something failed while register  the user");
             crashlytics().recordError(error as any);
-console.log('error login', error)         ;
+
    return { error: error };
           }
         },
@@ -90,7 +90,7 @@ console.log('error login', error)         ;
             dispatch(closeSession());
             crashlytics().log("Something failed while logout  the user");
             crashlytics().recordError(error as any);
-            console.log(error);
+            
             return { error: error };
           }
         },
