@@ -69,21 +69,6 @@ export const PerfilScreen = ({ navigation }: PerfilScreenProps) => {
         />
       </View>
 
-    
-      <RenderItemNavList
-        text="Cerrar Sesión"
-        onPress={() => logout()}
-        icon={"sign-out-alt"}
-      />
-     
-      <FocusAwareStatusBar
-        barStyle={"dark-content"}
-        backgroundColor='#ffffff'
-        translucent={false}
-      />
-    
-      
-
     </>
   );
 };
