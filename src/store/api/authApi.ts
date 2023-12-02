@@ -6,19 +6,22 @@ import {
   AuthToken,
   ResponseTokenRegister,
   User,
+
+
 } from "../../services/Interfaces";
 import crashlytics from "@react-native-firebase/crashlytics";
 import {
   InitialDataInterface,
-<<<<<<< HEAD
- // EditUserDataInterface,
-
-=======
   // EditUserDataInterface,
->>>>>>> 8d05db1edd246f9fbc90aecf019dbf5473fcd752
+
+
+// EditUserDataInterface,
+
   LoginArgs,
+
   RegisterArgs,
 } from "../intefaces";
+
 
 export const authApi = api.injectEndpoints({
   endpoints(build) {
@@ -27,14 +30,14 @@ export const authApi = api.injectEndpoints({
         async queryFn(arg, { dispatch }, extraOptions, baseQuery) {
           try {
             const authToken = await baseQuery({
-              url: "/identity/login",
+              url:   "/identity/login",
               method: "POST",
               data: arg,
             });
-            console.log("authToken", authToken);
+            console.log('authToken', authToken)
             if (authToken.data) {
               const tokens = authToken.data as AuthToken;
-
+             
               dispatch(setSessionTokens(tokens));
               return { data: true };
             }
@@ -42,8 +45,8 @@ export const authApi = api.injectEndpoints({
           } catch (error) {
             crashlytics().log("Something failed while logging in the user");
             crashlytics().recordError(error as any);
-            console.log("error login", error);
-            return { error: error };
+console.log('error login', error)         ;
+   return { error: error };
           }
         },
         invalidatesTags: (result) => (result ? ["UNAUTHORIZED"] : []),
@@ -52,19 +55,14 @@ export const authApi = api.injectEndpoints({
         async queryFn(arg, { dispatch }, extraOptions, baseQuery) {
           try {
             const authToken = await baseQuery({
-              url: "/identity/user/register",
+              url:   "/identity/user/register",
               method: "POST",
               data: arg,
             });
-            console.log("authToken", authToken);
+            console.log('authToken', authToken)
             if (authToken.data) {
-<<<<<<< HEAD
               const tokens = authToken.data as ResponseTokenRegister ;
             
-=======
-              const tokens = authToken.data as ResponseTokenRegister;
-              console.log("tokens (login before dispatch)", tokens.jwt);
->>>>>>> 8d05db1edd246f9fbc90aecf019dbf5473fcd752
               dispatch(setSessionTokens(tokens.jwt));
               return { data: true };
             }
@@ -72,8 +70,8 @@ export const authApi = api.injectEndpoints({
           } catch (error) {
             crashlytics().log("Something failed while register  the user");
             crashlytics().recordError(error as any);
-            console.log("error login", error);
-            return { error: error };
+console.log('error login', error)         ;
+   return { error: error };
           }
         },
         invalidatesTags: (result) => (result ? ["UNAUTHORIZED"] : []),
@@ -98,7 +96,7 @@ export const authApi = api.injectEndpoints({
         },
         invalidatesTags: (result) => (result ? ["UNAUTHORIZED"] : []),
       }),
-      logout: build.mutation<null, void>({
+     logout: build.mutation<null, void>({
         query: () => ({
           url: "/identity/logout",
           data: {},
@@ -107,17 +105,18 @@ export const authApi = api.injectEndpoints({
         invalidatesTags: ["Session"],
       }),
       changeBusiness: build.mutation<null, void>({
-        queryFn: () => ({ data: null }),
-      }),
-
-      getMyUser: build.query<User, void>({
+        queryFn: () => ({ data: null })
+       
+      }) ,
+   
+      getMyUser: build.query<User,void>({
         query: () => ({
           url: `/identity/user`,
           method: "GET",
         }),
         providesTags: ["User"],
       }),
-
+ 
       refreshToken: build.mutation({
         query: (token) => ({
           url: `/identity/refresh-token`,
@@ -126,10 +125,6 @@ export const authApi = api.injectEndpoints({
         }),
         invalidatesTags: ["Session"],
       }),
-<<<<<<< HEAD
-=======
-
->>>>>>> 8d05db1edd246f9fbc90aecf019dbf5473fcd752
       loadInitialData: build.query<InitialDataInterface, void>({
         async queryFn(arg, api, extraOptions, baseQuery) {
           return await Promise.all([
@@ -149,11 +144,7 @@ export const authApi = api.injectEndpoints({
         },
         providesTags: ["Session"],
       }),
-<<<<<<< HEAD
      /* editUser: build.mutation<User, EditUserDataInterface>({
-=======
-      /* editUser: build.mutation<User, EditUserDataInterface>({
->>>>>>> 8d05db1edd246f9fbc90aecf019dbf5473fcd752
         query: (data) => ({
           url: `/identity/security/user`,
           data: data,
@@ -161,6 +152,7 @@ export const authApi = api.injectEndpoints({
         }),
         invalidatesTags: ["User"],
       }),*/
+    
     };
   },
   overrideExisting: true,
@@ -172,12 +164,7 @@ export const {
   useLogoutMutation,
   useLogOutMutation,
   useRefreshTokenMutation,
-<<<<<<< HEAD
  // useEditUserMutation,
  useLazyLoadInitialDataQuery,
-=======
-  useLazyLoadInitialDataQuery,
-  // useEditUserMutation,
->>>>>>> 8d05db1edd246f9fbc90aecf019dbf5473fcd752
   useRegisterMutation,
 } = authApi;

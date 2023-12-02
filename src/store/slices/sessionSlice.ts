@@ -5,10 +5,7 @@ import { authApi } from "../api/authApi";
 import { RootState } from "../root";
 import { closeSession, refreshSession } from "./systemSlice";
 
-<<<<<<< HEAD
 
-=======
->>>>>>> 8d05db1edd246f9fbc90aecf019dbf5473fcd752
 interface InitialState {
   user: User | null;
   isAuth: boolean;

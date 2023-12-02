@@ -13,6 +13,7 @@ import { Loading } from "../../components/containers/Loading";
 
 
 import { globals } from "../../theme/styles/global";
+import { useDispatch } from "react-redux";
 
 
 type PerfilScreenProps = {
@@ -22,11 +23,9 @@ type PerfilScreenProps = {
 export const PerfilScreen = ({ navigation }: PerfilScreenProps) => {
   const [logout, { isLoading }] = useLogoutMutation();
   const user = useAppSelector(selectCurrentUser);
-<<<<<<< HEAD
 
-=======
   const dispatch = useDispatch();
->>>>>>> 8d05db1edd246f9fbc90aecf019dbf5473fcd752
+
 
   if (isLoading) {
     return <Loading />;
@@ -69,8 +68,7 @@ export const PerfilScreen = ({ navigation }: PerfilScreenProps) => {
           translucent={false}
         />
       </View>
-<<<<<<< HEAD
-      
+
     
       <RenderItemNavList
         text="Cerrar Sesión"
@@ -83,10 +81,9 @@ export const PerfilScreen = ({ navigation }: PerfilScreenProps) => {
         backgroundColor='#ffffff'
         translucent={false}
       />
-    </View>
+    
       
-=======
->>>>>>> 8d05db1edd246f9fbc90aecf019dbf5473fcd752
+
     </>
   );
 };
@@ -127,13 +124,9 @@ const styles = StyleSheet.create({
   subTitle: {
     textAlign: "center",
     fontSize: 15,
-<<<<<<< HEAD
     fontFamily:'Poppins-Light'
    
-=======
-    fontFamily: "Poppins-Light",
-    // color: palette.white,
->>>>>>> 8d05db1edd246f9fbc90aecf019dbf5473fcd752
+
   },
 });
 /*

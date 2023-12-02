@@ -65,7 +65,7 @@ export const RequestCardScreen = ({ navigation }: ReuqestScreenProps) => {
         });
       });
   };
-<<<<<<< HEAD
+
   if (isSuccess) {
     Toast.show({
       type: "success",
@@ -75,17 +75,7 @@ export const RequestCardScreen = ({ navigation }: ReuqestScreenProps) => {
 
     navigation.navigate("ProtectedScreen");
   }
-=======
-  // if (isSuccess) {
-  //   Toast.show({
-  //     type: "success",
-  //     text1: "Èxito",
-  //     text2: ` Solicitud Enviada`,
-  //   });
-  //   console.log(status);
-  //   navigation.navigate("ProtectedScreen");
-  // }
->>>>>>> 8d05db1edd246f9fbc90aecf019dbf5473fcd752
+
 
   return (
     <View>
