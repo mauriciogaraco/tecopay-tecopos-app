@@ -42,12 +42,12 @@ export const RequestCardScreen = ({ navigation }: ReuqestScreenProps) => {
   });
 
   const onRequest = async (data: any) => {
-    const RequestData = {
+    const requestData = {
       holderName: data.holderName,
       observations: data.observations,
       priority: data.priority,
     };
-    await request(RequestData)
+    await request(requestData)
       .unwrap()
       .then((res) => {
         Toast.show({
@@ -65,6 +65,17 @@ export const RequestCardScreen = ({ navigation }: ReuqestScreenProps) => {
         });
       });
   };
+<<<<<<< HEAD
+  if (isSuccess) {
+    Toast.show({
+      type: "success",
+      text1: "Èxito",
+      text2: ` Solicitud Enviada`,
+    });
+
+    navigation.navigate("ProtectedScreen");
+  }
+=======
   // if (isSuccess) {
   //   Toast.show({
   //     type: "success",
@@ -74,6 +85,7 @@ export const RequestCardScreen = ({ navigation }: ReuqestScreenProps) => {
   //   console.log(status);
   //   navigation.navigate("ProtectedScreen");
   // }
+>>>>>>> 8d05db1edd246f9fbc90aecf019dbf5473fcd752
 
   return (
     <View>

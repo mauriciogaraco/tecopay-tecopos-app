@@ -36,7 +36,7 @@ export const PlaceHolderCard = ({ onRequest }: PlaceHolderProps) => {
 };
 const styles = StyleSheet.create({
   text: {
-    fontWeight: "500",
+
     textAlign: "center",
     fontSize: 24,
     marginHorizontal: 5,

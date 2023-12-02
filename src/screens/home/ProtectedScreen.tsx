@@ -68,7 +68,6 @@ card.id === User?.id
             //     name: "ProfileNavigator",
             //   })
             // );
-            console.log("navigate");
             //@ts-ignore
             navigation.navigate("ProfileNavigator", {
               screen: "PerfilScreen",
@@ -111,7 +110,7 @@ card.id === User?.id
           )}
           keyExtractor={(item) => item.id}
           ListHeaderComponent={() => (
-            <Text style={styles.misTarjetas}>Mis tarjetas</Text>
+            <Text style={styles.misTarjetas}>Mis tarjetas</Text> 
           )}
           ListEmptyComponent={
             <PlaceHolderCard
@@ -194,10 +193,10 @@ const styles = StyleSheet.create({
   },
   misTarjetas: {
     fontSize: 18,
-    fontWeight: "bold",
+    
     marginHorizontal: 20,
     top: 30,
     marginBottom: 50,
-    fontFamily:'Poppins-Light'
+    fontFamily:'Poppins-Medium'
   },
 });

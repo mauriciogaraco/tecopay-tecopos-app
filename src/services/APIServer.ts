@@ -63,11 +63,11 @@ axiosApiInstance.interceptors.response.use(
       base_url = server;
     }
     const originalRequest = error.config;
-    console.log("error (response interceptor)", JSON.stringify(error, null, 2));
+  
     if (error.response.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
       const session = store.getState().system.sessionTokens;
-      console.log("session (token)", session);
+    
       if (session) {
         const { refresh_token }: AuthToken = session;
         try {

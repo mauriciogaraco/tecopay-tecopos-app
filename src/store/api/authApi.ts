@@ -2,7 +2,7 @@
 import { api } from "./api";
 import { closeSession, setSessionTokens } from "../slices/systemSlice";
 import {
-  Area,
+
   AuthToken,
   ResponseTokenRegister,
   User,
@@ -10,7 +10,12 @@ import {
 import crashlytics from "@react-native-firebase/crashlytics";
 import {
   InitialDataInterface,
+<<<<<<< HEAD
+ // EditUserDataInterface,
+
+=======
   // EditUserDataInterface,
+>>>>>>> 8d05db1edd246f9fbc90aecf019dbf5473fcd752
   LoginArgs,
   RegisterArgs,
 } from "../intefaces";
@@ -53,8 +58,13 @@ export const authApi = api.injectEndpoints({
             });
             console.log("authToken", authToken);
             if (authToken.data) {
+<<<<<<< HEAD
+              const tokens = authToken.data as ResponseTokenRegister ;
+            
+=======
               const tokens = authToken.data as ResponseTokenRegister;
               console.log("tokens (login before dispatch)", tokens.jwt);
+>>>>>>> 8d05db1edd246f9fbc90aecf019dbf5473fcd752
               dispatch(setSessionTokens(tokens.jwt));
               return { data: true };
             }
@@ -116,7 +126,10 @@ export const authApi = api.injectEndpoints({
         }),
         invalidatesTags: ["Session"],
       }),
+<<<<<<< HEAD
+=======
 
+>>>>>>> 8d05db1edd246f9fbc90aecf019dbf5473fcd752
       loadInitialData: build.query<InitialDataInterface, void>({
         async queryFn(arg, api, extraOptions, baseQuery) {
           return await Promise.all([
@@ -136,7 +149,11 @@ export const authApi = api.injectEndpoints({
         },
         providesTags: ["Session"],
       }),
+<<<<<<< HEAD
+     /* editUser: build.mutation<User, EditUserDataInterface>({
+=======
       /* editUser: build.mutation<User, EditUserDataInterface>({
+>>>>>>> 8d05db1edd246f9fbc90aecf019dbf5473fcd752
         query: (data) => ({
           url: `/identity/security/user`,
           data: data,
@@ -155,7 +172,12 @@ export const {
   useLogoutMutation,
   useLogOutMutation,
   useRefreshTokenMutation,
+<<<<<<< HEAD
+ // useEditUserMutation,
+ useLazyLoadInitialDataQuery,
+=======
   useLazyLoadInitialDataQuery,
   // useEditUserMutation,
+>>>>>>> 8d05db1edd246f9fbc90aecf019dbf5473fcd752
   useRegisterMutation,
 } = authApi;

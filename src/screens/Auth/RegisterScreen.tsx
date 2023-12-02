@@ -32,7 +32,7 @@ import {
   useRefreshTokenMutation,
 } from "../../store/api/authApi";
 import { useRegisterMutation } from "../../store/api/authApi";
-import { AuthenticationParamList } from "../../navigator/types";
+import { AuthenticationParamList } from "../../Navigator/types";
 
 const width = Dimensions.get("window").width;
 const height = Dimensions.get("window").height;
@@ -43,9 +43,8 @@ interface Props
 export const RegisterScreen = ({ navigation }: Props) => {
   const [showPassword, setShowPassword] = useState(false);
   const [register, { isLoading }] = useRegisterMutation();
-  const [refresh, { isError }] = useRefreshTokenMutation();
-  const [login] = useLoginMutation();
-  const [ErrorRegister, setErrorRegister] = useState(false);
+
+ 
 
   const {
     handleSubmit,
@@ -58,32 +57,47 @@ export const RegisterScreen = ({ navigation }: Props) => {
       username: "",
       email: "",
       password: "",
+      passwordConfirm: ""
     },
   });
 
-  const onSubmit = async (data: any) => {
-    const registerData = {
-      displayName: data.displayName,
-      username: data.username,
-      email: data.email,
-      password: data.password,
-    };
 
-    await register(registerData)
-      .unwrap()
-      .catch((res: any) => {
-        setErrorRegister(true);
-        /*ToastAndroid.showWithGravity(
-          `${res?.data}`,
-          ToastAndroid.SHORT,
-          ToastAndroid.CENTER
-        );*/
-        Toast.show({
-          type: "success",
-          text1: `${res.data}`,
-          text2: "This is some something ",
-        });
+  const onSubmit = async (data: any) => {
+
+    if(data.password !== data.passwordConfirm) {
+      Toast.show({
+        type: "error",
+        text1: `Error`,
+        text2: `Las Contraseñas no coinciden`,
       });
+      return;
+    }
+    else {
+      const registerData = {
+        displayName: data.displayName,
+        username: data.username,
+        email: data.email,
+        password: data.password,
+        passwordConfirm: data.password
+      };
+      
+        await register(registerData)
+      
+        .unwrap()
+        .catch((res: any) => {
+          
+       
+          Toast.show({
+            type: "error",
+            text1: `Error`,
+            text2: `${res.data}`,
+          });
+        });
+        
+     
+    }
+   
+  
   };
 
   return (
@@ -126,7 +140,7 @@ export const RegisterScreen = ({ navigation }: Props) => {
                   control: control as any,
                 }}
                 style={styles.input}
-                placeholder="user name"
+                placeholder="Nombre de usuario"
                 dense
                 textColor={palette.secondary}
                 autoCapitalize={"none"}
@@ -153,7 +167,7 @@ export const RegisterScreen = ({ navigation }: Props) => {
                   control: control as any,
                 }}
                 style={styles.input}
-                placeholder="Your name"
+                placeholder="Nombre completo"
                 dense
                 textColor={palette.secondary}
                 autoCapitalize={"none"}
@@ -207,6 +221,34 @@ export const RegisterScreen = ({ navigation }: Props) => {
                 }}
                 style={styles.input}
                 placeholder="Contrase&ntilde;a"
+                dense
+                secureTextEntry={showPassword ? false : true}
+                returnKeyType="done"
+                onSubmitEditing={() => handleSubmit(onSubmit)()}
+                right={
+                  <TextInput.Icon
+                    icon={() => (
+                      <Ionicons
+                        name={showPassword ? "eye-off-outline" : "eye-outline"}
+                        size={24}
+                        color={palette.icons}
+                      />
+                    )}
+                    color={(isTextInputFocused) => "#c1c1c1"}
+                    onPress={() => setShowPassword(!showPassword)}
+                  />
+                }
+              />
+              <TextInputController
+                controller={{
+                  name: "passwordConfirm",
+                  control: control as any,
+                  rules: {
+                    required: { value: true, message: "Confirmación de contraseña requerida" },
+                  },
+                }}
+                style={styles.input}
+                placeholder="Confirmar contrase&ntilde;a"
                 dense
                 secureTextEntry={showPassword ? false : true}
                 returnKeyType="done"

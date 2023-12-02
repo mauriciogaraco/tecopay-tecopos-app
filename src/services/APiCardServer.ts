@@ -9,7 +9,7 @@ import { closeSession, setSessionTokens } from "../store/slices/systemSlice";
 
 const no_authentication = ["/identity/login", "/identity/refresh-token"];
 
-//const no_include_business = ["/administration/my-branches"];
+
 
 const axiosApiInstance = axios.create();
 
@@ -27,7 +27,6 @@ axiosApiInstance.interceptors.request.use(
       "X-App-Origin": "Tecopos-Tecopay",   
     };
 
-   // const activeBranchId: number = store.getState().business.currentBranch;
     const session = store.getState().system.sessionTokens;
     let base_url = apiPay_configs.BASE_URL;
 

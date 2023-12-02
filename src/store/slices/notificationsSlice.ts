@@ -1,4 +1,4 @@
-import { createSlice } from "@reduxjs/toolkit";
+/*import { createSlice } from "@reduxjs/toolkit";
 
 interface INotificationsState {
   productLimit: number;
@@ -23,3 +23,4 @@ const notificationsSlice = createSlice({
 export const {} = notificationsSlice.actions;
 
 export default notificationsSlice.reducer;
+*/

@@ -146,15 +146,15 @@ export const useInitialLoad = () => {
       //FIXME: Reset all store data when token refresh fails
       try {
         const session = state;
-        console.log("session", session);
+
         if (session !== null) {
           const { refresh_token }: AuthToken = session;
-          console.log("refresh_token", refresh_token);
+     
           await APIServer.post(`/identity/refresh-token`, {
             refresh_token,
           })
             .then(async (response: AxiosResponse) => {
-              console.log("token refreshed");
+     
               const refreshedTokens = {
                 token: response.data.token,
                 refresh_token: response.data.refresh_token,
@@ -162,13 +162,11 @@ export const useInitialLoad = () => {
               dispatch(refreshSession(refreshedTokens));
             })
             .catch((error: AxiosError) => {
-              console.log("error", JSON.stringify(error));
-              console.log("error while trying to refresh token");
+           
               if (error?.response?.status === 400) {
                 dispatch(closeSession());
               } else {
-                console.log("error", JSON.stringify(error));
-                console.log("error", error.cause);
+             
                 setError(
                   "Upps.. No hemos podido verificar sus credenciales de acceso."
                 );
