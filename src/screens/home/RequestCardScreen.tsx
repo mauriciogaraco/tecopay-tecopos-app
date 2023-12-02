@@ -49,6 +49,14 @@ export const RequestCardScreen = ({ navigation }: ReuqestScreenProps) => {
     };
     await request(requestData)
       .unwrap()
+      .then((res) => {
+        Toast.show({
+          type: "success",
+          text1: "Èxito",
+          text2: ` Solicitud Enviada`,
+        });
+        navigation.navigate("ProtectedScreen");
+      })
       .catch((res: any) => {
         Toast.show({
           type: "error",
@@ -57,6 +65,7 @@ export const RequestCardScreen = ({ navigation }: ReuqestScreenProps) => {
         });
       });
   };
+<<<<<<< HEAD
   if (isSuccess) {
     Toast.show({
       type: "success",
@@ -66,6 +75,17 @@ export const RequestCardScreen = ({ navigation }: ReuqestScreenProps) => {
 
     navigation.navigate("ProtectedScreen");
   }
+=======
+  // if (isSuccess) {
+  //   Toast.show({
+  //     type: "success",
+  //     text1: "Èxito",
+  //     text2: ` Solicitud Enviada`,
+  //   });
+  //   console.log(status);
+  //   navigation.navigate("ProtectedScreen");
+  // }
+>>>>>>> 8d05db1edd246f9fbc90aecf019dbf5473fcd752
 
   return (
     <View>
@@ -94,7 +114,7 @@ export const RequestCardScreen = ({ navigation }: ReuqestScreenProps) => {
                   style={{
                     flexDirection: "row",
                     justifyContent: "space-evenly",
-                
+
                     padding: 4,
                   }}
                 >
@@ -227,7 +247,7 @@ const styles = StyleSheet.create({
   },
 
   btnLogIn: {
-     marginTop: '70%', // usa los flex style para posicionar los elementos
+    marginTop: "70%", // usa los flex style para posicionar los elementos
     width: width * 0.7,
 
     // height: 50,
@@ -260,6 +280,4 @@ export const stylesRegister = StyleSheet.create({
     justifyContent: "center",
     // backgroundColor: "#3425ad",
   },
-
- 
 });

@@ -5,10 +5,16 @@ import AppBar from "../components/containers/AppBar";
 import { NotificationScreen } from "../screens/notification/NotificationScreen";
 import { AppParamList } from "./types";
 import { ProfileNavigator } from "./ProfileNavigator";
+<<<<<<< HEAD
 import { LoadingPage } from "../components/containers/LoadingPage";
 
 import crashlytics from "@react-native-firebase/crashlytics";
 import { useLazyLoadInitialDataQuery } from "../store/api/authApi";
+=======
+import { useLazyLoadInitialDataQuery } from "../store/api/authApi";
+import crashlytics from "@react-native-firebase/crashlytics";
+import { LoadingPage } from "../components/containers/LoadingPage";
+>>>>>>> 8d05db1edd246f9fbc90aecf019dbf5473fcd752
 
 const AppStack = createStackNavigator<AppParamList>();
 
@@ -32,6 +38,10 @@ export const AppNavigator = () => {
   if (isLoading || isFetching) {
     return <LoadingPage title="" />;
   }
+<<<<<<< HEAD
+=======
+
+>>>>>>> 8d05db1edd246f9fbc90aecf019dbf5473fcd752
   return (
     <AppStack.Navigator
       initialRouteName="HomeNavigator"
