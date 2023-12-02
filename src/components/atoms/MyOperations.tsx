@@ -11,8 +11,8 @@ import SvgBtn from '../../../assets/right-arrow.svg'
 type MyOpeProps = {
   fetchOpe:string,
   user:string | undefined,
-  sourceOpe?: any | JsxAST,
-  numberOpe:string,
+  sourceOpe?: any ,
+  numberOpe:string | number,
   amountOpe:number,
   amountColor:string | any,
   arrowOpe:any,

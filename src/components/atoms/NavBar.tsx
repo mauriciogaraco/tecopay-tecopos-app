@@ -1,6 +1,9 @@
 import React from 'react'
 import { Pressable ,Text, StyleSheet, View, Image} from 'react-native'
-import { useGetMyUserQuery } from '../../store/api/authApi'
+import { useAppSelector } from '../../store/hooks';
+import { selectCurrentUser } from '../../store/slices/sessionSlice';
+import { useGetMyUserQuery } from '../../store/api/authApi';
+
 
 
 
@@ -12,7 +15,7 @@ type NavBarProps = {
 
 export const NavBar = ({onProfile, onNotifications}:NavBarProps) => {
    
-    const { data: user } = useGetMyUserQuery()
+  const user = useAppSelector(selectCurrentUser);
  
   return (
     <>
@@ -31,7 +34,7 @@ export const NavBar = ({onProfile, onNotifications}:NavBarProps) => {
               {user?.username.charAt(0).toUpperCase()}
             </Text>
           ) : (
-            user.avatar //poner el avatar component
+            user.avatar 
           )}
         </Pressable>
         <View style={styles.nombreContaine}>
@@ -39,7 +42,7 @@ export const NavBar = ({onProfile, onNotifications}:NavBarProps) => {
 
           <Text style={styles.userName}>
             {" "}
-            {user?.username || user?.displayName}{" "}
+            {user?.displayName || user?.username}{" "}
           </Text>
         </View>
         <View>
@@ -102,22 +105,19 @@ const styles = StyleSheet.create({
     nombreContaine: {
       flexDirection: "column",
       position: "absolute",
-      left: 65,
+      left: 55,
+     marginTop:2
     },
     bienvenido: {
       color: "#c1cccc",
-      fontWeight: "bold",
+      fontWeight: "500",
+      //fontFamily:'Poppins-Medium'
     },
     userName: {
       fontSize: 16,
-      fontWeight: "bold",
+     // fontWeight: "bold",
+      fontFamily:'Poppins-Medium'
     },
-    misTarjetas: {
-      fontSize: 18,
-      fontWeight: "bold",
-      marginHorizontal: 20,
-      top: 30,
-      marginBottom: 50,
-    },
+
   });
   

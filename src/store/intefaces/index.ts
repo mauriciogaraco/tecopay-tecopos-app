@@ -36,8 +36,6 @@ export interface DataOfCard {
 }
 
 
-
-
 export interface LoginDataInterface {
   user: User;
 }
@@ -50,7 +48,8 @@ export interface RegisterArgs {
   email: string;
   password: string;
   displayName: string;
-  username:string
+  username:string;
+  passwordConfirm:string;
 }
 export interface PostCardArgs {
   holderName: string,
@@ -61,7 +60,8 @@ export interface TransferArgs {
   source:string | number,
   target:string | number,
   amount:string | number
- 
 }
 
-
+export interface InitialDataInterface {
+  user: User;
+}

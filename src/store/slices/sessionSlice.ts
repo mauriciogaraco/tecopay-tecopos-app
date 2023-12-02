@@ -6,24 +6,17 @@ import { RootState } from "../root";
 import { closeSession, refreshSession } from "./systemSlice";
 
 
-
-
 interface InitialState {
   
   user: User | null;
-  // business: Business | undefined | null;
   isAuth: boolean;
-  // plan?: string;
-  // branches?: Branch[] | null;
-  // currentBranch: number | null;
+
 }
-
-
 
 const initialState: InitialState = {
   user: null,
   isAuth: false,
-  // plan: "",
+  
 };
 
 const slice = createSlice({
@@ -37,9 +30,9 @@ const slice = createSlice({
         state.isAuth = true;
       })
       .addMatcher(
-        authApi.endpoints.getMyUser.matchFulfilled,
+        authApi.endpoints.loadInitialData.matchFulfilled,
         (state, action) => {
-          state.user = action.payload;
+          state.user = action.payload.user;
         }
       )
       /*.addMatcher(

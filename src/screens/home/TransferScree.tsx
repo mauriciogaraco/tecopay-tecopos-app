@@ -27,12 +27,7 @@ export const TransferScreen = ({navigation, route}:TransferScreenProps) => {
         translucent={false}
       />
      <Text style={{fontSize:26,  textAlign:'center',marginTop:'10%',fontFamily:'Poppins-Medium'}}>Escanear el código QR</Text>
-    {/* <Image source={require('../../../assets/4133449.jpg')}
-       style={{width: width ,
-       
-         height:width /2, marginVertical:10, marginTop:50,
-        }}
-       />*/}
+  
       <ScannerSvg width={width} height={width  } style={{marginTop:'10%', marginVertical:10}}/>
      <View style={{marginTop: width * 0.18}}>
       <Pressable  

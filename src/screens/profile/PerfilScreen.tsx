@@ -10,10 +10,10 @@ import { NavigationProp } from "@react-navigation/native";
 import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
 
 import { Loading } from "../../components/containers/Loading";
-import AvatarComponent from "../../components/atoms/AvatarComponent";
+
 
 import { globals } from "../../theme/styles/global";
-import { useDispatch } from "react-redux";
+
 
 type PerfilScreenProps = {
   navigation: NavigationProp<any>;
@@ -22,7 +22,7 @@ type PerfilScreenProps = {
 export const PerfilScreen = ({ navigation }: PerfilScreenProps) => {
   const [logout, { isLoading }] = useLogoutMutation();
   const user = useAppSelector(selectCurrentUser);
-const dispatch = useDispatch()
+
 
   
 if(isLoading){
@@ -54,7 +54,7 @@ if(isLoading){
          <Text style={styles.username}>{user?.displayName || user?.username }</Text>
           <Text style={styles.subTitle}>{user?.email }</Text>
       </View>
-      {/*<Text style={styles.sectionTitle}>Perfil</Text>*/}
+      
     
       <RenderItemNavList
         text="Cerrar Sesión"
@@ -62,8 +62,6 @@ if(isLoading){
         icon={"sign-out-alt"}
       />
      
-     
-      
       <FocusAwareStatusBar
         barStyle={"dark-content"}
         backgroundColor='#ffffff'
@@ -110,11 +108,10 @@ const styles = StyleSheet.create({
     fontFamily:'Poppins-Medium'
   },
   subTitle: {
-    // marginTop: 10,
     textAlign: "center",
     fontSize: 15,
     fontFamily:'Poppins-Light'
-   // color: palette.white,
+   
   },
 });
 /*

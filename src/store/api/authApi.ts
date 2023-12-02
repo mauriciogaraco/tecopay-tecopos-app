@@ -2,7 +2,7 @@
 import { api } from "./api";
 import { closeSession, setSessionTokens } from "../slices/systemSlice";
 import {
-  Area,
+
   AuthToken,
   ResponseTokenRegister,
   User,
@@ -11,6 +11,7 @@ import {
 } from "../../services/Interfaces";
 import crashlytics from "@react-native-firebase/crashlytics";
 import {
+  InitialDataInterface,
  // EditUserDataInterface,
 
   LoginArgs,
@@ -58,7 +59,7 @@ console.log('error login', error)         ;
             console.log('authToken', authToken)
             if (authToken.data) {
               const tokens = authToken.data as ResponseTokenRegister ;
-              console.log('tokens (login before dispatch)', tokens.jwt)
+            
               dispatch(setSessionTokens(tokens.jwt));
               return { data: true };
             }
@@ -121,6 +122,25 @@ console.log('error login', error)         ;
         }),
         invalidatesTags: ["Session"],
       }),
+      loadInitialData: build.query<InitialDataInterface, void>({
+        async queryFn(arg, api, extraOptions, baseQuery) {
+          return await Promise.all([
+            baseQuery({
+              url: `/identity/user`,
+              method: "GET",
+            }),
+          ])
+            .then((res) => {
+              return {
+                data: {
+                  user: res[0]?.data as User,
+                },
+              };
+            })
+            .catch((err) => ({ error: err }));
+        },
+        providesTags: ["Session"],
+      }),
      /* editUser: build.mutation<User, EditUserDataInterface>({
         query: (data) => ({
           url: `/identity/security/user`,
@@ -142,5 +162,6 @@ export const {
   useLogOutMutation,
   useRefreshTokenMutation,
  // useEditUserMutation,
+ useLazyLoadInitialDataQuery,
   useRegisterMutation,
 } = authApi;

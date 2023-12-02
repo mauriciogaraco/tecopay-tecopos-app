@@ -12,6 +12,7 @@ import { Fontisto } from "@expo/vector-icons";
 import { palette } from "../../theme/colors";
 import { HomeParamList } from "../../Navigator/types";
 import { StackScreenProps } from "@react-navigation/stack";
+import { validateAmount } from "../../utils/validation";
 
 interface FormToTranferScreenProps
   extends StackScreenProps<HomeParamList, "FormToTransferScreen"> {}
@@ -60,7 +61,8 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
         console.log(status);
         navigation.navigate("ProtectedScreen");
       }
-    
+      
+
      return (
       <View>
       <FocusAwareStatusBar
@@ -127,10 +129,12 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
                       value: true,
                       message: " Monto a transferir requerido",
                     },
+                    validate : {validateAmount}
                   },
 
                   control: control as any,
                 }}
+                
                 style={styles.input}
                 placeholder="monto a transferir"
                 dense

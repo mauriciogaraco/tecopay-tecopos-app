@@ -129,10 +129,10 @@ item.accountAddress === acountAdress
          
           <FlatList
           data={userCard}
-          renderItem={({ item }) => (
+          renderItem={({ item,index }) => (
             <MyOperations
             amountOpe={item.amount}
-            numberOpe={item.id}
+            numberOpe={index + 1 }
             user={user?.displayName || user?.username}
             fetchOpe={item.createdAt}
             amountColor={(item.operation === 'CREDIT')? styles.textMore : styles.textLess}

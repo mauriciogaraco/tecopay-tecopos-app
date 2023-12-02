@@ -42,12 +42,12 @@ export const RequestCardScreen = ({ navigation }: ReuqestScreenProps) => {
   });
 
   const onRequest = async (data: any) => {
-    const RequestData = {
+    const requestData = {
       holderName: data.holderName,
       observations: data.observations,
       priority: data.priority,
     };
-    await request(RequestData)
+    await request(requestData)
       .unwrap()
       .catch((res: any) => {
         Toast.show({
@@ -63,7 +63,7 @@ export const RequestCardScreen = ({ navigation }: ReuqestScreenProps) => {
       text1: "Èxito",
       text2: ` Solicitud Enviada`,
     });
-    console.log(status);
+
     navigation.navigate("ProtectedScreen");
   }
 
