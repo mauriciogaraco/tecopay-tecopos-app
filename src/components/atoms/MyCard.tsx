@@ -33,7 +33,7 @@ export interface cards {
   vence: string;
   issueEntity: string;
   logo?: any;
-  id: string;
+  id: number;
 }
 
 export const MyCard = ({

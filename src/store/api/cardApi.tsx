@@ -5,6 +5,7 @@ import {
  
   DataOfCard,
   DataOfOperations,
+  Operations,
   PostCardArgs,
   TransferArgs,
 } from "../intefaces";
@@ -22,9 +23,9 @@ export const cardsApi = apiPay.injectEndpoints({
         }),
         providesTags: ["Card"],
       }),
-      getOperations: build.query<DataOfOperations, number | string>({
-        query: (id) => ({
-          url: `/accountopp`,
+      getOperations: build.query<Operations[], number | string>({
+        query: (cardId) => ({
+          url: `/account/${cardId}/operations`,
           method: "GET",
         }),
         providesTags: ["Card"],

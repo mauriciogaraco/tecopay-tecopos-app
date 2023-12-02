@@ -39,17 +39,17 @@ export const DetallesCardScreen = ({
   navigation,
   route,
 }: DetallesScreenProps) => {
-  const { cardId, accountBalance,entityName, id ,code, acountAdress, expiratedAt} = route.params;
+  const { cardId, accountBalance,entityName, id ,code,  expiratedAt} = route.params;
 
-    const { data: data, isLoading ,refetch,isFetching} = useGetOperationsQuery(id);
+    const { data: data, isLoading ,refetch,isFetching} = useGetOperationsQuery(cardId);
 
     const user = useAppSelector(selectCurrentUser);
 
     const onRefresh = useCallback(() => {
       refetch();
     }, [refetch]);
-  
-
+   
+console.log(cardId)
  /* const handelPressPay = () => {
     navigation.navigate("PayScreen");
   };*/
@@ -132,7 +132,7 @@ export const DetallesCardScreen = ({
        
          
           <FlatList
-          data={data?.items}
+          data={data}
           renderItem={({ item}) => (
             <MyOperations
             amountOpe={item.amount}

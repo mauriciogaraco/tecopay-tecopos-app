@@ -109,14 +109,14 @@ card.id === User?.id
               }
               onPress={() =>
                 navigation.navigate("CardDetailsScreen", {
-                  cardId: Number(item.id),
+                  cardId: (item.id),
                   accountBalance: item.account.amount,
                   entityName: item.issueEntity || "Detalles",
                   id: Number(item.id),
                   code: item.address,
                 acountAdress: item.account.address,
-                expiratedAt: item.expiratedAt
-    
+                expiratedAt: item.expiratedAt,
+                
                 })
               }
               color={!item.color ? "#cfc6c6" : item.color}

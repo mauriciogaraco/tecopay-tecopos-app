@@ -33,10 +33,6 @@ export interface DataOfCard {
   items: Card[];
 }
 
-<<<<<<< HEAD
-
-=======
->>>>>>> 8d05db1edd246f9fbc90aecf019dbf5473fcd752
 export interface LoginDataInterface {
   user: User;
 }
@@ -49,12 +45,9 @@ export interface RegisterArgs {
   email: string;
   password: string;
   displayName: string;
-<<<<<<< HEAD
-  username:string;
+
   passwordConfirm:string;
-=======
   username: string;
->>>>>>> 8d05db1edd246f9fbc90aecf019dbf5473fcd752
 }
 export interface PostCardArgs {
   holderName: string;
@@ -62,15 +55,11 @@ export interface PostCardArgs {
   priority: "NORMAL" | "EXPRESS";
 }
 export interface TransferArgs {
-<<<<<<< HEAD
   source:string | number,
   target:string | number,
   amount:string | number
-=======
-  source: string | number;
-  target: string | number;
-  amount: string | number;
->>>>>>> 8d05db1edd246f9fbc90aecf019dbf5473fcd752
+
+  
 }
 
 export interface InitialDataInterface {
