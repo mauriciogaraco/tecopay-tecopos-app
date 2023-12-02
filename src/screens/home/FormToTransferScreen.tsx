@@ -55,10 +55,9 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
       if (isSuccess) {
         Toast.show({
           type: "success",
-          text1: "Èxito",
+          text1: "Éxito",
           text2: ` Transferencia realizada `,
         });
-        console.log(status);
         navigation.navigate("ProtectedScreen");
       }
       
@@ -136,7 +135,7 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
                 }}
                 
                 style={styles.input}
-                placeholder="monto a transferir"
+                placeholder="Monto a transferir"
                 dense
                 textColor={palette.secondary}
                 autoCapitalize={"none"}
@@ -144,14 +143,7 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
                 returnKeyType="next"
                
                 outlineStyle={{ borderRadius: 20 }}
-                right={
-                  <TextInput.Icon
-                    icon={() => (
-                      <Fontisto name="arrow-right" size={22} color="#c1c1c1" />
-                    )}
-                    color={(isTextInputFocused) => "#c1c1c1"}
-                  />
-                }
+               
               />
             </View>
             <View >

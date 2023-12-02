@@ -38,7 +38,7 @@ export default function ScannerScreen({navigation, route}:ScannerScreenProps) {
   const handleBarCodeScanned = ({  data: card }:ArgQr[] | any) => {
     setScanned(true);
 
-    console.log(`ESTA ES LA CARD: ${card}`)
+    
     navigation.navigate('FormToTransferScreen',{
       source: source,
       target: card

@@ -3,6 +3,7 @@ import {
   View,
   StyleSheet,
   FlatList,
+  RefreshControl,
 } from "react-native";
 
 import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
@@ -21,6 +22,8 @@ import moment from "moment";
 import { NavBar } from "../../components/atoms/NavBar";
 import { StackScreenProps } from "@react-navigation/stack";
 import { HomeParamList } from "../../Navigator/types";
+import { useCallback, useState } from "react";
+import { Card } from "../../store/intefaces";
 
 
 
@@ -31,12 +34,16 @@ interface Props {
 }
 
 export const ProtectedScreen = ({ navigation }: ProtectedScreenProps) => {
-
-
-
-  const { data: data,  isLoading } = useGetCardQuery();
-
  
+  
+
+  const { data: data,  isLoading , refetch, isFetching} = useGetCardQuery();
+
+
+  const onRefresh = useCallback(() => {
+    refetch();
+  }, [refetch]);
+
 
  
   if (isLoading) {
@@ -46,7 +53,14 @@ export const ProtectedScreen = ({ navigation }: ProtectedScreenProps) => {
 const userCard =data?.items.filter((card)=>
 card.id === User?.id
 );*/
-  
+  const renderHeader = () => {
+    if(data?.items.length === 0 || !data?.items) {
+      return null
+    }
+    else {
+      return  <Text style={styles.misTarjetas}>Mis tarjetas</Text> 
+    }
+    }
 
   let logoEntity = require("../../../assets/images/icon.png");
 
@@ -109,13 +123,14 @@ card.id === User?.id
             />
           )}
           keyExtractor={(item) => item.id}
-          ListHeaderComponent={() => (
-            <Text style={styles.misTarjetas}>Mis tarjetas</Text> 
-          )}
+          ListHeaderComponent={ renderHeader}
           ListEmptyComponent={
             <PlaceHolderCard
               onRequest={() => navigation.navigate("RequestCardScreen")}
             />
+          }
+          refreshControl={
+            <RefreshControl refreshing={isFetching} onRefresh={onRefresh} />
           }
         />
          

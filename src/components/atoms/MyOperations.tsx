@@ -12,7 +12,7 @@ type MyOpeProps = {
   fetchOpe:string,
   user:string | undefined,
   sourceOpe?: any ,
-  numberOpe:string | number,
+  numberOpe?:string | number,
   amountOpe:number,
   amountColor:string | any,
   arrowOpe:any,
@@ -51,7 +51,7 @@ export const MyOperations = ({sourceOpe,fetchOpe,amountOpe,
                       justifyContent: "space-between",
                     }}
                   >
-                    <Text
+                    {/*<Text
                       style={{
                         fontWeight: "700",
                         fontSize: 14,
@@ -60,7 +60,7 @@ export const MyOperations = ({sourceOpe,fetchOpe,amountOpe,
                       }}
                     >
                      #{numberOpe}
-                    </Text>
+                    </Text>*/}
                     <Text
                       style={{
                         fontWeight: "700",

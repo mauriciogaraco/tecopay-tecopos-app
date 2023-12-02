@@ -9,6 +9,7 @@ import {
   Pressable,
   FlatList,
   Dimensions,
+  RefreshControl,
 } from "react-native";
 
 import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
@@ -24,6 +25,7 @@ import { useAppSelector } from "../../store/hooks";
 import { selectCurrentUser } from "../../store/slices/sessionSlice";
 import { ButtonOperation } from "../../components/atoms/ButtonOperation";
 import { PlaceHolderOpe } from "../../components/atoms/PlaceHolderOpe";
+import { useCallback } from "react";
 
 
 interface DetallesScreenProps
@@ -38,17 +40,19 @@ export const DetallesCardScreen = ({
   route,
 }: DetallesScreenProps) => {
   const { cardId, accountBalance,entityName, id ,code, acountAdress, expiratedAt} = route.params;
-    const { data: data, isError, isSuccess, isLoading } = useGetOperationsQuery(id);
+
+    const { data: data, isLoading ,refetch,isFetching} = useGetOperationsQuery(id);
 
     const user = useAppSelector(selectCurrentUser);
 
-    const userCard =data?.items.filter((item)=>
-item.accountAddress === acountAdress
-);
+    const onRefresh = useCallback(() => {
+      refetch();
+    }, [refetch]);
+  
 
-  const handelPressPay = () => {
+ /* const handelPressPay = () => {
     navigation.navigate("PayScreen");
-  };
+  };*/
   const handelPressTransfer = () => {
     navigation.navigate("TransferScreen",{
       cardId: cardId,
@@ -128,18 +132,18 @@ item.accountAddress === acountAdress
        
          
           <FlatList
-          data={userCard}
-          renderItem={({ item,index }) => (
+          data={data?.items}
+          renderItem={({ item}) => (
             <MyOperations
             amountOpe={item.amount}
-            numberOpe={index + 1 }
+           // numberOpe={index + 1 }
             user={user?.displayName || user?.username}
             fetchOpe={item.createdAt}
-            amountColor={(item.operation === 'CREDIT')? styles.textMore : styles.textLess}
+            amountColor={(item.operation === 'DEBIT')? styles.textMore : styles.textLess}
             sourceOpe= 'arrow'
-            buttonOpe={(item.operation === 'CREDIT')? styles.earnHistorial: styles.paymentHistorial}
-            arrowOpe={(item.operation === 'CREDIT')? styles.arrowRight : styles.arrowLeft}
-            signOpe={(item.operation === 'CREDIT')? '':'-'}
+            buttonOpe={(item.operation === 'DEBIT')? styles.earnHistorial: styles.paymentHistorial}
+            arrowOpe={(item.operation === 'DEBIT')? styles.arrowRight : styles.arrowLeft}
+            signOpe={(item.operation === 'DEBIT')? '':'-'}
           />
           )}
           keyExtractor={(item) => item.id}
@@ -148,6 +152,9 @@ item.accountAddress === acountAdress
           )}
           ListEmptyComponent={
           <PlaceHolderOpe/>
+          }
+          refreshControl={
+            <RefreshControl refreshing={isFetching} onRefresh={onRefresh} />
           }
           showsHorizontalScrollIndicator={false}
           showsVerticalScrollIndicator={false}

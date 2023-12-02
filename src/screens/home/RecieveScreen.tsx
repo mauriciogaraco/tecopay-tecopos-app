@@ -28,7 +28,7 @@ export const RecieveScreen = ({ navigation, route }: RecieveScreenProps) => {
           fontFamily:'Poppins-Medium'
         }}
       >
-        Generar Código QR
+        Generar código QR
       </Text>
       <View style={{ alignItems: "center", marginTop: 50 }}>
         <QRCode value={`${code}`} enableLinearGradient={false} size={250} />

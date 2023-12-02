@@ -27,8 +27,7 @@ interface SettingssScreenProps
 export const SettingsScreen = ({route}:SettingssScreenProps) => {
 
  const {entityName,expiratedAt} = route.params
-    const [date, setDate] = useState(new Date());
-
+  
   const [showPassword, setShowPassword] = useState(false);
 
   const onSubmit = () => {
@@ -40,7 +39,7 @@ export const SettingsScreen = ({route}:SettingssScreenProps) => {
     Toast.show({
       type: "success",
       text1: "success",
-      text2: "Mensaje de Èxito",
+      text2: "Mensaje de Éxito",
       position: "top",
       topOffset: 9,
     });
@@ -73,7 +72,7 @@ export const SettingsScreen = ({route}:SettingssScreenProps) => {
         <Text style={styles.text}>Emitida por:    {entityName}</Text>
         
         <Text style={styles.text}>
-          Fecha de Vencimiento:{'                                        '} 
+          Fecha de vencimiento:{'                                        '} 
           {formatDate(expiratedAt)}
         </Text>
       </View>

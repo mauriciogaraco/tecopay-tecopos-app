@@ -37,7 +37,7 @@ export const TransferScreen = ({navigation, route}:TransferScreenProps) => {
        onPress={()=> navigation.navigate('ScannerScreen',{source:code})}>
         <Text style={{color:'white', textAlign:'center',fontSize:16 }}> 
                     
-                      <Fontisto name="camera" size={22} color="#ffffff" />{'    '} Activar Cámara</Text>
+                      <Fontisto name="camera" size={22} color="#ffffff" />{'    '} Activar cámara</Text>
       </Pressable>
      </View>
    </View>

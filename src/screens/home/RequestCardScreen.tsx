@@ -69,8 +69,8 @@ export const RequestCardScreen = ({ navigation }: ReuqestScreenProps) => {
   if (isSuccess) {
     Toast.show({
       type: "success",
-      text1: "Èxito",
-      text2: ` Solicitud Enviada`,
+      text1: "Éxito",
+      text2: ` Solicitud enviada`,
     });
 
     navigation.navigate("ProtectedScreen");
