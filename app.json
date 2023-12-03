@@ -21,7 +21,11 @@
             "googleServicesFile": "./GoogleService-Info.plist",
             "bundleIdentifier": "com.tecopos.tecopay",
             "buildNumber": "1.0.0",
-            "supportsTablet": false
+            "supportsTablet": false,
+            "infoPlist": {
+                "NSPhotoLibraryUsageDescription": "Utilizamos el acceso a la librería para que puedas subir las fotos de perfil.",
+                "NSCameraUsageDescription": "Utilizamos el acceso a la cámara para que puedas leer los QR para las transferencias."
+            }
         },
         "android": {
             "versionCode": 2,
