@@ -6,7 +6,7 @@ import { HomeParamList } from '../../Navigator/types'
 import FocusAwareStatusBar from '../../components/atoms/FocusAwareStatusBar'
 import { Fontisto } from '@expo/vector-icons'
 
-import ScannerSvg from '../../../assets/scanner.svg'
+import ScannerSvg from '../../../assets/scanerCode.svg'
 
 interface TransferScreenProps
   extends StackScreenProps<HomeParamList, "TransferScreen"> {}
@@ -16,9 +16,6 @@ export const TransferScreen = ({navigation, route}:TransferScreenProps) => {
 
   const { cardId, entityName, code } = route.params;
   
-   
-  
-
   return (
    <View>
       <FocusAwareStatusBar
@@ -28,8 +25,8 @@ export const TransferScreen = ({navigation, route}:TransferScreenProps) => {
       />
      <Text style={{fontSize:26,  textAlign:'center',marginTop:'10%',fontFamily:'Poppins-Medium'}}>Escanear el código QR</Text>
   
-      <ScannerSvg width={width} height={width  } style={{marginTop:'10%', marginVertical:10}}/>
-     <View style={{marginTop: width * 0.18}}>
+      <ScannerSvg width={width } height={width}  fill={'blue'} style={{marginTop:'10%', marginVertical:10}}/>
+     <View style={{marginTop: width * 0.12}}>
       <Pressable  
                  
               
@@ -37,7 +34,7 @@ export const TransferScreen = ({navigation, route}:TransferScreenProps) => {
        onPress={()=> navigation.navigate('ScannerScreen',{source:code})}>
         <Text style={{color:'white', textAlign:'center',fontSize:16 }}> 
                     
-                      <Fontisto name="camera" size={22} color="#ffffff" />{'    '} Activar cámara</Text>
+                      <Fontisto name="qrcode" size={16} color="#ffffff" />{'  '}Toca para escanear</Text>
       </Pressable>
      </View>
    </View>

@@ -49,7 +49,7 @@ export const DetallesCardScreen = ({
       refetch();
     }, [refetch]);
    
-console.log(cardId)
+
  /* const handelPressPay = () => {
     navigation.navigate("PayScreen");
   };*/
@@ -180,13 +180,13 @@ console.log(cardId)
 };
 const styles = StyleSheet.create({
   textLess:{
-    fontSize: 19,
+    fontSize: 22,
      color: '#CC0000',
       marginTop: 6,
       fontFamily :'Poppins-Medium'
   },
   textMore:{
-    fontSize: 19,
+    fontSize: 22,
      color: '#00CC66',
       marginTop: 6,
      fontFamily :'Poppins-Medium'
