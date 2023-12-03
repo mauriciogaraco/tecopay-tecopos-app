@@ -1,63 +1,63 @@
 {
-    "expo": {
-        "name": "tecopay-app",
-        "slug": "tecopay-app",
-        "version": "1.0.0",
-        "owner": "tecopay",
-        "orientation": "portrait",
-        "icon": "./assets/logo-tecopay.png",
-        "userInterfaceStyle": "light",
-        "splash": {
-            "image": "./assets/logo-tecopay.png",
-            "resizeMode": "contain",
-            "backgroundColor": "#ffffff"
-        },
-        "updates": {
-            "fallbackToCacheTimeout": 0,
-            "url": "https://u.expo.dev/7f5b78ab-06de-4cd8-b39f-a6dad70ce6bd"
-        },
-        "assetBundlePatterns": ["**/*"],
-        "ios": {
-            "googleServicesFile": "./GoogleService-Info.plist",
-            "bundleIdentifier": "com.tecopos.tecopay",
-            "buildNumber": "1.0.0",
-            "supportsTablet": false
-        },
-        "android": {
-            "versionCode": 2,
-            "googleServicesFile": "./google-services.json",
-            "adaptiveIcon": {
-                "foregroundImage": "./assets/logo-tecopay.png",
-                "backgroundColor": "#ffffff"
-            },
-            "permissions": [
-                "android.permission.CAMERA",
-                "android.permission.RECORD_AUDIO",
-                "android.permission.NFC"
-            ],
-            "package": "com.tecopos.tecopay"
-        },
-        "web": {
-            "favicon": "./assets/logo-tecopay.png"
-        },
-        "plugins": [
-            [
-                "expo-camera",
-                {
-                    "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera."
-                }
-            ],
-            "@react-native-firebase/crashlytics",
-            "@react-native-firebase/app",
-            "react-native-nfc-manager"
-        ],
-        "extra": {
-            "eas": {
-                "projectId": "7f5b78ab-06de-4cd8-b39f-a6dad70ce6bd"
-            }
-        },
-        "runtimeVersion": {
-            "policy": "appVersion"
+  "expo": {
+    "name": "Tecopay",
+    "slug": "tecopay-app",
+    "version": "1.0.0",
+    "owner": "tecopay",
+    "orientation": "portrait",
+    "icon": "./assets/logo-tecopay.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/logo-tecopay.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "updates": {
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/7f5b78ab-06de-4cd8-b39f-a6dad70ce6bd"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "googleServicesFile": "./GoogleService-Info.plist",
+      "bundleIdentifier": "com.tecopos.tecopay",
+      "buildNumber": "1.0.0",
+      "supportsTablet": false
+    },
+    "android": {
+      "versionCode": 2,
+      "googleServicesFile": "./google-services.json",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/logo-tecopay.png",
+        "backgroundColor": "#ffffff"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.NFC"
+      ],
+      "package": "com.tecopos.tecopay"
+    },
+    "web": {
+      "favicon": "./assets/logo-tecopay.png"
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera."
         }
+      ],
+      "@react-native-firebase/crashlytics",
+      "@react-native-firebase/app",
+      "react-native-nfc-manager"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "7f5b78ab-06de-4cd8-b39f-a6dad70ce6bd"
+      }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
     }
+  }
 }
