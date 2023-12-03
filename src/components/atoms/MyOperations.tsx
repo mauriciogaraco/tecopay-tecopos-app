@@ -10,7 +10,7 @@ import SvgBtn from '../../../assets/right-arrow.svg'
 
 type MyOpeProps = {
   fetchOpe:string,
-  user:string | undefined,
+  user:string | number,
   sourceOpe?: any ,
   numberOpe?:string | number,
   amountOpe:number,
@@ -18,14 +18,16 @@ type MyOpeProps = {
   arrowOpe:any,
   buttonOpe:any,
   signOpe?:string
+  onPressDetail:  ()=> void
 }
 
 export const MyOperations = ({sourceOpe,fetchOpe,amountOpe,
-   numberOpe, user, amountColor, buttonOpe, arrowOpe,signOpe}:MyOpeProps) => {
+   numberOpe, user, amountColor, buttonOpe, arrowOpe,signOpe, onPressDetail}:MyOpeProps) => {
   return (
 
     
     <View style={styles.historial}>
+      <Pressable onPress={onPressDetail}>
       <View
                 style={{
                   alignItems: "flex-start",
@@ -82,6 +84,7 @@ export const MyOperations = ({sourceOpe,fetchOpe,amountOpe,
                   </Text>
                 </View>
               </View>  
+           </Pressable>  
          </View>
         
               
