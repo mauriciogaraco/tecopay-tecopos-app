@@ -136,14 +136,24 @@ export const DetallesCardScreen = ({
           renderItem={({ item}) => (
             <MyOperations
             amountOpe={item.amount}
-           // numberOpe={index + 1 }
-            user={user?.displayName || user?.username}
+         
+            user={item.description}
             fetchOpe={item.createdAt}
             amountColor={(item.operation === 'DEBIT')? styles.textMore : styles.textLess}
             sourceOpe= 'arrow'
             buttonOpe={(item.operation === 'DEBIT')? styles.earnHistorial: styles.paymentHistorial}
             arrowOpe={(item.operation === 'DEBIT')? styles.arrowRight : styles.arrowLeft}
             signOpe={(item.operation === 'DEBIT')? '':'-'}
+            onPressDetail={()=> navigation.navigate('DetailsOperations',{
+              dateOpe: item.createdAt,
+              amountOpe:item.amount,
+              accountOpe:item.accountAddress,
+              descriptionOpe:item.description,
+              idOpe: item.id,
+              typeOpe: item.operation,
+              blocked: item.blocked,
+              entity:entityName
+            })}
           />
           )}
           keyExtractor={(item) => item.id}

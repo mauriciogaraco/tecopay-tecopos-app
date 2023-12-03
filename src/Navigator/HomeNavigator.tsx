@@ -11,6 +11,7 @@ import { RequestCardScreen } from "../screens/home/RequestCardScreen";
 
 import { FormToTransferScreen } from "../screens/home/FormToTransferScreen";
 import ScannerScreen from "../screens/home/scaner/ScannerScreen";
+import { DetailsOperations } from "../screens/home/DetailsOperations";
 
 const HomeStack = createStackNavigator<HomeParamList>();
 
@@ -45,7 +46,11 @@ export const HomeNavigator = () => {
           title: route.params.entityName,
         })}
       />
-
+      <HomeStack.Screen
+        name="DetailsOperations"
+        component={DetailsOperations}
+        options={{ title: "Detalles de la Operación" }}
+      />
       <HomeStack.Screen
         name="PayScreen"
         component={PayScreen}

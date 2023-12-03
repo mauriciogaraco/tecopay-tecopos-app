@@ -6,7 +6,8 @@ export interface Operations {
   description: string;
   amount: number;
   createdAt: string;
-  accountAddress: string | number;
+  accountAddress: any;
+  blocked:any,
 }
 export interface DataOfOperations {
   currentPage: number;

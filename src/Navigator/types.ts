@@ -37,7 +37,9 @@ export type HomeParamList = {
     accountBalance?: number; code:string | number
   };
   FormToTransferScreen: {source?:string | number, target?:string | number |undefined}
-
+ 
+  DetailsOperations: {idOpe:number | string, typeOpe:string, accountOpe:string | number, entity:string
+     descriptionOpe:string,amountOpe:number,blocked:any, dateOpe:string}
 
   RequestCardScreen: undefined;
   ScannerScreen: {source:string |number}
