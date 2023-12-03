@@ -25,11 +25,19 @@ axiosApiInstance.interceptors.request.use(
       "X-App-Origin": "Tecopos-Tecopay",
     };
 
+    //const activeBranchId: number = store.getState().business.currentBranch;
     const session = store.getState().system.sessionTokens;
     let base_url = api_configs.BASE_URL;
 
     const rute =
       config.url?.split(`${base_url}${api_configs.BASE_API_URL}`)[1] ?? "";
+
+ /*   if (activeBranchId !== null) {
+      config.headers = {
+        ...config.headers,
+        "X-App-BusinessId": activeBranchId,
+      };
+    }*/
 
     if (session !== null && !no_authentication.includes(rute)) {
       config.headers = {

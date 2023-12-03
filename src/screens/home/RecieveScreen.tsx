@@ -10,7 +10,7 @@ interface RecieveScreenProps
   extends StackScreenProps<HomeParamList, "RecieveScreen"> {}
 
 export const RecieveScreen = ({ navigation, route }: RecieveScreenProps) => {
-  const { cardId, accountBalance, entityName, code } = route.params;
+  const { cardId, accountBalance, entityName, adress } = route.params;
 
   return (
     <View>
@@ -21,17 +21,16 @@ export const RecieveScreen = ({ navigation, route }: RecieveScreenProps) => {
       />
       <Text
         style={{
-          fontSize: 26,
-          
+          fontSize: 30,
+          fontWeight: "bold",
           textAlign: "center",
           marginTop: 50,
-          fontFamily:'Poppins-Medium'
         }}
       >
-        Generar Código QR
+        Generar Còdigo QR
       </Text>
       <View style={{ alignItems: "center", marginTop: 50 }}>
-        <QRCode value={`${code}`} enableLinearGradient={false} size={250} />
+        <QRCode value={`${cardId}`} enableLinearGradient={false} size={250} />
       </View>
     </View>
   );

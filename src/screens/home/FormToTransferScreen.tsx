@@ -18,7 +18,7 @@ interface FormToTranferScreenProps
 
 export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps) {
 
-   const {source , target} = route.params
+   const {senderCardId , recieverCardScreen} = route.params
       
     const [tranfer, { isSuccess, status }] = useTransferMutation();
      
@@ -29,16 +29,16 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
         formState: { isSubmitting, isValid, isDirty },
       } = useForm({
         defaultValues: {
-            source: `${source}`,
-            target: `${target}`,
+            senderAccountId: `${senderCardId}`,
+            receiverAccountId: `${recieverCardScreen}`,
             amount:""
         },
       });
 
       const onTransfer = async (data: any) => {
         const TransferData = {
-            source: data.source,
-            target: data.target,
+            senderAccountId: data.senderAccountId,
+            receiverAccountId: data.receiverAccountId,
             amount: data.amount
         };
         await tranfer(TransferData)
@@ -89,8 +89,13 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
               <View><Text style={{fontSize:20}}>Cuenta remitente</Text></View>
               <TextInputController
                 controller={{
-                  name: "source",
-                 
+                  name: "senderAccountId",
+                  rules: {
+                    required: {
+                      value: true,
+                      message: "Nombre requerido",
+                    },
+                  },
                   control: control as any,
                 }}
                 style={styles.newInput}
@@ -102,15 +107,20 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
                 returnKeyType="next"
               
               />
-              <View><Text style={{fontSize:20}}>Cuenta a transferir</Text></View>
+              <View><Text style={{fontSize:20}}>Cuenta receptora</Text></View>
                <TextInputController
                 controller={{
-                  name: "target",
-                 
+                  name: "receiverAccountId",
+                  rules: {
+                    required: {
+                      value: true,
+                      message: "Nombre requerido",
+                    },
+                  },
                   control: control as any,
                 }}
                 style={styles.newInput}
-                
+                placeholder="cuenta a transferir"
                 dense
                 disabled
                 textColor= '#000'
@@ -118,7 +128,7 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
                 returnKeyType="next"
                
               />
-              <View><Text style={{fontSize:20,marginVertical:20}}>Introducir el monto</Text></View>
+              <View><Text style={{fontSize:20}}>Introducir el monto</Text></View>
               <TextInputController
                 controller={{
                   name: "amount",
@@ -136,7 +146,7 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
                 dense
                 textColor={palette.secondary}
                 autoCapitalize={"none"}
-                keyboardType="numeric"
+                
                 returnKeyType="next"
                
                 outlineStyle={{ borderRadius: 20 }}
@@ -191,7 +201,6 @@ const styles = StyleSheet.create({
       fontWeight: "bold",
       fontSize: 22,
       alignSelf: "center",
-      fontFamily:'Poppins-Medium'
     },
   
     formContainer: {
@@ -223,7 +232,7 @@ const styles = StyleSheet.create({
   
   
     btnLogIn: {
-       marginTop: '60%', // usa los flex style para posicionar los elementos
+       marginTop: 280, // usa los flex style para posicionar los elementos
       
     
       width: 240,

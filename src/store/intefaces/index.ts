@@ -1,37 +1,41 @@
 import { User } from "../../services/Interfaces";
 
-export interface Operations {
-  id: string;
-  operation: "CREDIT" | "DEBIT";
-  description: string;
-  amount: number;
-  createdAt: string;
-  accountAddress: string | number;
+export interface Operations{
+
+  id: string,
+   operation: "credit" | "debit",
+  description : string,
+  amount: number,
+  createdAt: string,
+  account: {
+    id: number,
+    name: string,
+    code: string
+}
 }
 export interface DataOfOperations {
   currentPage: number;
   items: Operations[];
 }
 export interface Card {
-  address: string;
-  minAmountWithoutConfirmation: number;
-  expiratedAt: string;
-  color: string;
-  id: string;
-  holderId?: string;
-  issueEntity?: string;
-  logo: any;
-  account: {
-    name: null;
-    address: string;
-    amount: number;
-    currency: string;
-  };
+
+  address:string,
+  minAmountWithoutConfirmation:number;
+  expiratedAt: string,
+  color : string 
+  id:string
+  holderId?:string
+  issueEntity?: string
+  logo:any
+
 }
 export interface DataOfCard {
   currentPage: number;
   items: Card[];
 }
+
+
+
 
 export interface LoginDataInterface {
   user: User;
@@ -45,19 +49,18 @@ export interface RegisterArgs {
   email: string;
   password: string;
   displayName: string;
-  username: string;
+  username:string
 }
 export interface PostCardArgs {
-  holderName: string;
-  observations: string;
-  priority: "NORMAL" | "EXPRESS";
+  holderName: string,
+  observations: string,
+  priority: 'NORMAL' | "EXPRESS"
 }
 export interface TransferArgs {
-  source: string | number;
-  target: string | number;
-  amount: string | number;
+  senderAccountId:string | number,
+  receiverAccountId:string | number,
+  amount:string | number
+ 
 }
 
-export interface InitialDataInterface {
-  user: User;
-}
+

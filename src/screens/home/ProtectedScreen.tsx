@@ -7,11 +7,15 @@ import {
 
 import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
 
-import { mask } from "react-native-mask-text";
+//import { RootSiblingParent } from 'react-native-root-siblings'
 
+import { stylesRegister } from "../Auth/LoginScreen";
+import { CommonActions, NavigationProp } from "@react-navigation/native";
 
 import DispatchDetailsSkeleton from "../../components/atoms/skeletons/MySkeleton";
-
+import { ErrorPage } from "../../components/containers/ErrorPage";
+import { MessageError } from "../../components/containers/MessageError";
+import { Avatar } from "react-native-paper";
 import { useGetCardQuery } from "../../store/api/cardApi";
 
 import { MyCard } from "../../components/atoms/MyCard";
@@ -23,7 +27,6 @@ import { StackScreenProps } from "@react-navigation/stack";
 import { HomeParamList } from "../../Navigator/types";
 
 
-
 interface ProtectedScreenProps
   extends StackScreenProps<HomeParamList, "ProtectedScreen"> {}
 interface Props {
@@ -33,12 +36,16 @@ interface Props {
 export const ProtectedScreen = ({ navigation }: ProtectedScreenProps) => {
 
 
+  const { data: data, isError, isSuccess, isLoading } = useGetCardQuery();
 
-  const { data: data,  isLoading } = useGetCardQuery();
-
- 
-
- 
+  /*
+  const handleDetallesfPress = () => {
+    navigation.navigate('DetallesCardScreen');
+  };
+ if(isError) {
+ <Text>Se jodio</Text>
+ }
+ */
   if (isLoading) {
     return <DispatchDetailsSkeleton />;
   }
@@ -46,11 +53,21 @@ export const ProtectedScreen = ({ navigation }: ProtectedScreenProps) => {
 const userCard =data?.items.filter((card)=>
 card.id === User?.id
 );*/
-  
+  const userCard = data?.items;
 
   let logoEntity = require("../../../assets/images/icon.png");
 
-  
+  let numberFormat = 1344;
+
+  // un for para convertir la fecha / el color / el logo
+
+  data?.items.forEach(function (item) {
+    numberFormat.toLocaleString("en-US");
+    const formatodeNumero = new Intl.NumberFormat("en-US").format(numberFormat);
+    if (item.issueEntity === "Grupo Aceña") {
+      logoEntity = require("../../../assets/images/aceñaLogo.jpeg");
+    }
+  });
 
   return (
     <View>
@@ -85,25 +102,21 @@ card.id === User?.id
           data={data?.items}
           renderItem={({ item }) => (
             <MyCard
-              address={mask(item.address,"9999 9999 9999")}
+              address={item.address}
               issueEntity={item.issueEntity}
               vence={moment(item.expiratedAt).format("MM/YY")}
               logo={logoEntity}
               minAmountWithoutConfirmation={
-                !item.account.amount
+                !item.minAmountWithoutConfirmation
                   ? 0
-                  : item.account.amount
+                  : item.minAmountWithoutConfirmation
               }
               onPress={() =>
                 navigation.navigate("CardDetailsScreen", {
                   cardId: Number(item.id),
-                  accountBalance: item.account.amount,
+                  accountBalance: item.minAmountWithoutConfirmation,
                   entityName: item.issueEntity || "Detalles",
-                  id: Number(item.id),
-                  code: item.address,
-                acountAdress: item.account.address,
-                expiratedAt: item.expiratedAt
-    
+                  
                 })
               }
               color={!item.color ? "#cfc6c6" : item.color}
@@ -119,7 +132,7 @@ card.id === User?.id
             />
           }
         />
-         
+
         {/*
        
         {/*   <MyCard
@@ -190,7 +203,6 @@ const styles = StyleSheet.create({
   userName: {
     fontSize: 16,
     fontWeight: "bold",
-    fontFamily:'Poppins-Bold'
   },
   misTarjetas: {
     fontSize: 18,
@@ -198,6 +210,5 @@ const styles = StyleSheet.create({
     marginHorizontal: 20,
     top: 30,
     marginBottom: 50,
-    fontFamily:'Poppins-Light'
   },
 });

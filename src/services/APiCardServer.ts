@@ -62,7 +62,7 @@ axiosApiInstance.interceptors.response.use(
       base_url = server;
     }
     const originalRequest = error.config;
-    
+    // console.log("error", JSON.stringify(error));
 
     if (error.response.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
@@ -89,7 +89,7 @@ axiosApiInstance.interceptors.response.use(
             })
             // Reset all de store data when token refresh fails
             .catch(async (error) => {
-             
+              // console.log("error post ===> ", JSON.stringify(error));
               store.dispatch(closeSession());
               return Promise.reject(error);
             });

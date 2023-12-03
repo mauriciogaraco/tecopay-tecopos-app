@@ -1,7 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { RootState } from "../root";
-import { authApi } from "../api/authApi";
-import { closeSession } from "./systemSlice";
 
 interface InitialState {
   paper_dimension: 48 | 80;
@@ -18,13 +16,6 @@ const configSlice = createSlice({
     setPaperDimension(state, action) {
       state.paper_dimension = action.payload;
     },
-  },
-  extraReducers: (builder) => {
-    builder
-      .addCase(closeSession, () => initialState)
-    
-    .addMatcher(authApi.endpoints.logout.matchFulfilled, () => initialState)
-      .addMatcher(authApi.endpoints.logout.matchRejected, () => initialState)
   },
 });
 

@@ -8,7 +8,7 @@
         "icon": "./assets/logo-tecopay.png",
         "userInterfaceStyle": "light",
         "splash": {
-            "image": "./assets/splash.png",
+            "image": "./assets/logo-tecopay.png",
             "resizeMode": "contain",
             "backgroundColor": "#ffffff"
         },
@@ -38,7 +38,7 @@
             "package": "com.tecopos.tecopay"
         },
         "web": {
-            "favicon": "./assets/favicon.png"
+            "favicon": "./assets/logo-tecopay.png"
         },
         "plugins": [
             [

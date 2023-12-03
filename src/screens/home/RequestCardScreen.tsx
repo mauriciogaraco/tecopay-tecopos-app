@@ -49,14 +49,6 @@ export const RequestCardScreen = ({ navigation }: ReuqestScreenProps) => {
     };
     await request(RequestData)
       .unwrap()
-      .then((res) => {
-        Toast.show({
-          type: "success",
-          text1: "Èxito",
-          text2: ` Solicitud Enviada`,
-        });
-        navigation.navigate("ProtectedScreen");
-      })
       .catch((res: any) => {
         Toast.show({
           type: "error",
@@ -65,15 +57,15 @@ export const RequestCardScreen = ({ navigation }: ReuqestScreenProps) => {
         });
       });
   };
-  // if (isSuccess) {
-  //   Toast.show({
-  //     type: "success",
-  //     text1: "Èxito",
-  //     text2: ` Solicitud Enviada`,
-  //   });
-  //   console.log(status);
-  //   navigation.navigate("ProtectedScreen");
-  // }
+  if (isSuccess) {
+    Toast.show({
+      type: "success",
+      text1: "Èxito",
+      text2: ` Solicitud Enviada`,
+    });
+    console.log(status);
+    navigation.navigate("ProtectedScreen");
+  }
 
   return (
     <View>
@@ -102,7 +94,7 @@ export const RequestCardScreen = ({ navigation }: ReuqestScreenProps) => {
                   style={{
                     flexDirection: "row",
                     justifyContent: "space-evenly",
-
+                    // marginBottom: 150,
                     padding: 4,
                   }}
                 >
@@ -208,6 +200,13 @@ const styles = StyleSheet.create({
     // backgroundColor: "#20a17c",
   },
 
+  textLogIn: {
+    // marginTop: 15,
+    fontWeight: "bold",
+    fontSize: 22,
+    alignSelf: "center",
+  },
+
   formContainer: {
     // flex: 1,
     paddingVertical: 20,
@@ -235,8 +234,8 @@ const styles = StyleSheet.create({
   },
 
   btnLogIn: {
-    marginTop: "70%", // usa los flex style para posicionar los elementos
-    width: width * 0.7,
+     marginTop: 200, // usa los flex style para posicionar los elementos
+    width: 240,
 
     // height: 50,
   },
@@ -252,6 +251,27 @@ export const stylesRegister = StyleSheet.create({
     height: width / 1,
     marginBottom: 30,
   },
+  sliderContainerStyle: {
+    backgroundColor: palette.primary,
+    borderRadius: width,
+    width: width * 2,
+    height: width * 2,
+    // marginLeft: -(width / 2),
+    position: "absolute",
+    bottom: 0,
+    overflow: "hidden",
+    alignSelf: "center",
+    justifyContent: "flex-end",
+    // alignItems: "center",
+  },
+  logo: {
+    width: width - 100,
+    height: 400,
+    // marginTop: 350,
+    // marginLeft: 235,
+    alignSelf: "center",
+    // backgroundColor: "pink",
+  },
 
   viewContainer: {
     marginRight: 40,
@@ -261,11 +281,24 @@ export const stylesRegister = StyleSheet.create({
     // backgroundColor: "#20a17c",
   },
 
+  textLogIn: {
+    marginTop: 15,
+    fontWeight: "bold",
+    fontSize: 20,
+    alignSelf: "center",
+  },
+
   formContainer: {
     // flex: 1,
     paddingVertical: 20,
     alignItems: "center",
     justifyContent: "center",
     // backgroundColor: "#3425ad",
+  },
+
+  btnLogIn: {
+    marginTop: 20,
+    width: 240,
+    // height: 50,
   },
 });

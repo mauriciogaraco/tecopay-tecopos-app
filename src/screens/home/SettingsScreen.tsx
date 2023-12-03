@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, Text, StyleSheet, Image, Pressable, Dimensions } from "react-native";
+import { View, Text, StyleSheet, Image, Pressable } from "react-native";
 import { Button, TextInput } from "react-native-paper";
 import { palette } from "../../theme/colors";
 import TextInputController from "../../components/atoms/formControls/TextInputController";
@@ -8,27 +8,8 @@ import { Ionicons } from "@expo/vector-icons";
 import { loginStyles } from "../../theme/loginTheme";
 import Toast from "react-native-toast-message";
 import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
-import { StackScreenProps } from "@react-navigation/stack";
-import { HomeParamList } from "../../Navigator/types";
 
-import SettingSvg from '../../../assets/12291283_Wavy_Tech-31_Single-12.svg'
-import moment from 'moment';
-import 'moment/locale/es'; // Importa el idioma español para moment
-
-
-
-const width = Dimensions.get("window").width;
-const height = Dimensions.get("window").height;
-
-interface SettingssScreenProps
-  extends StackScreenProps<HomeParamList, "SettingsScreen"> {}
-
-
-export const SettingsScreen = ({route}:SettingssScreenProps) => {
-
- const {entityName,expiratedAt} = route.params
-    const [date, setDate] = useState(new Date());
-
+export const SettingsScreen = () => {
   const [showPassword, setShowPassword] = useState(false);
 
   const onSubmit = () => {
@@ -57,11 +38,6 @@ export const SettingsScreen = ({route}:SettingssScreenProps) => {
       password: "",
     },
   });
-  const formatDate = (date: any) => {
-    moment.locale('es'); // Establece el idioma a español para moment
-    return moment(date).format('D [de] MMMM [de] YYYY');
-  };
-
   return (
     <View>
         <FocusAwareStatusBar
@@ -69,18 +45,14 @@ export const SettingsScreen = ({route}:SettingssScreenProps) => {
         backgroundColor="#ffffff"
         translucent={false}
       />
-      <View style={{ marginTop: height * 0.15 }}>
-        <Text style={styles.text}>Emitida por:    {entityName}</Text>
-        
+      <View style={{ marginTop: 30 }}>
+        <Text style={styles.text}>Emitida: Tecopos</Text>
+        <Text style={styles.text}>Fecha de Creada: 09 de octubre de 2023</Text>
         <Text style={styles.text}>
-          Fecha de Vencimiento:{'                                        '} 
-          {formatDate(expiratedAt)}
+          Fecha de Vencimiento: 10 de noviembre de 2030
         </Text>
       </View>
-      <View>
-         <SettingSvg width={width} height={height*0.5}/>
-      </View>
-     {/* <View style={{ marginVertical: 100, marginHorizontal: 40 }}>
+      <View style={{ marginVertical: 100, marginHorizontal: 40 }}>
         <View>
           <Text style={{ fontSize: 16, fontWeight: "500", marginLeft: 10 }}>
             Importe mínimo
@@ -156,17 +128,15 @@ export const SettingsScreen = ({route}:SettingssScreenProps) => {
             Aceptar
           </Button>
         </View>
-          </View>*/}
+      </View>
     </View>
   );
 };
 const styles = StyleSheet.create({
   text: {
-    fontSize: 20,
-    textAlign:'center',
+    fontSize: 16,
+    fontWeight: "bold",
     marginHorizontal: 20,
-    marginVertical:6,
-    fontFamily:'Poppins-Medium'
   },
   input: {
     width: "100%",

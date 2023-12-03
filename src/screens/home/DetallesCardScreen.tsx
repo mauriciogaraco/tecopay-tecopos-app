@@ -8,7 +8,6 @@ import {
   Button,
   Pressable,
   FlatList,
-  Dimensions,
 } from "react-native";
 
 import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
@@ -17,34 +16,25 @@ import { NavigationProp, RouteProp } from "@react-navigation/native";
 import { MyOperations } from "../../components/atoms/MyOperations";
 import { HomeParamList } from "../../Navigator/types";
 import { StackScreenProps } from "@react-navigation/stack";
-import { formatDate, formatNumber } from "../../utils/utils";
+import { formatNumber } from "../../utils/utils";
 import OperationSkeleton from "../../components/atoms/skeletons/OperationSkeleton";
 import { useGetOperationsQuery } from "../../store/api/cardApi";
 import { useAppSelector } from "../../store/hooks";
 import { selectCurrentUser } from "../../store/slices/sessionSlice";
 import { ButtonOperation } from "../../components/atoms/ButtonOperation";
-import { PlaceHolderOpe } from "../../components/atoms/PlaceHolderOpe";
-
 
 interface DetallesScreenProps
   extends StackScreenProps<HomeParamList, "CardDetailsScreen"> {}
-
-  const width = Dimensions.get("window").width;
-const height = Dimensions.get("window").height;
-
 
 export const DetallesCardScreen = ({
   navigation,
   route,
 }: DetallesScreenProps) => {
-  const { cardId, accountBalance,entityName, id ,code, acountAdress, expiratedAt} = route.params;
-    const { data: data, isError, isSuccess, isLoading } = useGetOperationsQuery(id);
+  const { cardId, accountBalance,entityName } = route.params;
+    const { data: data, isError, isSuccess, isLoading } = useGetOperationsQuery(cardId);
 
     const user = useAppSelector(selectCurrentUser);
 
-    const userCard =data?.items.filter((item)=>
-item.accountAddress === acountAdress
-);
 
   const handelPressPay = () => {
     navigation.navigate("PayScreen");
@@ -52,31 +42,38 @@ item.accountAddress === acountAdress
   const handelPressTransfer = () => {
     navigation.navigate("TransferScreen",{
       cardId: cardId,
-      entityName:entityName,
-      code:code
+      entityName:entityName
     });
   };
   const handelPressReceive = () => {
     navigation.navigate("RecieveScreen",{
       cardId: cardId,
       accountBalance : accountBalance,
-      entityName:entityName,
-      code: code
+      entityName:entityName
     });
   };
   const handelPressSettings = () => {
-    navigation.navigate("SettingsScreen",{
-      expiratedAt: expiratedAt,
-      entityName:entityName
-    });
+    navigation.navigate("SettingsScreen");
   };
   if(isLoading){
     return <OperationSkeleton/>
   }
- 
+  const renderItem = ({item}:any) => {
+    <MyOperations
+    amountOpe={item.amount}
+    numberOpe="236"
+    user={item.account.name}
+    fetchOpe={item.createdAt}
+    amountColor={(item.amount > 0)? styles.textMore : styles.textLess}
+    sourceOpe={require("../../../assets/icons8-arrow-64.png")}
+    buttonOpe={(item.amount > 0)? styles.earnHistorial: styles.paymentHistorial}
+    arrowOpe={(item.amount > 0)? styles.arrowRight : styles.arrowLeft}
+    signOpe={(item.amount > 0)? '':'-'}
+  />
+  }
 
   return (
-    <View style={{flex:1}}>
+    <View>
       <FocusAwareStatusBar
         barStyle={"dark-content"}
         backgroundColor="#ffffff"
@@ -94,63 +91,59 @@ item.accountAddress === acountAdress
           <View style={styles.OpeContainer}>
            
             
-             {/* <ButtonOperation
+              <ButtonOperation
                onOperation={handelPressPay}
                textOpe="Pagar"
                ImageOpe={require('../../../assets/icons8-plus-64.png')}
                colorButtonOpe={styles.btnOpe}
                iconOpe={styles.iconsOpe}
-              />*/}
+              />
                <ButtonOperation
                onOperation={handelPressTransfer}
                textOpe="Transferir"
-               ImageOpe={'arrow'}
+               ImageOpe={require('../../../assets/icons8-arrow-64.png')}
                colorButtonOpe={styles.btnTransf}
                iconOpe={styles.arrowLeft}
               />
                <ButtonOperation
                onOperation={handelPressReceive}
                textOpe="Recibir"
-               ImageOpe={'arrow'}
+               ImageOpe={require('../../../assets/icons8-arrow-64.png')}
                colorButtonOpe={styles.btnRecibir}
                iconOpe={styles.arrowRight}
               />
               <ButtonOperation
                onOperation={handelPressSettings}
                textOpe="Ajustes"
-               ImageOpe={'nut'}
+               ImageOpe={require('../../../assets/icons8-production-order-96.png')}
                colorButtonOpe={styles.btnNut}
                iconOpe={styles.iconsOpe}
               />
           </View>
    
-         <View style={styles.historial}>
-       
-         
+         <View style={{marginTop:10}}>
           <FlatList
-          data={userCard}
+          data={data?.items}
           renderItem={({ item }) => (
             <MyOperations
             amountOpe={item.amount}
-            numberOpe={item.id}
-            user={user?.displayName || user?.username}
+            numberOpe="236"
+            user={item.account.name}
             fetchOpe={item.createdAt}
-            amountColor={(item.operation === 'CREDIT')? styles.textMore : styles.textLess}
-            sourceOpe= 'arrow'
-            buttonOpe={(item.operation === 'CREDIT')? styles.earnHistorial: styles.paymentHistorial}
-            arrowOpe={(item.operation === 'CREDIT')? styles.arrowRight : styles.arrowLeft}
-            signOpe={(item.operation === 'CREDIT')? '':'-'}
+            amountColor={(item.amount > 0)? styles.textMore : styles.textLess}
+            sourceOpe={require("../../../assets/icons8-arrow-64.png")}
+            buttonOpe={(item.amount > 0)? styles.earnHistorial: styles.paymentHistorial}
+            arrowOpe={(item.amount > 0)? styles.arrowRight : styles.arrowLeft}
+            signOpe={(item.amount > 0)? '':'-'}
           />
           )}
           keyExtractor={(item) => item.id}
           ListHeaderComponent={() => (
-            <Text style={styles.ultimasOPeraciones}>Operaciones realizadas</Text>
+            <Text style={styles.ultimasOPeraciones}>Mis tarjetas</Text>
           )}
           ListEmptyComponent={
-          <PlaceHolderOpe/>
+           <Text style={{justifyContent:'center',textAlign:'center', marginTop:40, fontSize:20,fontWeight:'600'}}>No hay Operaciones</Text>
           }
-          showsHorizontalScrollIndicator={false}
-          showsVerticalScrollIndicator={false}
         />
         </View>
             
@@ -175,34 +168,30 @@ const styles = StyleSheet.create({
   textLess:{
     fontSize: 19,
      color: '#CC0000',
-      marginTop: 6,
-      fontFamily :'Poppins-Medium'
+      marginTop: 6
   },
   textMore:{
     fontSize: 19,
      color: '#00CC66',
-      marginTop: 6,
-     fontFamily :'Poppins-Medium'
+      marginTop: 6
   },
   container: {
     margin: 10,
   
   },
   arrowLeft: {
-    width: 26,
-    height: 26,
+    width: 35,
+    height: 35,
     justifyContent: "center",
     alignItems: "center",
     transform: [{ rotate: "-40deg" }],
-    
   },
   arrowRight: {
-    width: 26,
-    height: 26,
+    width: 35,
+    height: 35,
     justifyContent: "center",
     alignItems: "center",
     transform: [{ rotate: "130deg" }],
-    
   },
   OpeContainer: {
     marginTop: 10,
@@ -229,13 +218,11 @@ const styles = StyleSheet.create({
     color: "#2d2d2d",
     fontWeight: "700",
     fontSize: 25,
-    fontFamily:'Poppins-Light'
   },
   ultimasOPeraciones: {
-   // fontWeight: "700",
-    fontSize: 16,
+    fontWeight: "700",
+    fontSize: 18,
     marginLeft: 5,
-    fontFamily:'Poppins-Bold'
   },
   textOperaciones: {
     fontWeight: "800",
@@ -244,12 +231,11 @@ const styles = StyleSheet.create({
     marginTop: 3,
   },
   iconsOpe: {
-    width: 10,
-    height: 10,
+    width: 40,
+    height: 40,
     justifyContent: "center",
     alignItems: "center",
     tintColor:'white'
-    
   },
   btnOpe: {
     borderRadius: 100,
@@ -286,8 +272,7 @@ const styles = StyleSheet.create({
   },
   historial: {
     width: "96%",
-    height: height * 0.70,
-    marginTop:30,
+    height: 66,
 
     borderBottomWidth: 2,
     borderColor: "#969696",

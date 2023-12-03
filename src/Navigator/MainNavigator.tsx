@@ -14,11 +14,11 @@ import { AppNavigator } from "./AppNavigator";
 import { AuthNavigator } from "./AuthNavigator";
 
 //Firebase
-import analytics from "@react-native-firebase/analytics";
-import messaging, {
-  FirebaseMessagingTypes,
-} from "@react-native-firebase/messaging";
-import crashlytics from "@react-native-firebase/crashlytics";
+// import analytics from "@react-native-firebase/analytics";
+// import messaging, {
+//   FirebaseMessagingTypes,
+// } from "@react-native-firebase/messaging";
+// import crashlytics from "@react-native-firebase/crashlytics";
 
 const MainStack = createStackNavigator<MainParamList>();
 
@@ -32,33 +32,33 @@ export const MainNavigator = () => {
   const isAuth = useSelector(selectCurrentAuth);
 
   //Managing Messages
-  const checkData = (remoteMessage: FirebaseMessagingTypes.RemoteMessage) => {
-    //Code to action when message is received
-  };
+  // const checkData = (remoteMessage: FirebaseMessagingTypes.RemoteMessage) => {
+  //   //Code to action when message is received
+  // };
 
-  useEffect(() => {
-    if (isReady) {
-      try {
-        //From background
-        messaging().onNotificationOpenedApp((remoteMessage) => {
-          checkData(remoteMessage);
-        });
+  // useEffect(() => {
+  //   if (isReady) {
+  //     // try {
+  //     //   //From background
+  //     //   messaging().onNotificationOpenedApp((remoteMessage) => {
+  //     //     checkData(remoteMessage);
+  //     //   });
 
-        // Check whether an initial notification is available
-        messaging()
-          .getInitialNotification()
-          .then((remoteMessage) => {
-            if (remoteMessage) {
-              checkData(remoteMessage);
-            }
-          });
-      } catch (error: any) {
-        //Firebase Crashlytic Log
-        crashlytics().log("Error while delivery a notification");
-        crashlytics().recordError(error);
-      }
-    }
-  }, [isReady]);
+  //     //   // Check whether an initial notification is available
+  //     //   messaging()
+  //     //     .getInitialNotification()
+  //     //     .then((remoteMessage) => {
+  //     //       if (remoteMessage) {
+  //     //         checkData(remoteMessage);
+  //     //       }
+  //     //     });
+  //     // } catch (error: any) {
+  //     //   //Firebase Crashlytic Log
+  //     //   crashlytics().log("Error while delivery a notification");
+  //     //   crashlytics().recordError(error);
+  //     // }
+  //   }
+  // }, [isReady]);
 
   const { theme } = useContext(ThemeContext);
 
@@ -87,10 +87,10 @@ export const MainNavigator = () => {
           const currentRouteName = navigationRef.getCurrentRoute()!.name;
 
           if (previousRouteName !== currentRouteName) {
-            await analytics().logScreenView({
-              screen_name: currentRouteName,
-              screen_class: currentRouteName,
-            });
+            // await analytics().logScreenView({
+            //   screen_name: currentRouteName,
+            //   screen_class: currentRouteName,
+            // });
           }
 
           // Save the current route name for later comparison

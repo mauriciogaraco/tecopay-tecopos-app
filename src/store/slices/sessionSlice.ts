@@ -1,12 +1,16 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-import { User } from "../../services/Interfaces";
+import {  User } from "../../services/Interfaces";
 import { authApi } from "../api/authApi";
 import { RootState } from "../root";
 import { closeSession, refreshSession } from "./systemSlice";
 
+
+
+
 interface InitialState {
-  user: User | null;
+  
+  user: User | undefined;
   // business: Business | undefined | null;
   isAuth: boolean;
   // plan?: string;
@@ -14,8 +18,10 @@ interface InitialState {
   // currentBranch: number | null;
 }
 
+
+
 const initialState: InitialState = {
-  user: null,
+  user: undefined,
   isAuth: false,
   // plan: "",
 };
@@ -31,27 +37,27 @@ const slice = createSlice({
         state.isAuth = true;
       })
       .addMatcher(
-        authApi.endpoints.loadInitialData.matchFulfilled,
+        authApi.endpoints.getMyUser.matchFulfilled,
         (state, action) => {
-          state.user = action.payload.user;
+          state.user = action.payload;
         }
       )
-      /*.addMatcher(
+      .addMatcher(
         authApi.endpoints.editUser.matchFulfilled,
         (state, action) => {
           state.user = action.payload;
         }
-      )*/
-
+      )
+     
       .addMatcher(
         authApi.endpoints.login.matchFulfilled,
-        (state, { payload }) => {
+        (state, {payload}) => {
           state.isAuth = payload;
         }
       )
       .addMatcher(
         authApi.endpoints.register.matchFulfilled,
-        (state, { payload }) => {
+        (state, {payload}) => {
           state.isAuth = payload;
         }
       )
@@ -64,4 +70,5 @@ export default slice.reducer;
 
 export const selectCurrentUser = (state: RootState) => state.session.user;
 
-export const selectCurrentAuth = (state: RootState) => state.session.isAuth;
+export const selectCurrentAuth = (state:RootState) => state.session.isAuth;
+
