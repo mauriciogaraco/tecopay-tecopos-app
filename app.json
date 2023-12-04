@@ -1,6 +1,6 @@
 {
     "expo": {
-        "name": "tecopay-app",
+        "name": "Tecopay",
         "slug": "tecopay-app",
         "version": "1.0.0",
         "owner": "tecopay",
@@ -44,7 +44,8 @@
             [
                 "expo-camera",
                 {
-                    "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera."
+                    "cameraPermission":
+                     "Utilizamos el acceso a la cámara para escanear el código QR para realizar pagos y transferencias"
                 }
             ],
             "@react-native-firebase/crashlytics",
