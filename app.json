@@ -1,77 +1,81 @@
 {
-    "expo": {
-        "name": "Tecopay",
-        "slug": "tecopay-app",
-        "version": "1.0.3",
-        "owner": "tecopay",
-        "orientation": "portrait",
-        "icon": "./assets/icons/icon.png",
-        "userInterfaceStyle": "light",
-        "splash": {
-            "image": "./assets/icons/splash.png",
-            "resizeMode": "contain",
-            "backgroundColor": "#ffffff"
-        },
-        "updates": {
-            "fallbackToCacheTimeout": 0,
-            "url": "https://u.expo.dev/7f5b78ab-06de-4cd8-b39f-a6dad70ce6bd"
-        },
-        "assetBundlePatterns": ["**/*"],
-        "ios": {
-            "googleServicesFile": "./GoogleService-Info.plist",
-            "bundleIdentifier": "com.tecopos.tecopay",
-            "buildNumber": "1.0.3",
-            "supportsTablet": false,
-            "infoPlist": {
-                "NSPhotoLibraryUsageDescription": "Utilizamos el acceso a la librería para que puedas subir las fotos de perfil.",
-                "NSCameraUsageDescription": "Utilizamos el acceso a la cámara para que puedas leer los QR para las transferencias.",
-                "NFCReaderUsageDescription": "Utilizamos el acceso NFC para leer los datos de las tarjetas."
-            }
-        },
-        "android": {
-            "versionCode": 4,
-            "googleServicesFile": "./google-services.json",
-            "adaptiveIcon": {
-                "foregroundImage": "./assets/icons/adaptive-icon.png",
-                "backgroundColor": "#ffffff"
-            },
-            "permissions": [
-                "android.permission.CAMERA",
-                "android.permission.RECORD_AUDIO",
-                "android.permission.NFC"
-            ],
-            "package": "com.tecopos.tecopay"
-        },
-        "web": {
-            "favicon": "./assets/icons/icon.png"
-        },
-        "plugins": [
-            [
-                "expo-camera",
-                {
-                    "cameraPermission":
-                     "Utilizamos el acceso a la cámara para escanear el código QR para realizar pagos y transferencias"
-                }
-            ],
-            [
-                "expo-build-properties",
-                {
-                    "ios": {
-                        "useFrameworks": "static"
-                    }
-                }
-            ],
-            "@react-native-firebase/crashlytics",
-            "@react-native-firebase/app",
-            "react-native-nfc-manager"
-        ],
-        "extra": {
-            "eas": {
-                "projectId": "7f5b78ab-06de-4cd8-b39f-a6dad70ce6bd"
-            }
-        },
-        "runtimeVersion": {
-            "policy": "appVersion"
+  "expo": {
+    "name": "Tecopay",
+    "slug": "tecopay-app",
+    "version": "1.0.3",
+    "owner": "tecopay",
+    "orientation": "portrait",
+    "icon": "./assets/icons/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/icons/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "updates": {
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/7f5b78ab-06de-4cd8-b39f-a6dad70ce6bd"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "googleServicesFile": "./GoogleService-Info.plist",
+      "bundleIdentifier": "com.tecopos.tecopay",
+      "buildNumber": "1.0.3",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Utilizamos el acceso a la librería para que puedas subir las fotos de perfil.",
+        "NSCameraUsageDescription": "Utilizamos el acceso a la cámara para que puedas leer los QR para las transferencias.",
+        "NFCReaderUsageDescription": "Utilizamos el acceso NFC para leer los datos de las tarjetas."
+      }
+    },
+    "android": {
+      "versionCode": 4,
+      "googleServicesFile": "./google-services.json",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icons/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.NFC"
+      ],
+      "package": "com.tecopos.tecopay"
+    },
+    "web": {
+      "favicon": "./assets/icons/icon.png"
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Utilizamos el acceso a la cámara para escanear el código QR para realizar pagos y transferencias"
         }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "useFrameworks": "static"
+          }
+        }
+      ],
+      "@react-native-firebase/crashlytics",
+      "@react-native-firebase/app",
+      [
+        "react-native-nfc-manager",
+        {
+          "includeNdefEntitlement": false
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "7f5b78ab-06de-4cd8-b39f-a6dad70ce6bd"
+      }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
     }
+  }
 }
