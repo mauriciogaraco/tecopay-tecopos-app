@@ -5,6 +5,7 @@ import {
  
   DataOfCard,
   DataOfOperations,
+  EditPinArg,
   Operations,
   PostCardArgs,
   TransferArgs,
@@ -53,6 +54,30 @@ export const cardsApi = apiPay.injectEndpoints({
         },
         invalidatesTags: (result) => (result ? ["Card"] : []),
       }),
+
+      editPin: build.mutation<boolean, EditPinArg>({
+        async queryFn(arg, { dispatch }, extraOptions, baseQuery) {
+          try {
+            const editPin = await baseQuery({
+              url: "/card/editSecurityPin",
+              method: "PATCH",
+              data: arg,
+            });
+
+            if (editPin.data) {
+              return { data: true };
+            }
+            return { error: editPin.error };
+          } catch (error) {
+              crashlytics().log("Something failed while requesting the cards");
+             crashlytics().recordError(error as any);
+            
+            return { error: error };
+          }
+        },
+        invalidatesTags: (result) => (result ? ["Card"] : []),
+      }),
+
       transfer: build.mutation<boolean, TransferArgs>({
         async queryFn(arg, { dispatch }, extraOptions, baseQuery) {
           try {
@@ -85,5 +110,5 @@ export const {
    useGetOperationsQuery,
   useRequestMutation,
    useTransferMutation ,
-  
+  useEditPinMutation
   } = cardsApi;

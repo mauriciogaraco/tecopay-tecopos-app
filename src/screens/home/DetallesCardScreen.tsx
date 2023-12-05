@@ -15,6 +15,8 @@ import {
 import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
 import { NavigationProp, RouteProp } from "@react-navigation/native";
 
+import NfcManager, { NfcEvents } from 'react-native-nfc-manager';
+
 import { MyOperations } from "../../components/atoms/MyOperations";
 import { HomeParamList } from "../../Navigator/types";
 import { StackScreenProps } from "@react-navigation/stack";
@@ -25,7 +27,7 @@ import { useAppSelector } from "../../store/hooks";
 import { selectCurrentUser } from "../../store/slices/sessionSlice";
 import { ButtonOperation } from "../../components/atoms/ButtonOperation";
 import { PlaceHolderOpe } from "../../components/atoms/PlaceHolderOpe";
-import { useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 
 interface DetallesScreenProps
@@ -43,16 +45,27 @@ export const DetallesCardScreen = ({
 
     const { data: data, isLoading ,refetch,isFetching} = useGetOperationsQuery(cardId);
 
-    const user = useAppSelector(selectCurrentUser);
+    const [hasNfc, setHasNFC ] = useState<any>(null);
 
     const onRefresh = useCallback(() => {
       refetch();
     }, [refetch]);
    
 
- /* const handelPressPay = () => {
+    useEffect(() => {
+      const checkIsSupported = async () => {
+        const deviceIsSupported = await NfcManager.isSupported()
+  
+        setHasNFC(deviceIsSupported);
+
+      }
+  
+      checkIsSupported()
+    }, [])
+
+  const handelPressPay = () => {
     navigation.navigate("PayScreen");
-  };*/
+  };
   const handelPressTransfer = () => {
     navigation.navigate("TransferScreen",{
       cardId: cardId,
@@ -71,13 +84,15 @@ export const DetallesCardScreen = ({
   const handelPressSettings = () => {
     navigation.navigate("SettingsScreen",{
       expiratedAt: expiratedAt,
-      entityName:entityName
+      entityName:entityName,
+      code: code
     });
   };
   if(isLoading){
     return <OperationSkeleton/>
   }
  
+  
 
   return (
     <View style={{flex:1}}>
@@ -89,19 +104,19 @@ export const DetallesCardScreen = ({
       <View style={styles.container}>
         
           <View style={styles.montoContainer}>
-            <Image
+         {entityName === 'Tecopos' ?   <Image
               source={require("../../../assets/logo.png")}
               style={styles.logoPuntos}
-            />
+            />: <Text style={styles.textPts}>Ptos:  </Text>} 
             <Text style={styles.textMonto}>{formatNumber(accountBalance)}</Text>
           </View>
           <View style={styles.OpeContainer}>
            
             
-             {/* <ButtonOperation
+           { /*  <ButtonOperation
                onOperation={handelPressPay}
                textOpe="Pagar"
-               ImageOpe={require('../../../assets/icons8-plus-64.png')}
+               ImageOpe={'add'}
                colorButtonOpe={styles.btnOpe}
                iconOpe={styles.iconsOpe}
               />*/}
@@ -248,6 +263,12 @@ const styles = StyleSheet.create({
     fontSize: 25,
     fontFamily:'Poppins-Light'
   },
+  textPts: {
+    color: "#2d2d2d",
+    fontWeight: "700",
+    fontSize: 22,
+    fontFamily:'Poppins-Light'
+  },
   ultimasOPeraciones: {
    // fontWeight: "700",
     fontSize: 16,
@@ -275,6 +296,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     backgroundColor: "#0077B2",
+  
   },
   btnTransf: {
     borderRadius: 100,

@@ -49,7 +49,7 @@ export const MyCard = ({
 
   return (
     <View style={stylesCard.container}>
-      <View style={stylesCard.tarjetaContainer}>
+      
         <Pressable
           style={{
             backgroundColor: color,
@@ -67,8 +67,8 @@ export const MyCard = ({
           <View style={stylesCard.montoContainer}>
             <Text style={stylesCard.textMonto}>
               {minAmountWithoutConfirmation?.toLocaleString("en-US", {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2,
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0,
               })}
             </Text>
           </View>
@@ -86,15 +86,13 @@ export const MyCard = ({
             </View>
           </View>
         </Pressable>
-      </View>
+      
     </View>
   );
 };
 
 export const stylesCard = StyleSheet.create({
-  tarjetaContainer: {
-    alignItems: "center",
-  },
+
   btnTargeta1: {
     backgroundColor: "blue",
     width: width * 0.9,
@@ -117,7 +115,8 @@ export const stylesCard = StyleSheet.create({
     marginBottom: 20,
   },
   container: {
-    flexDirection: "column",
+    width: '100%',
+    alignItems: 'center',
     marginTop: 10,
   },
   imagenLogo: {

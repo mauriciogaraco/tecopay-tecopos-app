@@ -5,10 +5,10 @@
         "version": "1.0.3",
         "owner": "tecopay",
         "orientation": "portrait",
-        "icon": "./assets/logo-tecopay.png",
+        "icon": "./assets/icons/icon.png",
         "userInterfaceStyle": "light",
         "splash": {
-            "image": "./assets/logo-tecopay.png",
+            "image": "./assets/icons/splash.png",
             "resizeMode": "contain",
             "backgroundColor": "#ffffff"
         },
@@ -32,7 +32,7 @@
             "versionCode": 4,
             "googleServicesFile": "./google-services.json",
             "adaptiveIcon": {
-                "foregroundImage": "./assets/logo-tecopay.png",
+                "foregroundImage": "./assets/icons/adaptive-icon.png",
                 "backgroundColor": "#ffffff"
             },
             "permissions": [
@@ -43,7 +43,7 @@
             "package": "com.tecopos.tecopay"
         },
         "web": {
-            "favicon": "./assets/logo-tecopay.png"
+            "favicon": "./assets/icons/icon.png"
         },
         "plugins": [
             [
