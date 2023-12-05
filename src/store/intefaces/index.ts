@@ -15,7 +15,8 @@ export interface DataOfOperations {
 }
 export interface EditPinArg {
   address: string | number,
-  newSecurityPin: number | string
+  newSecurityPin: number | string,
+  confirmPin: number | string,
 }
 
 export interface Card {

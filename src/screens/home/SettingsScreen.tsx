@@ -17,6 +17,7 @@ import 'moment/locale/es'; // Importa el idioma español para moment
 import { stylesRegister } from "./RequestCardScreen";
 import { useEditPinMutation } from "../../store/api/cardApi";
 import { EditPinArg } from "../../store/intefaces";
+import { validateAmount } from "../../utils/validation";
 
 
 
@@ -66,7 +67,8 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
       amount: "",
       password: "",
       address: `${code}`,
-      newSecurityPin: ""
+      newSecurityPin: "",
+      confirmPin: ""
     },
   });
   const formatDate = (date: any) => {
@@ -74,27 +76,42 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
     return moment(date).format('DD-MMM-YYYY');
   };
   const onSetPin = async (data: EditPinArg) => {
-    const editPinData = {
-    address: data.address,
-    newSecurityPin: data.newSecurityPin  
-    };
-    await editPin(editPinData)
-      .unwrap()
-      .then((res) => {
-        Toast.show({
-          type: "success",
-          text1: "Èxito",
-          text2: ` Solicitud Enviada`,
-        });
 
-      })
-      .catch((res: any) => {
-        Toast.show({
-          type: "error",
-          text1: "Error",
-          text2: `${res.data}`,
-        });
+    if(data.newSecurityPin !== data.confirmPin) {
+      Toast.show({
+        type: "error",
+        text1: `Error`,
+        text2: `Las Contraseñas no coinciden`,
       });
+      return;
+    }
+    
+    else {
+      const editPinData = {
+        address: code,
+        newSecurityPin: data.newSecurityPin,
+        confirmPin: data.confirmPin  
+        };
+        await editPin(editPinData)
+          .unwrap()
+          .then((res) => {
+            Toast.show({
+              type: "success",
+              text1: "Èxito",
+              text2: ` Solicitud Enviada`,
+            });
+    
+          })
+          .catch((res: any) => {
+            Toast.show({
+              type: "error",
+              text1: "Error",
+              text2: `${res.data}`,
+            });
+          });
+    }
+
+   
   };
 
   if (isSuccess) {
@@ -244,30 +261,7 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
           </View>
           {viewPin ? <>
           <View>
-          <Text style={{ fontSize: 16, fontWeight: "500", marginLeft: 10 }}>
-            Tarjeta
-          </Text>
-          <TextInputController
-            controller={{
-              name: "address",
-              disabled: true,
-              rules: {
-                required: {
-                  value: true,
-                  message: "campo obligatorio",
-                },
-              },
-              control: control as any,
-            }}
-            style={styles.input}
-            placeholder=" "
-            dense
-            textColor={palette.secondary}
-            autoCapitalize={"none"}
-            keyboardType="numeric"
-            returnKeyType="next"
-            right={<Image source={require("../../../assets/logo.png")} />}
-          />
+          
           <Text style={{ fontSize: 16, fontWeight: "500", marginLeft: 10 }}>
             Nuevo pin de seguridad
           </Text>
@@ -277,6 +271,7 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
               control: control as any,
               rules: {
                 required: { value: true, message: "Nuevo pin requerido" },
+                validate : {validateAmount}
               },
             }}
             style={styles.input}
@@ -284,6 +279,43 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
             dense
             secureTextEntry={showPassword ? false : true}
             returnKeyType="done"
+            keyboardType="numeric"
+            right={
+              <TextInput.Icon
+                icon={() => (
+                  <Ionicons
+                    name={showPassword ? "eye-off-outline" : "eye-outline"}
+                    size={24}
+                    color={palette.icons}
+                  />
+                )}
+                color={(isTextInputFocused) => "#c1c1c1"}
+                onPress={() => setShowPassword(!showPassword)}
+              />
+            }
+          />
+        </View>
+        <View>
+          
+          <Text style={{ fontSize: 16, fontWeight: "500", marginLeft: 10 }}>
+           Confirmar pin
+          </Text>
+          <TextInputController
+            controller={{
+              name: "confirmPin",
+              control: control as any,
+              rules: {
+                required: { value: true, message: "Nuevo pin requerido" },
+                validate : {validateAmount}
+              },
+            }}
+            style={styles.input}
+            placeholder="****"
+            dense
+            secureTextEntry={showPassword ? false : true}
+            returnKeyType="done"
+            keyboardType="numeric"
+            
             right={
               <TextInput.Icon
                 icon={() => (
@@ -321,7 +353,7 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
         </View>
 
           </>: null}
-          <View style={{backgroundColor:'#636161',width:'100%', height:2, marginBottom:10}}></View>
+         
           </View>
           </ScrollView>
     </View>
