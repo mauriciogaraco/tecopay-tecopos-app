@@ -2,7 +2,7 @@
     "expo": {
         "name": "Tecopay",
         "slug": "tecopay-app",
-        "version": "1.0.0",
+        "version": "1.0.3",
         "owner": "tecopay",
         "orientation": "portrait",
         "icon": "./assets/logo-tecopay.png",
@@ -20,11 +20,16 @@
         "ios": {
             "googleServicesFile": "./GoogleService-Info.plist",
             "bundleIdentifier": "com.tecopos.tecopay",
-            "buildNumber": "1.0.0",
-            "supportsTablet": false
+            "buildNumber": "1.0.3",
+            "supportsTablet": false,
+            "infoPlist": {
+                "NSPhotoLibraryUsageDescription": "Utilizamos el acceso a la librería para que puedas subir las fotos de perfil.",
+                "NSCameraUsageDescription": "Utilizamos el acceso a la cámara para que puedas leer los QR para las transferencias.",
+                "NFCReaderUsageDescription": "Utilizamos el acceso NFC para leer los datos de las tarjetas."
+            }
         },
         "android": {
-            "versionCode": 2,
+            "versionCode": 4,
             "googleServicesFile": "./google-services.json",
             "adaptiveIcon": {
                 "foregroundImage": "./assets/logo-tecopay.png",
@@ -46,6 +51,14 @@
                 {
                     "cameraPermission":
                      "Utilizamos el acceso a la cámara para escanear el código QR para realizar pagos y transferencias"
+                }
+            ],
+            [
+                "expo-build-properties",
+                {
+                    "ios": {
+                        "useFrameworks": "static"
+                    }
                 }
             ],
             "@react-native-firebase/crashlytics",
