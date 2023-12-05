@@ -91,6 +91,14 @@ export const DetallesCardScreen = ({
   if(isLoading){
     return <OperationSkeleton/>
   }
+  const renderHeader = () => {
+    if(data?.length === 0 || !data) {
+      return null
+    }
+    else {
+      return  <Text style={styles.textOperaciones}>Mis Operaciones</Text> 
+    }
+    }
  
   
 
@@ -172,9 +180,7 @@ export const DetallesCardScreen = ({
           />
           )}
           keyExtractor={(item) => item.id}
-          ListHeaderComponent={() => (
-            <Text style={styles.ultimasOPeraciones}>Operaciones realizadas</Text>
-          )}
+          ListHeaderComponent={ renderHeader}
           ListEmptyComponent={
           <PlaceHolderOpe/>
           }

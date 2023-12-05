@@ -3,8 +3,12 @@ import React from "react";
 import { View, Text, StyleSheet, Image, Dimensions, Pressable } from "react-native";
 import { Button } from "react-native-paper";
 
-import Card from '../../../assets/Credit card.svg'
+//import Card from '../../../assets/Credit card.svg'
 import { Fontisto } from "@expo/vector-icons";
+
+import Lottie from "lottie-react-native";
+import Card from "../../../assets/lotties/Animation - Card.json";
+
 
 type PlaceHolderProps = {
   onRequest: () => void;
@@ -18,10 +22,16 @@ export const PlaceHolderCard = ({ onRequest }: PlaceHolderProps) => {
     <View>
       <View>
         <Text style={styles.text}>No hay tarjetas asociadas </Text>
-      
-        <Card  width={width} height={width } />
+        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+      <Lottie
+        source={Card}
+        autoPlay
+        loop
+        style={{ width: 500, height: 450 }}
+      />
+    </View>
       </View>
-      <View style={{ marginHorizontal: 15, marginTop:20 }}>
+      <View style={{ marginHorizontal: 15,  }}>
         <Button
           icon="plus" textColor="white"
           style={{ backgroundColor: "#023E88", width: "100%" }}

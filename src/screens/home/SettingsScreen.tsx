@@ -21,6 +21,10 @@ import { validateAmount } from "../../utils/validation";
 
 
 
+import Lottie from "lottie-react-native";
+import settingsAnimation from "../../../assets/lotties/Animation - settings.json";
+
+
 
 const width = Dimensions.get("window").width;
 const height = Dimensions.get("window").height;
@@ -141,9 +145,10 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
           Fecha de vencimiento:{' '} {formatDate(expiratedAt)}
         </Text>
       </View>
-      <View>
+      {/*<View>
          <SettingSvg width={width} height={height*0.45}/>
-      </View>
+  </View>*/}
+ 
       <View style={{ justifyContent:'flex-end', marginTop:'10%', marginHorizontal:40 }}>
        {/* <View style={{alignItems:'center'}}>
          <Button
@@ -353,7 +358,19 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
         </View>
 
           </>: null}
-         
+          <Lottie
+        source={settingsAnimation}
+        autoPlay
+        loop
+        // progress={1}
+        style={{
+          width: 350,
+          height: 350,
+          zIndex: 1000,
+          // backgroundColor: "pink",
+        }}
+        
+      />
           </View>
           </ScrollView>
     </View>

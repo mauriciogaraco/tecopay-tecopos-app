@@ -6,6 +6,9 @@ import { HomeParamList } from '../../Navigator/types'
 import FocusAwareStatusBar from '../../components/atoms/FocusAwareStatusBar'
 import { Fontisto } from '@expo/vector-icons'
 
+import Lottie from "lottie-react-native";
+import opeAnimation from "../../../assets/lotties/Animation - scanerPersonQr.json";
+
 import ScannerSvg from '../../../assets/scanerCode.svg'
 
 interface TransferScreenProps
@@ -25,7 +28,15 @@ export const TransferScreen = ({navigation, route}:TransferScreenProps) => {
       />
      <Text style={{fontSize:26,  textAlign:'center',marginTop:'10%',fontFamily:'Poppins-Medium'}}>Escanear el código QR</Text>
   
-      <ScannerSvg width={width } height={width}  fill={'blue'} style={{marginTop:'10%', marginVertical:10}}/>
+     <View style={{  justifyContent: 'center', alignItems: 'center',marginVertical:'10%' }}>
+      <Lottie
+        source={opeAnimation}
+        autoPlay
+        loop
+        style={{ width: 300, height: 300 }}
+      />
+    </View>
+      
      <View style={{marginTop: width * 0.12}}>
       <Pressable  
                  
@@ -48,7 +59,8 @@ const styles = StyleSheet.create({
     backgroundColor:"#023E88",
     marginHorizontal:40,
     paddingVertical:10,
-    borderRadius:30
+    borderRadius:30,
+    marginTop:'10%'
 
   },
 })
