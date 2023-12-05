@@ -3,7 +3,7 @@ import { Pressable, View,StyleSheet , Text, Image} from 'react-native'
 
 import SvgBtn from '../../../assets/right-arrow.svg'
 import SvgNut from '../../../assets/setting.svg'
-
+import SvgAdd from '../../../assets/add.svg'
 
 type OpeProps = {
     ImageOpe: any,
@@ -24,7 +24,8 @@ export const ButtonOperation = ({ImageOpe, onOperation, colorButtonOpe, textOpe,
                   style={iconOpe}
                 />*/}
                 {
-                    (ImageOpe === 'arrow'?<SvgBtn style={iconOpe} fill={'#ffffff'}/> :
+                    (ImageOpe === 'arrow'?<SvgBtn style={iconOpe} fill={'#ffffff'}/> : 
+                    ( ImageOpe === 'add') ? <SvgAdd  width={34} height={34} style={iconOpe} fill={'#ffffff'}/>:
                      <SvgNut width={38} height={38} fill={'#ffffff'}/> )
                   }
               </Pressable>

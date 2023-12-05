@@ -13,6 +13,11 @@ export interface DataOfOperations {
   currentPage: number;
   items: Operations[];
 }
+export interface EditPinArg {
+  address: string | number,
+  newSecurityPin: number | string
+}
+
 export interface Card {
   address: string;
   minAmountWithoutConfirmation: number;

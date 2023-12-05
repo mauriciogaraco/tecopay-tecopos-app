@@ -12,6 +12,7 @@ import { RequestCardScreen } from "../screens/home/RequestCardScreen";
 import { FormToTransferScreen } from "../screens/home/FormToTransferScreen";
 import ScannerScreen from "../screens/home/scaner/ScannerScreen";
 import { DetailsOperations } from "../screens/home/DetailsOperations";
+import ScanToPay from "../screens/home/scaner/ScanToPay";
 
 const HomeStack = createStackNavigator<HomeParamList>();
 
@@ -56,6 +57,11 @@ export const HomeNavigator = () => {
         component={PayScreen}
         options={{ title: "Pagar" }}
       />
+       <HomeStack.Screen
+        name="PayQrScreen"
+        component={PayScreen}
+        options={{ title: "Pagar" }}
+      />
       <HomeStack.Screen
         name="TransferScreen"
         component={TransferScreen}
@@ -66,6 +72,12 @@ export const HomeNavigator = () => {
         component={ScannerScreen}
         options={{ title: "Escanear código Qr" }}
       />
+           <HomeStack.Screen
+        name="ScanToPay"
+        component={ScanToPay}
+        options={{ title: "Escanear código Qr" }}
+      />
+
       <HomeStack.Screen
         name="RecieveScreen"
         component={RecieveScreen}

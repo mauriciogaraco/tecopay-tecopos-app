@@ -24,6 +24,7 @@ import { StackScreenProps } from "@react-navigation/stack";
 import { HomeParamList } from "../../Navigator/types";
 import { useCallback, useState } from "react";
 import { Card } from "../../store/intefaces";
+import BankCard from "../../components/atoms/BankCard";
 
 
 
@@ -94,19 +95,20 @@ card.id === User?.id
 
       <View style={{ marginVertical: 50 }}>
   
-        <FlatList
+      <FlatList
           data={data?.items}
           renderItem={({ item }) => (
-            <MyCard
-              address={mask(item.address,"9999 9999 9999")}
-              issueEntity={item.issueEntity}
-              vence={moment(item.expiratedAt).format("MM/YY")}
-              logo={logoEntity}
-              minAmountWithoutConfirmation={
+            <BankCard
+              cardNumber={mask(item.address,"9999 9999 9999")}
+           //   issueEntity={item.issueEntity}
+              expirationDate={moment(item.expiratedAt).format("MM/YY")}
+              //logo={logoEntity}
+              cardAmount={
                 !item.account.amount
                   ? 0
                   : item.account.amount
               }
+              cardImage={require('../../../assets/ImagenTecoposCard.jpg')}
               onPress={() =>
                 navigation.navigate("CardDetailsScreen", {
                   cardId: (item.id),
@@ -119,7 +121,7 @@ card.id === User?.id
                 
                 })
               }
-              color={!item.color ? "#cfc6c6" : item.color}
+              //color={!item.color ? "#cfc6c6" : item.color}
             />
           )}
           keyExtractor={(item) => item.id}
@@ -133,10 +135,10 @@ card.id === User?.id
             <RefreshControl refreshing={isFetching} onRefresh={onRefresh} />
           }
         />
-         
+        
         {/*
        
-        {/*   <MyCard
+      <MyCard
            color="#33B5D3" code={23899789039} minAmountWithoutConfirmation='3434.11'
   entity='Gelato' vence='11/25' logo={require('../assets/images/icon.png')}/> */}
         {/* <MyCard onPress={handleDetallesfPress}

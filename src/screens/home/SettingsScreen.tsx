@@ -15,6 +15,8 @@ import SettingSvg from '../../../assets/12291283_Wavy_Tech-31_Single-12.svg'
 import moment from 'moment';
 import 'moment/locale/es'; // Importa el idioma español para moment
 import { stylesRegister } from "./RequestCardScreen";
+import { useEditPinMutation } from "../../store/api/cardApi";
+import { EditPinArg } from "../../store/intefaces";
 
 
 
@@ -26,9 +28,11 @@ interface SettingssScreenProps
   extends StackScreenProps<HomeParamList, "SettingsScreen"> {}
 
 
-export const SettingsScreen = ({route}:SettingssScreenProps) => {
+export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
 
- const {entityName,expiratedAt} = route.params
+  const [editPin, { isSuccess }] = useEditPinMutation();
+
+ const {entityName,expiratedAt,code} = route.params
   
   const [showPassword, setShowPassword] = useState(false);
 
@@ -50,6 +54,7 @@ export const SettingsScreen = ({route}:SettingssScreenProps) => {
       topOffset: 9,
     });
   };
+
   const {
     handleSubmit,
     control,
@@ -60,12 +65,46 @@ export const SettingsScreen = ({route}:SettingssScreenProps) => {
     defaultValues: {
       amount: "",
       password: "",
+      address: `${code}`,
+      newSecurityPin: ""
     },
   });
   const formatDate = (date: any) => {
     moment.locale('es'); // Establece el idioma a español para moment
     return moment(date).format('DD-MMM-YYYY');
   };
+  const onSetPin = async (data: EditPinArg) => {
+    const editPinData = {
+    address: data.address,
+    newSecurityPin: data.newSecurityPin  
+    };
+    await editPin(editPinData)
+      .unwrap()
+      .then((res) => {
+        Toast.show({
+          type: "success",
+          text1: "Èxito",
+          text2: ` Solicitud Enviada`,
+        });
+
+      })
+      .catch((res: any) => {
+        Toast.show({
+          type: "error",
+          text1: "Error",
+          text2: `${res.data}`,
+        });
+      });
+  };
+
+  if (isSuccess) {
+    Toast.show({
+      type: "success",
+      text1: "Éxito",
+      text2: ` Solicitud enviada`,
+    });
+   navigation.pop();
+  }
      
   return (
     <View>
@@ -89,7 +128,7 @@ export const SettingsScreen = ({route}:SettingssScreenProps) => {
          <SettingSvg width={width} height={height*0.45}/>
       </View>
       <View style={{ justifyContent:'flex-end', marginTop:'10%', marginHorizontal:40 }}>
-        <View style={{alignItems:'center'}}>
+       {/* <View style={{alignItems:'center'}}>
          <Button
             style={{width:'140%',height:'auto', paddingVertical:5 }}
             mode="contained"
@@ -185,7 +224,7 @@ export const SettingsScreen = ({route}:SettingssScreenProps) => {
 
           </>: null}
           <View style={{backgroundColor:'#636161',width:'100%', height:2,marginBottom:20}}></View>
-          </View>
+          </View> */}
           <View style={{alignItems:'center', marginTop:20}}>
          <Button
             style={{width:'140%',height:'auto', paddingVertical:5}}
@@ -206,11 +245,12 @@ export const SettingsScreen = ({route}:SettingssScreenProps) => {
           {viewPin ? <>
           <View>
           <Text style={{ fontSize: 16, fontWeight: "500", marginLeft: 10 }}>
-            Importe mínimo
+            Tarjeta
           </Text>
           <TextInputController
             controller={{
-              name: "amount",
+              name: "address",
+              disabled: true,
               rules: {
                 required: {
                   value: true,
@@ -220,7 +260,7 @@ export const SettingsScreen = ({route}:SettingssScreenProps) => {
               control: control as any,
             }}
             style={styles.input}
-            placeholder="300 "
+            placeholder=" "
             dense
             textColor={palette.secondary}
             autoCapitalize={"none"}
@@ -229,14 +269,14 @@ export const SettingsScreen = ({route}:SettingssScreenProps) => {
             right={<Image source={require("../../../assets/logo.png")} />}
           />
           <Text style={{ fontSize: 16, fontWeight: "500", marginLeft: 10 }}>
-            Pin de Seguridad
+            Nuevo pin de seguridad
           </Text>
           <TextInputController
             controller={{
-              name: "password",
+              name: "newSecurityPin",
               control: control as any,
               rules: {
-                required: { value: true, message: "Contraseña requerida" },
+                required: { value: true, message: "Nuevo pin requerido" },
               },
             }}
             style={styles.input}
@@ -267,7 +307,7 @@ export const SettingsScreen = ({route}:SettingssScreenProps) => {
             mode="contained"
             buttonColor={palette.primary}
             rippleColor={palette.datesFilter}
-            onPress={handleSubmit(onSetAmount)}
+            onPress={handleSubmit(onSetPin)}
             textColor={palette.white}
             loading={isSubmitting}
             disabled={(isDirty && !isValid) || isSubmitting}

@@ -22,10 +22,10 @@ import { NavigationProp } from "@react-navigation/native";
 
 const width = Layout.window.width;
 
-type ReuqestScreenProps = {
+type RequestScreenProps = {
   navigation: NavigationProp<any, any>;
 };
-export const RequestCardScreen = ({ navigation }: ReuqestScreenProps) => {
+export const RequestCardScreen = ({ navigation }: RequestScreenProps) => {
   const [request, { isSuccess, status }] = useRequestMutation();
 
   const {

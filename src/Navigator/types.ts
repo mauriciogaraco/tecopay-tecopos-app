@@ -28,7 +28,7 @@ export type HomeParamList = {
     accountBalance: number;
     expiratedAt: string 
   };
-  SettingsScreen: {expiratedAt: string ,entityName: string;} ;
+  SettingsScreen: {expiratedAt: string ,entityName: string; code:string | number} ;
   PayScreen: undefined;
 
   TransferScreen: {cardId:number | string, entityName?:string, adress?:string ,code: string | number};
@@ -43,4 +43,8 @@ export type HomeParamList = {
 
   RequestCardScreen: undefined;
   ScannerScreen: {source:string |number}
+  
+  ScanToPay: undefined
+  PayQrScreen: undefined
 };
+

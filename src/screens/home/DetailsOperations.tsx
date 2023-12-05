@@ -26,18 +26,8 @@ export const DetailsOperations = ({route}:DetailsOperationProps) => {
         barStyle={"dark-content"}
         backgroundColor="#ffffff"
         translucent={false}
-      />{/*
-    <View style={{marginHorizontal:10}}>
-        <View >
-            <Text style={{}}> Aceptada</Text>
-        </View>
-       <Text style={styles.Text}>Tipo de Operacion: {typeOpe} </Text>
-       <Text style={styles.Text}>Descripción: {descriptionOpe}</Text>
-       <Text style={styles.Text}>Monto :   {amountOpe} </Text>
-       <Text style={styles.Text}>Fecha: {moment(dateOpe).format("DD-MMM-YYYY-HH:mm")}</Text>
-       <Text style={styles.Text}>Realizada por :    </Text>
-       <Text style={styles.Text}>Operacion :   {amountOpe} </Text>
-  </View>*/}
+      />
+
    <View style={styles.card}>
       <View style={styles.cardHeader}>
         {typeOpe === 'CREDIT' ?   
@@ -47,13 +37,16 @@ export const DetailsOperations = ({route}:DetailsOperationProps) => {
          
             <Text style={styles.Text}>Realizado por:    {entity} </Text>
             <View style={{width:'100%', backgroundColor:'#7f7c7c', height:2 , marginVertical:10}}></View>
-            <Text style={styles.Text}>Eviado por:    No especificado,  el  {moment(dateOpe).format("DD [de] MMM [de] YYYY [a las] HH:mm")}</Text>
+            <Text style={styles.Text}>Eviado por:    No especificado  </Text>
+            
+            <Text style={styles.Text}>Fecha:</Text>
+            <Text style={styles.Text}>el {moment(dateOpe).format("DD [de] MMM [de] YYYY [a las] HH:mm")}</Text>
             <View style={{width:'100%', backgroundColor:'#7f7c7c', height:2}}></View>
       </View>
       <View style={styles.cardBody}>
     {/*   <Text style={styles.bodyCard}>${amountOpe}</Text> */}
-        <Text style={styles.Text}>Tipo de operación:    {typeOpe} </Text>
-        <Text style={styles.Text}>Fecha:       {moment(dateOpe).format("DD-MMM-YYYY-HH:mm")}</Text>
+        <Text style={styles.Text}>Tipo de operación:    {typeOpe === 'DEBIT'? 'Débito' : 'Crédito'} </Text>
+ 
         <Text style={styles.Text}>Monto :       {amountOpe} </Text>
         <Text style={styles.Text}>Descripción :   {descriptionOpe} </Text>
       </View>
