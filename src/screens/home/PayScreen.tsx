@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import {View , Text, SafeAreaView, TouchableOpacity, StyleSheet, ToastAndroid, Dimensions} from 'react-native'
 import { Button } from 'react-native-paper'
 import FocusAwareStatusBar from '../../components/atoms/FocusAwareStatusBar'
-//import { HCESession, NFCTagType4NDEFContentType, NFCTagType4 } from 'react-native-hce';
+import { HCESession, NFCTagType4NDEFContentType, NFCTagType4 } from 'react-native-hce';
 
 import NfcManager from 'react-native-nfc-manager';
 
@@ -11,9 +11,14 @@ import { Fontisto } from '@expo/vector-icons';
 import { HomeParamList } from '../../Navigator/types';
 import { StackScreenProps } from '@react-navigation/stack';
 
+
+
+import Lottie from "lottie-react-native";
+import opeAnimation from "../../../assets/lotties/Animation - payment.json";
+import loadAnimation from "../../../assets/lotties/Animation - payLoading.json";
+
 const width = Dimensions.get("window").width;
 const height = Dimensions.get("window").height;
-
 
 interface PayScreenProps
   extends StackScreenProps<HomeParamList, "PayScreen"> {}
@@ -35,15 +40,15 @@ useEffect(() => {
 
   checkIsSupported()
 }, [])
-/*
+
 const startSession = async () => {
 
   const isEnabled = await NfcManager.isEnabled();
 
-     if (!isEnabled) {
+   /*  if (!isEnabled) {
             await HCESession.setNFCEnabled(true);
             console.log('NFC enabled');
-          }
+          }*/
 
   const data = {
     barCode:barCode,
@@ -80,11 +85,22 @@ const startSession = async () => {
   }
 
 }
+ 
 if( loadingNfc) {
-  return <Text>Pagando ....</Text>
+  return (
+    <View style={{  justifyContent: 'center', alignItems: 'center',marginVertical:'40%' }}>
+    <Text style={{fontSize:24, fontFamily:'Poppins-Medium'}}>Realizando el pago</Text>
+  <Lottie
+    source={loadAnimation}
+    autoPlay
+    loop
+    style={{ width: 300, height: 300 }}
+  />
+</View>
+  )
 }
-startSession();
-*/
+//startSession();
+
 
   return (
 
@@ -96,11 +112,19 @@ startSession();
         translucent={false}
       />
       
-    <Text style={{fontSize:22, textAlign:'center',marginTop:50, fontFamily:'Poppins-Medium'}}>Activa el NFC en el dispositivo</Text>
+      <View style={{  justifyContent: 'center', alignItems: 'center',marginVertical:'10%' }}>
+        <Text style={{fontSize:24, fontFamily:'Poppins-Medium'}}>Presiona para pagar</Text>
+      <Lottie
+        source={opeAnimation}
+        autoPlay
+        loop
+        style={{ width: 250, height: 250 }}
+      />
+    </View>
     <View style={styles.butonContainer}>
   { (hasNfc) ?  <Button icon='nfc' textColor='white'  
       style={styles.boton} 
-  onPress={/*startSession*/ ()=> console.log('ij')}>
+  onPress={startSession}>
        <Text style={styles.textBoton}>Pagar con NFC</Text>
      </Button>:null }
      <Button icon='qrcode'  textColor='white'  
@@ -108,7 +132,7 @@ startSession();
   onPress={()=> navigation.navigate('ScanToPay')}>
        <Text style={styles.textBoton}>Escanear QR </Text>
      </Button>
-
+    
 
    {/*  <Button  textColor='white'  
       style={{backgroundColor:'#023E88', marginHorizontal:20, height:'30%', marginVertical:40,}} 
@@ -133,14 +157,14 @@ const styles = StyleSheet.create({
      // width:'90%',
       marginHorizontal:20,
       shadowColor: '#b9b9b9',
-      marginTop:'85%',
+      marginTop:'15%',
      
     justifyContent:'space-around'
   },
   boton : {
     backgroundColor:'#023E88',
     
-      height: height * 0.095,
+      height: height * 0.080,
       marginVertical:10,
       shadowColor: '#000000',
       shadowOffset: {
