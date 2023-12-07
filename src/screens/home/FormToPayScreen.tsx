@@ -1,6 +1,6 @@
 //import { BarCodeScanner } from "expo-barcode-scanner";
 
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { Dimensions, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTransferMutation } from "../../store/api/cardApi";
 import { useForm } from "react-hook-form";
 import Toast from "react-native-toast-message";
@@ -14,12 +14,15 @@ import { HomeParamList } from "../../Navigator/types";
 import { StackScreenProps } from "@react-navigation/stack";
 import { validateAmount } from "../../utils/validation";
 
-interface PayQrScreenProps
-  extends StackScreenProps<HomeParamList, "PayQrScreen"> {}
+interface FormToPayScreenProps
+  extends StackScreenProps<HomeParamList, "FormToPayScreen"> {}
+  
+  const width = Dimensions.get("window").width;
+const height = Dimensions.get("window").height;
 
-export function PayQrScreen({navigation,route}:PayQrScreenProps) {
+export const FormToPayScreen = ({navigation,route}:FormToPayScreenProps) => {
 
-  // const {source , target} = route.params
+   const {entityTarget, amount, codeCurrency } = route.params
       
     const [tranfer, { isSuccess, status }] = useTransferMutation();
      
@@ -30,9 +33,9 @@ export function PayQrScreen({navigation,route}:PayQrScreenProps) {
         formState: { isSubmitting, isValid, isDirty },
       } = useForm({
         defaultValues: {
-          //  source: `${source}`,
-          //  target: `${target}`,
-            amount:""
+            entityTarget:`${entityTarget}`,
+            amount:`${amount}`,
+            codeCurrency: `${codeCurrency}`
         },
       });
 
@@ -74,7 +77,7 @@ export function PayQrScreen({navigation,route}:PayQrScreenProps) {
         showsVerticalScrollIndicator={false}
       >
         <View style={stylesRegister.viewContainer}>
-          <View style={stylesRegister.formContainer}>
+          <View style={styles.card}>
             <View style={{ marginHorizontal: "auto" }}>
              
                 <View
@@ -87,15 +90,15 @@ export function PayQrScreen({navigation,route}:PayQrScreenProps) {
                 >
                 </View>
               </View>
-              <View><Text style={{fontSize:20}}>Cuenta remitente</Text></View>
+              <View><Text style={{fontSize:16,fontFamily:'Poppins-Medium'}}>Entidad que solicita el pago</Text></View>
               <TextInputController
                 controller={{
-                  name: "source",
+                  name: "entityTarget",
                  
                   control: control as any,
                 }}
                 style={styles.newInput}
-                placeholder="cuenta remitente"
+               // placeholder="cuenta remitente"
                 dense
                 disabled
                 textColor= '#000'
@@ -103,14 +106,14 @@ export function PayQrScreen({navigation,route}:PayQrScreenProps) {
                 returnKeyType="next"
               
               />
-              <View><Text style={{fontSize:20}}>Cuenta a transferir</Text></View>
+              <View><Text style={{fontSize:16, fontFamily:'Poppins-Medium'}}>Monto a pagar</Text></View>
                <TextInputController
                 controller={{
-                  name: "target",
+                  name: "amount",
                  
                   control: control as any,
                 }}
-                style={styles.newInput}
+                style={styles.input}
                 
                 dense
                 disabled
@@ -119,10 +122,10 @@ export function PayQrScreen({navigation,route}:PayQrScreenProps) {
                 returnKeyType="next"
                
               />
-              <View><Text style={{fontSize:20,marginVertical:20}}>Introducir el monto</Text></View>
+              <View><Text style={{fontSize:16,fontFamily:'Poppins-Medium'}}>Moneda de la operación</Text></View>
               <TextInputController
                 controller={{
-                  name: "amount",
+                  name: "codeCurrency",
                   rules: {
                     required: {
                       value: true,
@@ -137,6 +140,7 @@ export function PayQrScreen({navigation,route}:PayQrScreenProps) {
                 style={styles.input}
                 placeholder="Monto a transferir"
                 dense
+                disabled
                 textColor={palette.secondary}
                 autoCapitalize={"none"}
                 keyboardType="numeric"
@@ -181,7 +185,22 @@ const styles = StyleSheet.create({
       // flex: 1,
       // backgroundColor: "#20a17c",
     },
-  
+    card: {
+      backgroundColor: '#fff',
+      borderRadius: 10,
+      padding: 20,
+      width: width * 0.8,
+     marginHorizontal: 'auto',
+      shadowColor: '#000',
+      marginTop:'10%',
+      shadowOffset: {
+        width: 0,
+        height: 2,
+      },
+      shadowOpacity: 0.25,
+      shadowRadius: 3.84,
+      elevation: 5,
+    },
     textLogIn: {
       // marginTop: 15,
       fontWeight: "bold",
@@ -190,14 +209,9 @@ const styles = StyleSheet.create({
       fontFamily:'Poppins-Medium'
     },
   
-    formContainer: {
-      // flex: 1,
-      paddingVertical: 20,
-      alignItems: "center",
-      justifyContent: "center",
-    },
+ 
     input: {
-      width: 280,
+      width: width * 0.7,
       height: 35,
       backgroundColor: palette.white,
       borderColor: palette.icons,
@@ -207,7 +221,7 @@ const styles = StyleSheet.create({
       marginVertical: 5,
     },
     newInput :{
-      width: 280,
+      width: width * 0.7,
       height: 35,
       backgroundColor: palette.white,
       borderColor: palette.white,
@@ -219,11 +233,11 @@ const styles = StyleSheet.create({
   
   
     btnLogIn: {
-       marginTop: '60%', // usa los flex style para posicionar los elementos
+       marginTop: '40%', // usa los flex style para posicionar los elementos
       
     
-      width: 240,
-      marginHorizontal:25
-      // height: 50,
+      width: width * 0.7,
+      justifyContent:'center',
+      marginHorizontal:'6%'
     },
 })

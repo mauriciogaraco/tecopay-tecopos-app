@@ -118,7 +118,8 @@ card.id === User?.id
                   code: item.address,
                 acountAdress: item.account.address,
                 expiratedAt: item.expiratedAt,
-                
+                holderName: item.holderName,
+                barCode: item.barCode,
                 })
               }
               //color={!item.color ? "#cfc6c6" : item.color}

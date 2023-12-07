@@ -26,10 +26,19 @@ export type HomeParamList = {
     id:number | string
     entityName: string;
     accountBalance: number;
-    expiratedAt: string 
+    expiratedAt: string
+    holderName: string
+    barCode: string, 
   };
+
   SettingsScreen: {expiratedAt: string ,entityName: string; code:string | number} ;
-  PayScreen: undefined;
+
+  PayScreen: {
+    code:string | number
+    entityName: string;
+    holderName: string
+    barCode: string, 
+  };
 
   TransferScreen: {cardId:number | string, entityName?:string, adress?:string ,code: string | number};
 
@@ -44,7 +53,23 @@ export type HomeParamList = {
   RequestCardScreen: undefined;
   ScannerScreen: {source:string |number}
   
-  ScanToPay: undefined
-  PayQrScreen: undefined
+  ScanToPay: undefined;
+
+  PayQrScreen: {  amount: number |any
+    codeCurrency: string | any
+    cardNumberTarget: number | string,
+    entityTarget: string | any
+    reference: number | string | any
+    sucessUR: string | any
+    failURL?: string | any
+  },
+  FormToPayScreen: {  amount: number |any
+    codeCurrency: string | any
+    cardNumberTarget: number | string,
+    entityTarget: string | any
+    reference: number | string | any
+    sucessUR: string | any
+    failURL?: string | any
+  },
 };
 

@@ -8,17 +8,26 @@ import { Button } from 'react-native-paper';
 import { palette } from '../../../theme/colors';
 import FocusAwareStatusBar from '../../../components/atoms/FocusAwareStatusBar';
 
-
-interface QrData  {
-  cardId:number,
-  entityName: string,
-}
-
 interface ScanToPayProps
   extends StackScreenProps<HomeParamList, "ScanToPay"> {}
 
   const width = Dimensions.get("window").width;
 const height = Dimensions.get("window").height;
+
+
+
+interface QrData  {
+  amount: number | string
+  codeCurrency: string
+  cardNumberTarget: number | string,
+  entityTarget: string
+  reference: number | string
+  sucessUR: string
+  failURL: string
+}
+interface ArgQr {
+  data: QrData 
+}
 
 export default function ScanToPay({navigation, route}:ScanToPayProps) {
   const [hasPermission, setHasPermission] = useState<null | boolean>(null);
@@ -32,10 +41,19 @@ export default function ScanToPay({navigation, route}:ScanToPayProps) {
     })();
   }, []);
 
-  const handleBarCodeScanned = ({  data }:QrData | any) => {
+  const handleBarCodeScanned = ({  data:card }:ArgQr | any) => {
     setScanned(true);
-    navigation.navigate('PayQrScreen')
- 
+   const newData = JSON.parse(card);
+   
+   navigation.navigate('FormToPayScreen',{
+    amount: newData.amount,
+    codeCurrency: newData.codeCurrency,
+    cardNumberTarget: newData. cardNumberTarget,
+    entityTarget: newData.entityTarget,
+    reference: newData.reference,
+    sucessUR: newData.sucessUR,
+    failURL: newData.failURL 
+   });
   };
 
   const renderCamera = () => {

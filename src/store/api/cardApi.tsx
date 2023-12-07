@@ -5,6 +5,7 @@ import {
  
   DataOfCard,
   DataOfOperations,
+  EditMinAmount,
   EditPinArg,
   Operations,
   PostCardArgs,
@@ -69,7 +70,29 @@ export const cardsApi = apiPay.injectEndpoints({
             }
             return { error: editPin.error };
           } catch (error) {
-              crashlytics().log("Something failed while requesting the cards");
+              crashlytics().log("Something failed while editing security pin");
+             crashlytics().recordError(error as any);
+            
+            return { error: error };
+          }
+        },
+        invalidatesTags: (result) => (result ? ["Card"] : []),
+      }),
+      editMinAmount: build.mutation<boolean, EditMinAmount>({
+        async queryFn(arg, { dispatch }, extraOptions, baseQuery) {
+          try {
+            const editAmount = await baseQuery({
+              url: "/card/minAmount",
+              method: "PATCH",
+              data: arg,
+            });
+
+            if (editAmount.data) {
+              return { data: true };
+            }
+            return { error: editAmount.error };
+          } catch (error) {
+              crashlytics().log("Something failed while edit min amount");
              crashlytics().recordError(error as any);
             
             return { error: error };
@@ -110,5 +133,6 @@ export const {
    useGetOperationsQuery,
   useRequestMutation,
    useTransferMutation ,
-  useEditPinMutation
+  useEditPinMutation,
+  useEditMinAmountMutation,
   } = cardsApi;

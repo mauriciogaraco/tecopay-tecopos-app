@@ -1,6 +1,6 @@
 //import { BarCodeScanner } from "expo-barcode-scanner";
 
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { Dimensions, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTransferMutation } from "../../store/api/cardApi";
 import { useForm } from "react-hook-form";
 import Toast from "react-native-toast-message";
@@ -16,6 +16,9 @@ import { validateAmount } from "../../utils/validation";
 
 interface FormToTranferScreenProps
   extends StackScreenProps<HomeParamList, "FormToTransferScreen"> {}
+
+  const width = Dimensions.get("window").width;
+  const height = Dimensions.get("window").height;
 
 export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps) {
 
@@ -74,8 +77,8 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
         showsVerticalScrollIndicator={false}
       >
         <View style={stylesRegister.viewContainer}>
-          <View style={stylesRegister.formContainer}>
-            <View style={{ marginHorizontal: "auto" }}>
+          <View style={styles.card}>
+            <View style={{ marginHorizontal: "auto", justifyContent:'center',alignItems:'center' }}>
              
                 <View
                   style={{
@@ -181,7 +184,22 @@ const styles = StyleSheet.create({
       // flex: 1,
       // backgroundColor: "#20a17c",
     },
-  
+    card: {
+      backgroundColor: '#fff',
+      borderRadius: 10,
+      padding: 20,
+      width:width *0.8,
+      marginHorizontal:'auto',
+      shadowColor: '#000',
+      marginTop:'10%',
+      shadowOffset: {
+        width: 0,
+        height: 2,
+      },
+      shadowOpacity: 0.25,
+      shadowRadius: 3.84,
+      elevation: 5,
+    },
     textLogIn: {
       // marginTop: 15,
       fontWeight: "bold",
@@ -190,14 +208,8 @@ const styles = StyleSheet.create({
       fontFamily:'Poppins-Medium'
     },
   
-    formContainer: {
-      // flex: 1,
-      paddingVertical: 20,
-      alignItems: "center",
-      justifyContent: "center",
-    },
     input: {
-      width: 280,
+      width: width * 0.7,
       height: 35,
       backgroundColor: palette.white,
       borderColor: palette.icons,
@@ -207,7 +219,7 @@ const styles = StyleSheet.create({
       marginVertical: 5,
     },
     newInput :{
-      width: 280,
+      width: width * 0.7,
       height: 35,
       backgroundColor: palette.white,
       borderColor: palette.white,
@@ -219,7 +231,7 @@ const styles = StyleSheet.create({
   
   
     btnLogIn: {
-       marginTop: '60%', // usa los flex style para posicionar los elementos
+       marginTop: '45%', // usa los flex style para posicionar los elementos
       
     
       width: 240,

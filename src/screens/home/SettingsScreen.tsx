@@ -15,8 +15,8 @@ import SettingSvg from '../../../assets/12291283_Wavy_Tech-31_Single-12.svg'
 import moment from 'moment';
 import 'moment/locale/es'; // Importa el idioma español para moment
 import { stylesRegister } from "./RequestCardScreen";
-import { useEditPinMutation } from "../../store/api/cardApi";
-import { EditPinArg } from "../../store/intefaces";
+import { useEditMinAmountMutation, useEditPinMutation } from "../../store/api/cardApi";
+import { EditMinAmount, EditPinArg } from "../../store/intefaces";
 import { validateAmount } from "../../utils/validation";
 
 
@@ -37,6 +37,8 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
 
   const [editPin, { isSuccess }] = useEditPinMutation();
 
+  const [editMinAmount] = useEditMinAmountMutation();
+
  const {entityName,expiratedAt,code} = route.params
   
   const [showPassword, setShowPassword] = useState(false);
@@ -44,21 +46,6 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
   const [viewPin, setviewPin] = useState<boolean>(false);
   const [viewAmount, setviewAmount] = useState<boolean>(false);
 
-
-  const onSetAmount = () => {
-    reset({
-      amount: "",
-      password: "",
-    });
-    console.log("se guardo con exito");
-    Toast.show({
-      type: "success",
-      text1: "success",
-      text2: "Mensaje de Éxito",
-      position: "top",
-      topOffset: 9,
-    });
-  };
 
   const {
     handleSubmit,
@@ -68,11 +55,11 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
     formState: { isSubmitting, isValid, isDirty },
   } = useForm({
     defaultValues: {
-      amount: "",
-      password: "",
+      securityPin: "",
       address: `${code}`,
       newSecurityPin: "",
-      confirmPin: ""
+      confirmPin: "",
+      newMinAmount: ""
     },
   });
   const formatDate = (date: any) => {
@@ -102,9 +89,9 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
             Toast.show({
               type: "success",
               text1: "Èxito",
-              text2: ` Solicitud Enviada`,
+              text2: ` Pin cambiado`,
             });
-    
+            navigation.pop();
           })
           .catch((res: any) => {
             Toast.show({
@@ -117,15 +104,44 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
 
    
   };
+  const onSetMinAmount = async (data: EditMinAmount) => {
+      const editMinAmountData = {
+        address: code,
+        securityPin : data.securityPin,
+        newMinAmount: data.newMinAmount,
+         
+        };
+        await editMinAmount(editMinAmountData)
+          .unwrap()
+          .then((res) => {
+            Toast.show({
+              type: "success",
+              text1: "Èxito",
+              text2: ` Se cambió el monto mínimo`,
+            });
+            navigation.pop();
+          })
+          .catch((res: any) => {
+            
+            Toast.show({
+              type: "error",
+              text1: "Error",
+              text2: `${res.data}`,
+            });
+          });
+  
 
-  if (isSuccess) {
+   
+  };
+
+ /* if (isSuccess) {
     Toast.show({
       type: "success",
       text1: "Éxito",
       text2: ` Solicitud enviada`,
     });
    navigation.pop();
-  }
+  }*/
      
   return (
     <View>
@@ -150,103 +166,7 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
   </View>*/}
  
       <View style={{ justifyContent:'flex-end', marginTop:'10%', marginHorizontal:40 }}>
-       {/* <View style={{alignItems:'center'}}>
-         <Button
-            style={{width:'140%',height:'auto', paddingVertical:5 }}
-            mode="contained"
-            buttonColor={'#ffffff'}
-            rippleColor={palette.datesFilter}
-            onPress={()=> !viewAmount? setviewAmount(true): setviewAmount(false)}
-            textColor={'#4a4949'}
-            labelStyle={{
-              fontSize: 16,
-              fontFamily:'Poppins-Medium'
-            }}
-         
-          > <Fontisto name="player-settings" size={16} color="#636161"/>{' '} 
-        Configurar monto mínimo {'  '} <Fontisto name={viewAmount?'angle-down':'angle-right'}  size={18} color="#636161" />
-          </Button> 
-          
-          {viewAmount ? <>
-          <View>
-          <Text style={{ fontSize: 16, fontWeight: "500", marginLeft: 10 }}>
-            Importe mínimo
-          </Text>
-          <TextInputController
-            controller={{
-              name: "amount",
-              rules: {
-                required: {
-                  value: true,
-                  message: "campo obligatorio",
-                },
-              },
-              control: control as any,
-            }}
-            style={styles.inputAmount}
-            placeholder="300 "
-            dense
-            textColor={palette.secondary}
-            autoCapitalize={"none"}
-            keyboardType="numeric"
-            returnKeyType="next"
-            right={<Image source={require("../../../assets/logo.png")} />}
-          />
-          <Text style={{ fontSize: 16, fontWeight: "500", marginLeft: 10 }}>
-            Pin de Seguridad
-          </Text>
-          <TextInputController
-            controller={{
-              name: "password",
-              control: control as any,
-              rules: {
-                required: { value: true, message: "Contraseña requerida" },
-              },
-            }}
-            style={styles.inputAmount}
-            placeholder="****"
-            dense
-            secureTextEntry={showPassword ? false : true}
-            returnKeyType="done"
-            right={
-              <TextInput.Icon
-                icon={() => (
-                  <Ionicons
-                    name={showPassword ? "eye-off-outline" : "eye-outline"}
-                    size={24}
-                    color={palette.icons}
-                  />
-                )}
-                color={(isTextInputFocused) => "#c1c1c1"}
-                onPress={() => setShowPassword(!showPassword)}
-              />
-            }
-          />
-        </View>
-        <View
-          style={{ alignItems: "center", position: "relative", marginVertical:30 }}
-        >
-        <Button
-            style={[styles.btnLogIn]}
-            mode="contained"
-            buttonColor={palette.primary}
-            rippleColor={palette.datesFilter}
-            onPress={handleSubmit(onSetAmount)}
-            textColor={palette.white}
-            loading={isSubmitting}
-            disabled={(isDirty && !isValid) || isSubmitting}
-            labelStyle={{
-              fontSize: 15,
-              fontWeight: "700",
-            }}
-          >
-            Aceptar
-          </Button>
-        </View>
-
-          </>: null}
-          <View style={{backgroundColor:'#636161',width:'100%', height:2,marginBottom:20}}></View>
-          </View> */}
+      
           <View style={{alignItems:'center', marginTop:20}}>
          <Button
             style={{width:'140%',height:'auto', paddingVertical:5}}
@@ -358,7 +278,104 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
         </View>
 
           </>: null}
-          <Lottie
+          <View style={{alignItems:'center', marginTop:'5%'}}>
+         <Button
+            style={{width:'140%',height:'auto', paddingVertical:5 }}
+            mode="contained"
+            buttonColor={'#ffffff'}
+            rippleColor={palette.datesFilter}
+            onPress={()=> !viewAmount? setviewAmount(true): setviewAmount(false)}
+            textColor={'#4a4949'}
+            labelStyle={{
+              fontSize: 16,
+              fontFamily:'Poppins-Medium'
+            }}
+         
+          > <Fontisto name="player-settings" size={16} color="#636161"/>{' '} 
+        Configurar monto mínimo {'  '} <Fontisto name={viewAmount?'angle-down':'angle-right'}  size={18} color="#636161" />
+          </Button> 
+          
+          {viewAmount ? <>
+          <View>
+          <Text style={{ fontSize: 16, fontWeight: "500", marginLeft: 10 }}>
+            Monto mínimo
+          </Text>
+          <TextInputController
+            controller={{
+              name: "newMinAmount",
+              rules: {
+                required: {
+                  value: true,
+                  message: "Nuevo monto requerido",
+                },
+              },
+              control: control as any,
+            }}
+            style={styles.inputAmount}
+            placeholder="50"
+            dense
+            textColor={palette.secondary}
+            autoCapitalize={"none"}
+            keyboardType="numeric"
+            returnKeyType="next"
+            right={<Image source={require("../../../assets/logo.png")} />}
+          />
+          <Text style={{ fontSize: 16, fontWeight: "500", marginLeft: 10 }}>
+            Pin de Seguridad
+          </Text>
+          <TextInputController
+            controller={{
+              name: "securityPin",
+              control: control as any,
+              rules: {
+                required: { value: true, message: "Pin de seguridad requerida" },
+              },
+            }}
+            style={styles.inputAmount}
+            placeholder="****"
+            dense
+            secureTextEntry={showPassword ? false : true}
+            returnKeyType="done"
+            right={
+              <TextInput.Icon
+                icon={() => (
+                  <Ionicons
+                    name={showPassword ? "eye-off-outline" : "eye-outline"}
+                    size={24}
+                    color={palette.icons}
+                  />
+                )}
+                color={(isTextInputFocused) => "#c1c1c1"}
+                onPress={() => setShowPassword(!showPassword)}
+              />
+            }
+          />
+        </View>
+        <View
+          style={{ alignItems: "center", position: "relative", marginVertical:30 }}
+        >
+        <Button
+            style={[styles.btnLogIn]}
+            mode="contained"
+            buttonColor={palette.primary}
+            rippleColor={palette.datesFilter}
+            onPress={handleSubmit(onSetMinAmount)}
+            textColor={palette.white}
+            loading={isSubmitting}
+            disabled={(isDirty && !isValid) || isSubmitting}
+            labelStyle={{
+              fontSize: 15,
+              fontWeight: "700",
+            }}
+          >
+            Aceptar
+          </Button>
+        </View>
+
+          </>: null}
+          
+          </View>   
+       {/*   <Lottie
         source={settingsAnimation}
         autoPlay
         loop
@@ -370,7 +387,7 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
           // backgroundColor: "pink",
         }}
         
-      />
+      /> */}
           </View>
           </ScrollView>
     </View>

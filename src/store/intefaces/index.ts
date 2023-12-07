@@ -18,12 +18,19 @@ export interface EditPinArg {
   newSecurityPin: number | string,
   confirmPin: number | string,
 }
+export interface EditMinAmount {
+  address: string | number,
+  securityPin: number | string,
+  newMinAmount: number | string,
+}
 
 export interface Card {
   address: string;
   minAmountWithoutConfirmation: number;
   expiratedAt: string;
-  color: string;
+  //color: string;
+  barCode: string,
+  holderName: string,
   id: string;
   holderId?: string;
   issueEntity?: string;

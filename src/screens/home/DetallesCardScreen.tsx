@@ -20,11 +20,9 @@ import NfcManager, { NfcEvents } from 'react-native-nfc-manager';
 import { MyOperations } from "../../components/atoms/MyOperations";
 import { HomeParamList } from "../../Navigator/types";
 import { StackScreenProps } from "@react-navigation/stack";
-import { formatDate, formatNumber } from "../../utils/utils";
+import {  formatNumber } from "../../utils/utils";
 import OperationSkeleton from "../../components/atoms/skeletons/OperationSkeleton";
 import { useGetOperationsQuery } from "../../store/api/cardApi";
-import { useAppSelector } from "../../store/hooks";
-import { selectCurrentUser } from "../../store/slices/sessionSlice";
 import { ButtonOperation } from "../../components/atoms/ButtonOperation";
 import { PlaceHolderOpe } from "../../components/atoms/PlaceHolderOpe";
 import { useCallback, useEffect, useState } from "react";
@@ -41,7 +39,7 @@ export const DetallesCardScreen = ({
   navigation,
   route,
 }: DetallesScreenProps) => {
-  const { cardId, accountBalance,entityName, id ,code,  expiratedAt} = route.params;
+  const { cardId, accountBalance,entityName, id ,code,  expiratedAt ,holderName,barCode}  = route.params;
 
     const { data: data, isLoading ,refetch,isFetching} = useGetOperationsQuery(cardId);
 
@@ -64,7 +62,12 @@ export const DetallesCardScreen = ({
     }, [])
 
   const handelPressPay = () => {
-    navigation.navigate("PayScreen");
+    navigation.navigate("PayScreen",{
+      code: code,
+      entityName: entityName,
+      barCode: barCode,
+      holderName: holderName
+    });
   };
   const handelPressTransfer = () => {
     navigation.navigate("TransferScreen",{
@@ -121,13 +124,13 @@ export const DetallesCardScreen = ({
           <View style={styles.OpeContainer}>
            
             
-           { /*  <ButtonOperation
+           <ButtonOperation
                onOperation={handelPressPay}
                textOpe="Pagar"
                ImageOpe={'add'}
                colorButtonOpe={styles.btnOpe}
                iconOpe={styles.iconsOpe}
-              />*/}
+              />
                <ButtonOperation
                onOperation={handelPressTransfer}
                textOpe="Transferir"
