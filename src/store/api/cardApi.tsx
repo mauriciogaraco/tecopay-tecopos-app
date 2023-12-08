@@ -8,6 +8,7 @@ import {
   EditMinAmount,
   EditPinArg,
   Operations,
+  PayQrArgs,
   PostCardArgs,
   TransferArgs,
 } from "../intefaces";
@@ -123,6 +124,28 @@ export const cardsApi = apiPay.injectEndpoints({
         },
         invalidatesTags: (result) => (result ? ["Card"] : []),
       }),
+      payQr: build.mutation<boolean, PayQrArgs>({
+        async queryFn(arg, { dispatch }, extraOptions, baseQuery) {
+          try {
+            const payQrRequest = await baseQuery({
+              url: "/accountopp/payQR",
+              method: "POST",
+              data: arg,
+            });
+
+            if (payQrRequest.data) {
+              return { data: true };
+            }
+            return { error: payQrRequest.error };
+          } catch (error) {
+              crashlytics().log("Something failed in the pay with code QR ");
+             crashlytics().recordError(error as any);
+            
+            return { error: error };
+          }
+        },
+        invalidatesTags: (result) => (result ? ["Card"] : []),
+      }),
     };
   },
   overrideExisting: true,
@@ -135,4 +158,5 @@ export const {
    useTransferMutation ,
   useEditPinMutation,
   useEditMinAmountMutation,
+  usePayQrMutation,
   } = cardsApi;

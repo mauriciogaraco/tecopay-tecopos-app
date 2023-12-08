@@ -72,8 +72,11 @@ export interface TransferArgs {
   source:string | number,
   target:string | number,
   amount:string | number
-
-  
+}
+export interface PayQrArgs {
+  source:string | number,
+  target:string | number,
+  amount:string | number,
 }
 
 export interface InitialDataInterface {

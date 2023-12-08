@@ -30,6 +30,7 @@ let session;
 const [hasNfc, setHasNFC ] = useState<any>(null);
 const [loadingNfc, setloadingNfc] = useState<boolean>(false)
 
+
 useEffect(() => {
   const checkIsSupported = async () => {
     const deviceIsSupported = await NfcManager.isSupported()
@@ -42,13 +43,6 @@ useEffect(() => {
 }, [])
 
 const startSession = async () => {
-
-  const isEnabled = await NfcManager.isEnabled();
-
-   /*  if (!isEnabled) {
-            await HCESession.setNFCEnabled(true);
-            console.log('NFC enabled');
-          }*/
 
   const data = {
     barCode:barCode,
@@ -101,7 +95,7 @@ if( loadingNfc) {
 }
 //startSession();
 
-
+ 
   return (
 
 
@@ -124,12 +118,14 @@ if( loadingNfc) {
     <View style={styles.butonContainer}>
   { (hasNfc) ?  <Button icon='nfc' textColor='white'  
       style={styles.boton} 
-  onPress={startSession}>
+  onPress={startSession }>
        <Text style={styles.textBoton}>Pagar con NFC</Text>
      </Button>:null }
      <Button icon='qrcode'  textColor='white'  
       style={styles.boton} 
-  onPress={()=> navigation.navigate('ScanToPay')}>
+  onPress={()=> navigation.navigate('ScanToPay',{
+    code: code
+  })}>
        <Text style={styles.textBoton}>Escanear QR </Text>
      </Button>
     

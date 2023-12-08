@@ -62,6 +62,28 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
       newMinAmount: ""
     },
   });
+  const showPin = () => {
+    if (!viewPin) {
+      setviewPin(true);
+      setviewAmount(false)
+    }
+
+     else {
+      setviewPin(false)
+
+    } 
+  }
+  const showAmount = () => {
+    if (!viewAmount) {
+      setviewPin(false);
+      setviewAmount(true)
+    }
+
+     else {
+      setviewAmount(false)
+
+    } 
+  }
   const formatDate = (date: any) => {
     moment.locale('es'); // Establece el idioma a español para moment
     return moment(date).format('DD-MMM-YYYY');
@@ -129,9 +151,8 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
               text2: `${res.data}`,
             });
           });
-  
 
-   
+ 
   };
 
  /* if (isSuccess) {
@@ -173,7 +194,7 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
             mode="contained"
             buttonColor={'#ffffff'}
             rippleColor={palette.datesFilter}
-            onPress={()=> !viewPin? setviewPin(true): setviewPin(false)}
+            onPress={showPin}
             textColor={'#4a4949'}
             labelStyle={{
               fontSize: 16,
@@ -187,7 +208,7 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
           {viewPin ? <>
           <View>
           
-          <Text style={{ fontSize: 16, fontWeight: "500", marginLeft: 10 }}>
+          <Text style={{ fontSize: 16,fontFamily:'Poppins-Medium', marginLeft: 10 }}>
             Nuevo pin de seguridad
           </Text>
           <TextInputController
@@ -222,7 +243,7 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
         </View>
         <View>
           
-          <Text style={{ fontSize: 16, fontWeight: "500", marginLeft: 10 }}>
+          <Text style={{ fontSize: 16, marginLeft: 10, fontFamily:'Poppins-Medium' }}>
            Confirmar pin
           </Text>
           <TextInputController
@@ -270,7 +291,7 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
             disabled={(isDirty && !isValid) || isSubmitting}
             labelStyle={{
               fontSize: 15,
-              fontWeight: "700",
+              fontFamily:'Poppins-Medium'
             }}
           >
             Aceptar
@@ -284,7 +305,7 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
             mode="contained"
             buttonColor={'#ffffff'}
             rippleColor={palette.datesFilter}
-            onPress={()=> !viewAmount? setviewAmount(true): setviewAmount(false)}
+            onPress={showAmount}
             textColor={'#4a4949'}
             labelStyle={{
               fontSize: 16,
@@ -297,7 +318,7 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
           
           {viewAmount ? <>
           <View>
-          <Text style={{ fontSize: 16, fontWeight: "500", marginLeft: 10 }}>
+          <Text style={{ fontSize: 16,fontFamily:'Poppins-Medium', marginLeft: 10 }}>
             Monto mínimo
           </Text>
           <TextInputController
@@ -320,7 +341,7 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
             returnKeyType="next"
             right={<Image source={require("../../../assets/logo.png")} />}
           />
-          <Text style={{ fontSize: 16, fontWeight: "500", marginLeft: 10 }}>
+          <Text style={{ fontSize: 16, fontFamily:'Poppins-Medium', marginLeft: 10 }}>
             Pin de Seguridad
           </Text>
           <TextInputController
@@ -365,7 +386,7 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
             disabled={(isDirty && !isValid) || isSubmitting}
             labelStyle={{
               fontSize: 15,
-              fontWeight: "700",
+              fontFamily:'Poppins-Medium'
             }}
           >
             Aceptar

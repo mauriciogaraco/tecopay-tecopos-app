@@ -90,7 +90,7 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
                 >
                 </View>
               </View>
-              <View><Text style={{fontSize:20}}>Cuenta remitente</Text></View>
+              <View><Text style={{fontSize:18, fontFamily:'Poppins-Medium'}}>Cuenta remitente</Text></View>
               <TextInputController
                 controller={{
                   name: "source",
@@ -106,7 +106,7 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
                 returnKeyType="next"
               
               />
-              <View><Text style={{fontSize:20}}>Cuenta a transferir</Text></View>
+              <View><Text style={{fontSize:18, fontFamily:'Poppins-Medium'}}>Cuenta a transferir</Text></View>
                <TextInputController
                 controller={{
                   name: "target",
@@ -122,7 +122,7 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
                 returnKeyType="next"
                
               />
-              <View><Text style={{fontSize:20,marginVertical:20}}>Introducir el monto</Text></View>
+              <View><Text style={{fontSize:20,marginVertical:20,  fontFamily:'Poppins-Medium'}}>Introducir el monto</Text></View>
               <TextInputController
                 controller={{
                   name: "amount",
@@ -163,7 +163,7 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
                 }
                 labelStyle={{
                   fontSize: 15,
-                  fontWeight: "700",
+                  fontFamily:'Poppins-Medium'
                 }}
               >
                 {isSubmitting ? "Confirmando" : "Confirmar"}
@@ -231,7 +231,7 @@ const styles = StyleSheet.create({
   
   
     btnLogIn: {
-       marginTop: '45%', // usa los flex style para posicionar los elementos
+       marginTop: '40%', // usa los flex style para posicionar los elementos
       
     
       width: 240,

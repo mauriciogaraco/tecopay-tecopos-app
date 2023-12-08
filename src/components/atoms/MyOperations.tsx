@@ -44,7 +44,7 @@ export const MyOperations = ({sourceOpe,fetchOpe,amountOpe,
                   
                 </View>
                 <View style={{ marginRight: "auto", marginLeft: 10 }}>
-                  <Text style={{ fontWeight: "700", fontSize: 15 }}>
+                  <Text style={{ fontWeight: "700",  fontFamily: 'Poppins-medium', fontSize: 15 }}>
                     {user}
                   </Text>
                   <View

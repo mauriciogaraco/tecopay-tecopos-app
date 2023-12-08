@@ -87,10 +87,11 @@ export default function ScannerScreen({navigation, route}:ScannerScreenProps) {
                
                 labelStyle={{
                   fontSize: 15,
-                  fontWeight: "700",
+                  
+                  fontFamily:'Poppins-Medium'
                 }}
               >
-                {!scanned ? "Escaneando el Código QR    " : "Código escaneado"}
+                {!scanned ? "Escaneando el código QR    " : "Código escaneado"}
               </Button>
       </View>
       

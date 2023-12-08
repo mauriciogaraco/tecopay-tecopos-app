@@ -87,17 +87,12 @@ const styles = StyleSheet.create({
     },
     textOperaciones: {
       fontWeight: "800",
+      fontFamily: 'Poppins-medium',
       fontSize: 14,
       marginLeft: 5,
       marginTop: 3,
     },
-    iconsOpe: {
-      width: 40,
-      height: 40,
-      justifyContent: "center",
-      alignItems: "center",
-      tintColor:'white'
-    },
+
     btnOpe: {
       borderRadius: 100,
       width: 50,

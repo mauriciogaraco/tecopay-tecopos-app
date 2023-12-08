@@ -13,9 +13,6 @@ import {
 } from "react-native";
 
 import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
-import { NavigationProp, RouteProp } from "@react-navigation/native";
-
-import NfcManager, { NfcEvents } from 'react-native-nfc-manager';
 
 import { MyOperations } from "../../components/atoms/MyOperations";
 import { HomeParamList } from "../../Navigator/types";
@@ -43,23 +40,13 @@ export const DetallesCardScreen = ({
 
     const { data: data, isLoading ,refetch,isFetching} = useGetOperationsQuery(cardId);
 
-    const [hasNfc, setHasNFC ] = useState<any>(null);
 
     const onRefresh = useCallback(() => {
       refetch();
     }, [refetch]);
    
 
-    useEffect(() => {
-      const checkIsSupported = async () => {
-        const deviceIsSupported = await NfcManager.isSupported()
-  
-        setHasNFC(deviceIsSupported);
-
-      }
-  
-      checkIsSupported()
-    }, [])
+ 
 
   const handelPressPay = () => {
     navigation.navigate("PayScreen",{
@@ -286,13 +273,14 @@ const styles = StyleSheet.create({
   },
   textOperaciones: {
     fontWeight: "800",
+    fontFamily: 'Poppins-medium',
     fontSize: 14,
     marginLeft: 5,
     marginTop: 3,
   },
   iconsOpe: {
-    width: 10,
-    height: 10,
+    width: 100,
+    height: 100,
     justifyContent: "center",
     alignItems: "center",
     tintColor:'white'

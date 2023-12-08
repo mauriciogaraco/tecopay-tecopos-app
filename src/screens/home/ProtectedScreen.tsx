@@ -22,7 +22,7 @@ import moment from "moment";
 import { NavBar } from "../../components/atoms/NavBar";
 import { StackScreenProps } from "@react-navigation/stack";
 import { HomeParamList } from "../../Navigator/types";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Card } from "../../store/intefaces";
 import BankCard from "../../components/atoms/BankCard";
 
@@ -40,12 +40,19 @@ export const ProtectedScreen = ({ navigation }: ProtectedScreenProps) => {
 
   const { data: data,  isLoading , refetch, isFetching} = useGetCardQuery();
 
+ const [load, setload] = useState<boolean>(false)
 
   const onRefresh = useCallback(() => {
     refetch();
   }, [refetch]);
 
-
+  useEffect(() => {
+    if(!load){
+      onRefresh();
+      setload(true)
+    }
+  
+  }, [])
  
   if (isLoading) {
     return <DispatchDetailsSkeleton />;

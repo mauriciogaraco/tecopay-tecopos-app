@@ -33,6 +33,7 @@ export default function ScanToPay({navigation, route}:ScanToPayProps) {
   const [hasPermission, setHasPermission] = useState<null | boolean>(null);
   const [scanned, setScanned] = useState(false);
 
+   const {code} = route.params
 
   useEffect(() => {
     (async () => {
@@ -48,11 +49,12 @@ export default function ScanToPay({navigation, route}:ScanToPayProps) {
    navigation.navigate('FormToPayScreen',{
     amount: newData.amount,
     codeCurrency: newData.codeCurrency,
-    cardNumberTarget: newData. cardNumberTarget,
+    cardNumberTarget: newData.cardNumberTarget,
     entityTarget: newData.entityTarget,
     reference: newData.reference,
     sucessUR: newData.sucessUR,
-    failURL: newData.failURL 
+    failURL: newData.failURL,
+    source: code 
    });
   };
 
@@ -98,10 +100,10 @@ export default function ScanToPay({navigation, route}:ScanToPayProps) {
                
                 labelStyle={{
                   fontSize: 15,
-                  fontWeight: "700",
+                  fontFamily:'Poppins-Medium'
                 }}
               >
-                {!scanned ? "Escaneando el Código QR    " : "Código escaneado"}
+                {!scanned ? "Escaneando el código QR    " : "Código escaneado"}
               </Button>
       </View>
       

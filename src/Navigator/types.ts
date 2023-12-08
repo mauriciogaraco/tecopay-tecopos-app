@@ -53,17 +53,11 @@ export type HomeParamList = {
   RequestCardScreen: undefined;
   ScannerScreen: {source:string |number}
   
-  ScanToPay: undefined;
+  ScanToPay: {code: string | number};
 
-  PayQrScreen: {  amount: number |any
-    codeCurrency: string | any
-    cardNumberTarget: number | string,
-    entityTarget: string | any
-    reference: number | string | any
-    sucessUR: string | any
-    failURL?: string | any
-  },
+
   FormToPayScreen: {  amount: number |any
+    source: string | any
     codeCurrency: string | any
     cardNumberTarget: number | string,
     entityTarget: string | any

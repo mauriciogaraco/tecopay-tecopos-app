@@ -1,7 +1,7 @@
 //import { BarCodeScanner } from "expo-barcode-scanner";
 
 import { Dimensions, ScrollView, StyleSheet, Text, View } from "react-native";
-import { useTransferMutation } from "../../store/api/cardApi";
+import { usePayQrMutation, useTransferMutation } from "../../store/api/cardApi";
 import { useForm } from "react-hook-form";
 import Toast from "react-native-toast-message";
 import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
@@ -22,9 +22,9 @@ const height = Dimensions.get("window").height;
 
 export const FormToPayScreen = ({navigation,route}:FormToPayScreenProps) => {
 
-   const {entityTarget, amount, codeCurrency } = route.params
+   const {entityTarget, amount, codeCurrency ,source,cardNumberTarget} = route.params
       
-    const [tranfer, { isSuccess, status }] = useTransferMutation();
+    const [payQr, { isSuccess, status }] = usePayQrMutation();
      
     const {
         handleSubmit,
@@ -40,12 +40,12 @@ export const FormToPayScreen = ({navigation,route}:FormToPayScreenProps) => {
       });
 
       const onTransfer = async (data: any) => {
-        const TransferData = {
-            source: data.source,
-            target: data.target,
-            amount: data.amount
+        const payQrData = {
+            source: source,
+            target: cardNumberTarget,
+            amount: amount
         };
-        await tranfer(TransferData)
+        await payQr(payQrData)
           .unwrap()
           .catch((res: any) => {
             Toast.show({

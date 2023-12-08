@@ -38,9 +38,10 @@ export const DetailsOperations = ({route}:DetailsOperationProps) => {
             <Text style={styles.Text}>Realizado por:    {entity} </Text>
             <View style={{width:'100%', backgroundColor:'#7f7c7c', height:2 , marginVertical:10}}></View>
             <Text style={styles.Text}>Eviado por:    No especificado  </Text>
-            
-            <Text style={styles.Text}>Fecha:</Text>
-            <Text style={styles.Text}>el {moment(dateOpe).format("DD [de] MMM [de] YYYY [a las] HH:mm")}</Text>
+            <View style={{flexDirection:'row'}}>
+            <Text style={styles.TextDate}>Fecha:  </Text>
+            <Text style={styles.TextDate}>el {moment(dateOpe).format("DD [de] MMM [de] YYYY [a las] HH:mm")}</Text>
+            </View>
             <View style={{width:'100%', backgroundColor:'#7f7c7c', height:2}}></View>
       </View>
       <View style={styles.cardBody}>
@@ -57,7 +58,11 @@ export const DetailsOperations = ({route}:DetailsOperationProps) => {
 const styles = StyleSheet.create({
 Text:{
     fontFamily:'Poppins-Medium',
-    fontSize:18
+    fontSize:16
+},
+TextDate:{
+  fontFamily:'Poppins-Medium',
+  fontSize:width * 0.041
 },
 card: {
     backgroundColor: '#fff',
