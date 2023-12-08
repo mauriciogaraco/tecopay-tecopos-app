@@ -107,7 +107,7 @@ if( loadingNfc) {
       />
       
       <View style={{  justifyContent: 'center', alignItems: 'center',marginVertical:'10%' }}>
-        <Text style={{fontSize:24, fontFamily:'Poppins-Medium'}}>Presiona para pagar</Text>
+        <Text style={{fontSize:24, fontFamily:'Poppins-Medium'}}>Forma de pago</Text>
       <Lottie
         source={opeAnimation}
         autoPlay

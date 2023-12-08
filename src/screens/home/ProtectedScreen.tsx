@@ -70,7 +70,7 @@ card.id === User?.id
     }
     }
 
-  let logoEntity = require("../../../assets/images/icon.png");
+  //let logoEntity = require("../../../assets/images/icon.png");
 
   
 

@@ -69,7 +69,7 @@ export interface PostCardArgs {
   priority: "NORMAL" | "EXPRESS";
 }
 export interface TransferArgs {
-  source:string | number,
+  source:string | number | any,
   target:string | number,
   amount:string | number
 }
@@ -77,6 +77,7 @@ export interface PayQrArgs {
   source:string | number,
   target:string | number,
   amount:string | number,
+  description: string | number,
 }
 
 export interface InitialDataInterface {

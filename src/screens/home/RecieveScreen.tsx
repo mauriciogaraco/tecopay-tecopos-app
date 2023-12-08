@@ -80,7 +80,7 @@ export const RecieveScreen = ({ navigation, route }: RecieveScreenProps) => {
         size={210} 
         logo={logo}
         logoSize={50}
-        logoBackgroundColor='#ffffffda'
+        logoBackgroundColor='#fff'
         />
       </View>
       </View>

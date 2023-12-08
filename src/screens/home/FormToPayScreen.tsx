@@ -1,18 +1,23 @@
 //import { BarCodeScanner } from "expo-barcode-scanner";
 
-import { Dimensions, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Dimensions, Modal, ScrollView, StyleSheet, Text, View } from "react-native";
 import { usePayQrMutation, useTransferMutation } from "../../store/api/cardApi";
 import { useForm } from "react-hook-form";
 import Toast from "react-native-toast-message";
 import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
 import { stylesRegister } from "../Auth/LoginScreen";
 import TextInputController from "../../components/atoms/formControls/TextInputController";
-import { Button, TextInput } from "react-native-paper";
+import { Button, Portal, TextInput } from "react-native-paper";
 import { Fontisto } from "@expo/vector-icons";
 import { palette } from "../../theme/colors";
 import { HomeParamList } from "../../Navigator/types";
 import { StackScreenProps } from "@react-navigation/stack";
-import { validateAmount } from "../../utils/validation";
+
+import { useState } from "react";
+
+import opeAnimation from "../../../assets/lotties/Animation - payLoading.json";
+
+import LottieView from 'lottie-react-native';
 
 interface FormToPayScreenProps
   extends StackScreenProps<HomeParamList, "FormToPayScreen"> {}
@@ -22,8 +27,17 @@ const height = Dimensions.get("window").height;
 
 export const FormToPayScreen = ({navigation,route}:FormToPayScreenProps) => {
 
-   const {entityTarget, amount, codeCurrency ,source,cardNumberTarget} = route.params
+  const [loading, setLoading] = useState(false);
+  const [modalVisible, setModalVisible] = useState(false);
+
+  const handleCloseModal = () => {
+    setModalVisible(false);
+    setLoading(false);
+   }
+
+   const {entityTarget, amount, codeCurrency ,source,cardNumberTarget, reference} = route.params
       
+   const description = reference;
     const [payQr, { isSuccess, status }] = usePayQrMutation();
      
     const {
@@ -36,35 +50,52 @@ export const FormToPayScreen = ({navigation,route}:FormToPayScreenProps) => {
             entityTarget:`${entityTarget}`,
             amount:`${amount}`,
             codeCurrency: `${codeCurrency}`
+
         },
       });
 
-      const onTransfer = async (data: any) => {
+      const onPayQr = async (data: any) => {
+
+        setLoading(true);
+        setModalVisible(true);
+
         const payQrData = {
             source: source,
             target: cardNumberTarget,
-            amount: amount
+            amount: amount,
+            description: description
         };
-        await payQr(payQrData)
-          .unwrap()
-          .catch((res: any) => {
-            Toast.show({
-              type: "error",
-              text1: "Error",
-              text2: `${res.data}`,
-            });
-          });
-      };
-      if (isSuccess) {
-        Toast.show({
-          type: "success",
-          text1: "Éxito",
-          text2: ` Transferencia realizada `,
-        });
-        navigation.navigate("ProtectedScreen");
-      }
-      
+        try {
 
+        
+     const payQrResult  =  await payQr(payQrData)
+          .unwrap()
+          if (payQrResult) {
+            // La transferencia fue exitosa
+            handleCloseModal();
+            Toast.show({
+              type: 'success',
+              text1: 'Éxito',
+              text2: 'Pago realizado correctamente',
+            });
+            navigation.navigate('ProtectedScreen');
+          }
+      }
+      catch (error:any) {
+        // Error al realizar el pago
+        handleCloseModal();
+        Toast.show({
+          type: 'error',
+          text1: 'Error',
+          text2: error.data,
+        });
+
+    }
+    finally {
+      setLoading(false);
+    }
+      
+    }
      return (
       <View>
       <FocusAwareStatusBar
@@ -126,13 +157,7 @@ export const FormToPayScreen = ({navigation,route}:FormToPayScreenProps) => {
               <TextInputController
                 controller={{
                   name: "codeCurrency",
-                  rules: {
-                    required: {
-                      value: true,
-                      message: " Monto a transferir requerido",
-                    },
-                    validate : {validateAmount}
-                  },
+                
 
                   control: control as any,
                 }}
@@ -156,7 +181,7 @@ export const FormToPayScreen = ({navigation,route}:FormToPayScreenProps) => {
                 mode="contained"
                 buttonColor={palette.primary}
                 rippleColor={palette.datesFilter}
-                onPress={handleSubmit(onTransfer)}
+                onPress={handleSubmit(onPayQr)}
                 textColor={palette.white}
                 loading={isSubmitting}
                 disabled={
@@ -170,7 +195,20 @@ export const FormToPayScreen = ({navigation,route}:FormToPayScreenProps) => {
                 {isSubmitting ? "Confirmando" : "Confirmar"}
               </Button>
             </View>
-          
+            <Portal>
+           {/*   @ts-ignore*/}
+          <Modal visible={modalVisible} onDismiss={handleCloseModal} contentContainerStyle={{ backgroundColor: 'white', padding: 20 }}>
+            <LottieView
+              source={opeAnimation} // Reemplaza con la ubicación y el nombre del archivo de animación Lottie
+              autoPlay
+              loop={false}
+            />
+            <Text
+             style={{fontFamily:'Poppins-Medium',fontSize:20,marginTop:'20%',
+             textAlign:'center',justifyContent:'center'}}
+            >Realizando el pago...</Text>
+          </Modal>
+        </Portal>
         </View>
       </ScrollView>
     </View>

@@ -1,18 +1,24 @@
 //import { BarCodeScanner } from "expo-barcode-scanner";
 
-import { Dimensions, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Dimensions, Modal, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTransferMutation } from "../../store/api/cardApi";
 import { useForm } from "react-hook-form";
 import Toast from "react-native-toast-message";
 import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
 import { stylesRegister } from "../Auth/LoginScreen";
 import TextInputController from "../../components/atoms/formControls/TextInputController";
-import { Button, TextInput } from "react-native-paper";
-import { Fontisto } from "@expo/vector-icons";
+import { Button, Portal, Provider, TextInput } from "react-native-paper";
+
 import { palette } from "../../theme/colors";
 import { HomeParamList } from "../../Navigator/types";
 import { StackScreenProps } from "@react-navigation/stack";
 import { validateAmount } from "../../utils/validation";
+import React, { useState } from "react";
+
+import Lottie from "lottie-react-native";
+import opeAnimation from "../../../assets/lotties/Animation - loadTransfer.json";
+
+import LottieView from 'lottie-react-native';
 
 interface FormToTranferScreenProps
   extends StackScreenProps<HomeParamList, "FormToTransferScreen"> {}
@@ -23,9 +29,15 @@ interface FormToTranferScreenProps
 export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps) {
 
    const {source , target} = route.params
+
+   const [loading, setLoading] = useState(false);
+   const [modalVisible, setModalVisible] = useState(false);
       
-    const [tranfer, { isSuccess, status }] = useTransferMutation();
-     
+   const handleCloseModal = () => {
+    setModalVisible(false);
+    setLoading(false);
+   }
+      
     const {
         handleSubmit,
         control,
@@ -39,33 +51,49 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
         },
       });
 
+      const [tranfer, { isSuccess, status }] = useTransferMutation();
+
       const onTransfer = async (data: any) => {
+        setLoading(true);
+        setModalVisible(true);
+
         const TransferData = {
-            source: data.source,
+            source: source,
             target: data.target,
             amount: data.amount
         };
-        await tranfer(TransferData)
+    try{
+     const transferResult = await tranfer(TransferData)
           .unwrap()
-          .catch((res: any) => {
+          if (transferResult) {
+            // La transferencia fue exitosa
+            handleCloseModal();
             Toast.show({
-              type: "error",
-              text1: "Error",
-              text2: `${res.data}`,
+              type: 'success',
+              text1: 'Éxito',
+              text2: 'Transferencia realizada',
             });
+            navigation.navigate('ProtectedScreen');
+          }
+        }
+        catch (error:any) {
+          // Error al realizar la transferencia
+          handleCloseModal();
+          Toast.show({
+            type: 'error',
+            text1: 'Error',
+            text2: error.data,
           });
-      };
-      if (isSuccess) {
-        Toast.show({
-          type: "success",
-          text1: "Éxito",
-          text2: ` Transferencia realizada `,
-        });
-        navigation.navigate("ProtectedScreen");
+ 
       }
+      finally {
+        setLoading(false);
+      }
+    }
       
-
+      
      return (
+      <Provider>
       <View>
       <FocusAwareStatusBar
         barStyle={"dark-content"}
@@ -84,28 +112,13 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
                   style={{
                     flexDirection: "row",
                     justifyContent: "space-evenly",
-                    // marginBottom: 150,
+                
                     padding: 4,
                   }}
                 >
                 </View>
               </View>
-              <View><Text style={{fontSize:18, fontFamily:'Poppins-Medium'}}>Cuenta remitente</Text></View>
-              <TextInputController
-                controller={{
-                  name: "source",
-                 
-                  control: control as any,
-                }}
-                style={styles.newInput}
-                placeholder="cuenta remitente"
-                dense
-                disabled
-                textColor= '#000'
-                autoCapitalize={"none"}
-                returnKeyType="next"
-              
-              />
+           
               <View><Text style={{fontSize:18, fontFamily:'Poppins-Medium'}}>Cuenta a transferir</Text></View>
                <TextInputController
                 controller={{
@@ -169,10 +182,24 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
                 {isSubmitting ? "Confirmando" : "Confirmar"}
               </Button>
             </View>
-          
+            <Portal>
+                                {/*@ts-ignore*/}
+          <Modal visible={modalVisible} onDismiss={handleCloseModal} contentContainerStyle={{ backgroundColor: 'white', padding: 20 }}>
+            <LottieView
+              source={opeAnimation} // Reemplaza con la ubicación y el nombre del archivo de animación Lottie
+              autoPlay
+              loop={true}
+              
+            />
+            <Text 
+            style={{fontFamily:'Poppins-Medium',fontSize:20,marginTop:'20%',
+             textAlign:'center',justifyContent:'center'}}>Realizando transferencia...</Text>
+          </Modal>
+        </Portal>
         </View>
       </ScrollView>
     </View>
+    </Provider>
      )
 }
 

@@ -30,7 +30,7 @@ export const DetailsOperations = ({route}:DetailsOperationProps) => {
 
    <View style={styles.card}>
       <View style={styles.cardHeader}>
-        {typeOpe === 'CREDIT' ?   
+        {typeOpe === 'DEBIT' ?   
         <Text style={styles.tipoOperacion}><Fontisto name='arrow-return-right' color={'#CC0000'} size={24}
         /> Envío</Text>:<Text style={styles.tipoOperacion}>
             <Fontisto name='arrow-return-left' color={'#00CC66'} size={24}/>  Recibo</Text>}

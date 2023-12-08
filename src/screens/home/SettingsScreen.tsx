@@ -396,19 +396,21 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
           </>: null}
           
           </View>   
-       {/*   <Lottie
-        source={settingsAnimation}
-        autoPlay
-        loop
-        // progress={1}
-        style={{
-          width: 350,
-          height: 350,
-          zIndex: 1000,
-          // backgroundColor: "pink",
-        }}
+         {/* <View  style={{justifyContent:'center',alignItems:'center',marginTop:'40%'}}>
+             <Lottie
+              source={settingsAnimation}
+              autoPlay
+              loop
+               // progress={1}
+              style={{
+              width: 250,
+              height: 250,
+              zIndex: 1000,
+             // backgroundColor: "pink",
+             }}
         
-      /> */}
+            /> 
+            </View> */}
           </View>
           </ScrollView>
     </View>

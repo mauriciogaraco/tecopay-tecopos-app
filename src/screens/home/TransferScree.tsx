@@ -43,7 +43,7 @@ export const TransferScreen = ({navigation, route}:TransferScreenProps) => {
               
        style={styles.btnLogIn} 
        onPress={()=> navigation.navigate('ScannerScreen',{source:code})}>
-        <Text style={{color:'white', textAlign:'center',fontSize:16 }}> 
+        <Text style={{color:'white', textAlign:'center',fontSize:16, fontFamily:'Poppins-Medium' }}> 
                     
                       <Fontisto name="qrcode" size={16} color="#ffffff" />{'  '}Toca para escanear</Text>
       </Pressable>

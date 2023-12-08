@@ -123,14 +123,14 @@ export const DetallesCardScreen = ({
                textOpe="Transferir"
                ImageOpe={'arrow'}
                colorButtonOpe={styles.btnTransf}
-               iconOpe={styles.arrowLeft}
+               iconOpe={styles.arrowLeftBoton}
               />
                <ButtonOperation
                onOperation={handelPressReceive}
                textOpe="Recibir"
                ImageOpe={'arrow'}
                colorButtonOpe={styles.btnRecibir}
-               iconOpe={styles.arrowRight}
+               iconOpe={styles.arrowRightBoton}
               />
               <ButtonOperation
                onOperation={handelPressSettings}
@@ -152,11 +152,11 @@ export const DetallesCardScreen = ({
          
             user={item.description}
             fetchOpe={item.createdAt}
-            amountColor={(item.operation === 'DEBIT')? styles.textMore : styles.textLess}
+            amountColor={(item.operation === 'CREDIT')? styles.textMore : styles.textLess}
             sourceOpe= 'arrow'
-            buttonOpe={(item.operation === 'DEBIT')? styles.earnHistorial: styles.paymentHistorial}
-            arrowOpe={(item.operation === 'DEBIT')? styles.arrowRight : styles.arrowLeft}
-            signOpe={(item.operation === 'DEBIT')? '':'-'}
+            buttonOpe={(item.operation === 'CREDIT')? styles.earnHistorial: styles.paymentHistorial}
+            arrowOpe={(item.operation === 'CREDIT')? styles.arrowRight : styles.arrowLeft}
+            signOpe={(item.operation === 'CREDIT')? '':'-'}
             onPressDetail={()=> navigation.navigate('DetailsOperations',{
               dateOpe: item.createdAt,
               amountOpe:item.amount,
@@ -217,16 +217,31 @@ const styles = StyleSheet.create({
   
   },
   arrowLeft: {
-    width: 26,
-    height: 26,
+    width: '75%',
+    height: '75%',
+    justifyContent: "center",
+    alignItems: "center",
+    transform: [{ rotate: "-40deg" }],
+    
+  },
+  arrowLeftBoton: {
+    width: '70%',
+    height: '70%',
     justifyContent: "center",
     alignItems: "center",
     transform: [{ rotate: "-40deg" }],
     
   },
   arrowRight: {
-    width: 26,
-    height: 26,
+    width: '75%',
+    height: '75%',
+    justifyContent: "center",
+    alignItems: "center",
+    transform: [{ rotate: "130deg" }],
+  },
+  arrowRightBoton: {
+    width: '70%',
+    height: '70%',
     justifyContent: "center",
     alignItems: "center",
     transform: [{ rotate: "130deg" }],
@@ -286,6 +301,7 @@ const styles = StyleSheet.create({
     tintColor:'white'
     
   },
+  
   btnOpe: {
     borderRadius: 100,
     width: 50,
@@ -325,8 +341,8 @@ const styles = StyleSheet.create({
     height: height * 0.70,
     marginTop:30,
 
-    borderBottomWidth: 2,
-    borderColor: "#969696",
+   // borderBottomWidth: 2,
+   // borderColor: "#969696",
     justifyContent: "center",
     marginHorizontal: 4,
   },
