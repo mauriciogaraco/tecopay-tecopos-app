@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import {View , Text, SafeAreaView, TouchableOpacity, StyleSheet, ToastAndroid, Dimensions} from 'react-native'
-import { Button } from 'react-native-paper'
+import { Button, Modal, Portal } from 'react-native-paper'
 import FocusAwareStatusBar from '../../components/atoms/FocusAwareStatusBar'
 import { HCESession, NFCTagType4NDEFContentType, NFCTagType4 } from 'react-native-hce';
 
@@ -17,6 +17,10 @@ import Lottie from "lottie-react-native";
 import opeAnimation from "../../../assets/lotties/Animation - payment.json";
 import loadAnimation from "../../../assets/lotties/Animation - payLoading.json";
 
+
+
+import LottieView from 'lottie-react-native';
+
 const width = Dimensions.get("window").width;
 const height = Dimensions.get("window").height;
 
@@ -28,7 +32,16 @@ export const PayScreen = ( {navigation, route}:PayScreenProps) => {
 
 let session;
 const [hasNfc, setHasNFC ] = useState<any>(null);
-const [loadingNfc, setloadingNfc] = useState<boolean>(false)
+
+
+const [loading, setLoading] = useState(false);
+const [modalVisible, setModalVisible] = useState(false);
+   
+      
+const handleCloseModal = () => {
+  setModalVisible(false);
+  setLoading(false);
+ }
 
 
 useEffect(() => {
@@ -58,19 +71,23 @@ const startSession = async () => {
     writable: false
   });
  try {
-       setloadingNfc(true);
+
+        setLoading(true);
+       setModalVisible(true);
        session = await HCESession.getInstance();
        session.setApplication(tag);
        await session.setEnabled(true);
-        setloadingNfc(false);
+       
         Toast.show({
               type: "success",
               text1: "Éxito",
               text2: `Pago realizado correctamente`,
             });
+         handleCloseModal();
            navigation.pop();   
  }
   catch(error){
+   handleCloseModal();
      Toast.show({
               type: "error",
               text1: "Error",
@@ -80,7 +97,7 @@ const startSession = async () => {
 
 }
  
-if( loadingNfc) {
+/*if( loadingNfc) {
   return (
     <View style={{  justifyContent: 'center', alignItems: 'center',marginVertical:'40%' }}>
     <Text style={{fontSize:24, fontFamily:'Poppins-Medium'}}>Realizando el pago</Text>
@@ -92,7 +109,7 @@ if( loadingNfc) {
   />
 </View>
   )
-}
+}*/
 //startSession();
 
  
@@ -128,15 +145,22 @@ if( loadingNfc) {
   })}>
        <Text style={styles.textBoton}>Escanear QR </Text>
      </Button>
-    
+     <Portal>
+                                
+          <Modal visible={modalVisible} onDismiss={handleCloseModal} contentContainerStyle={{ backgroundColor: 'white', padding: 20 }}>
+            <LottieView
+              source={loadAnimation} 
+              autoPlay
+              loop={true}
+              
+            />
+            <Text 
+            style={{fontFamily:'Poppins-Medium',fontSize:20,marginTop:'20%',
+             textAlign:'center',justifyContent:'center'}}>Realizando el pago...</Text>
+          </Modal>
+        </Portal>
 
-   {/*  <Button  textColor='white'  
-      style={{backgroundColor:'#023E88', marginHorizontal:20, height:'30%', marginVertical:40,}} 
-  onPress={()=> navigation.navigate('ScanToPay')}>
-       <Text
-        style={{color:'white', textAlign:'center',justifyContent:'center', 
-        fontFamily:'Poppins-Medium'}}><Fontisto name='qrcode'/> Pagar</Text>
-  </Button>*/}
+
     </View>
   </View>
   )
