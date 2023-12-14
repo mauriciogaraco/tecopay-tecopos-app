@@ -86,8 +86,8 @@ const styles = StyleSheet.create({
       marginLeft: 5,
     },
     textOperaciones: {
-      fontWeight: "800",
-      fontFamily: 'Poppins-medium',
+    
+      fontFamily: 'Poppins-Medium',
       fontSize: 14,
       marginLeft: 5,
       marginTop: 3,

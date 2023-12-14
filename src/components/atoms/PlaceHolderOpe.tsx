@@ -11,19 +11,19 @@ const height = Dimensions.get("window").height;
 export const PlaceHolderOpe = () => {
   return (
           
-    <View style={{marginTop:'5%'}}>
-    <Text style={{justifyContent:'center',textAlign:'center', marginTop:40, fontSize:18,fontWeight:'600',fontFamily:'Poppins-Medium'}}>No hay operaciones para mostrar</Text>
-  
-    
+    <View >
+
    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
       <Lottie
         source={opeAnimation}
         autoPlay
         loop
-        style={{ width: 450, height: 450 }}
+        style={{ width: 350, height: 350 }}
       />
     </View>
-    
+    <Text style={{justifyContent:'center',textAlign:'center', 
+     fontSize:18,fontFamily:'Poppins-Medium',marginBottom:100}}
+     >No hay operaciones para mostrar</Text>
     </View> 
   )
 }

@@ -57,10 +57,8 @@ export const ProtectedScreen = ({ navigation }: ProtectedScreenProps) => {
   if (isLoading) {
     return <DispatchDetailsSkeleton />;
   }
-  /*
-const userCard =data?.items.filter((card)=>
-card.id === User?.id
-);*/
+ 
+ 
   const renderHeader = () => {
     if(data?.items.length === 0 || !data?.items) {
       return null
@@ -70,7 +68,7 @@ card.id === User?.id
     }
     }
 
-  //let logoEntity = require("../../../assets/images/icon.png");
+
 
   
 
@@ -142,7 +140,10 @@ card.id === User?.id
           refreshControl={
             <RefreshControl refreshing={isFetching} onRefresh={onRefresh} />
           }
+          showsHorizontalScrollIndicator={false}
+          showsVerticalScrollIndicator={false}
         />
+        
         
         {/*
        

@@ -46,8 +46,6 @@ export const DetallesCardScreen = ({
     }, [refetch]);
    
 
- 
-
   const handelPressPay = () => {
     navigation.navigate("PayScreen",{
       code: code,
@@ -150,7 +148,7 @@ export const DetallesCardScreen = ({
             <MyOperations
             amountOpe={item.amount}
          
-            user={item.description}
+            user={item.description === 'Account charge'?'Envío exitoso':'Recibo exitoso'}
             fetchOpe={item.createdAt}
             amountColor={(item.operation === 'CREDIT')? styles.textMore : styles.textLess}
             sourceOpe= 'arrow'
@@ -265,30 +263,25 @@ const styles = StyleSheet.create({
     width: 25,
     height: 25,
     marginRight: 10,
-    marginTop: 2,
+    marginBottom: 6,
     marginLeft: 5,
   },
   textMonto: {
     color: "#2d2d2d",
-    fontWeight: "700",
-    fontSize: 25,
-    fontFamily:'Poppins-Light'
+  
+    fontSize: 22,
+    fontFamily:'Poppins-Medium'
   },
   textPts: {
     color: "#2d2d2d",
-    fontWeight: "700",
+    marginBottom: 6,
     fontSize: 22,
-    fontFamily:'Poppins-Light'
+    fontFamily:'Poppins-Medium'
   },
-  ultimasOPeraciones: {
-   // fontWeight: "700",
-    fontSize: 16,
-    marginLeft: 5,
-    fontFamily:'Poppins-Bold'
-  },
+
   textOperaciones: {
-    fontWeight: "800",
-    fontFamily: 'Poppins-medium',
+    
+    fontFamily: 'Poppins-Medium',
     fontSize: 14,
     marginLeft: 5,
     marginTop: 3,
@@ -340,9 +333,6 @@ const styles = StyleSheet.create({
     width: "96%",
     height: height * 0.70,
     marginTop:30,
-
-   // borderBottomWidth: 2,
-   // borderColor: "#969696",
     justifyContent: "center",
     marginHorizontal: 4,
   },

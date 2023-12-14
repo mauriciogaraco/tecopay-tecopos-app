@@ -35,7 +35,7 @@ export const AppNavigator = () => {
   return (
     <AppStack.Navigator
       initialRouteName="HomeNavigator"
-      screenOptions={{ headerShown: false }}
+      screenOptions={{ headerShown: false}}
     >
       <AppStack.Screen name="HomeNavigator" component={HomeNavigator} />
       <AppStack.Screen name="ProfileNavigator" component={ProfileNavigator} />

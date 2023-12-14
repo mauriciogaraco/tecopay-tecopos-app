@@ -23,7 +23,7 @@ export default function AppBar(props: AppBarProps) {
 
   return (
     // <Provider>
-    <Appbar.Header style={{ backgroundColor: "#FFFFFF" }}>
+    <Appbar.Header style={{ backgroundColor: "#ffffff" }}>
       {back && (
         <Appbar.Action
           animated={false}

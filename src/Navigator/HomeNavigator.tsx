@@ -22,7 +22,8 @@ export const HomeNavigator = () => {
     <HomeStack.Navigator
       screenOptions={{
         headerShown: true,
-        cardStyle: { backgroundColor: "#FFFFFF" },
+        headerTitleStyle:{fontFamily:'Poppins-Medium'},
+        cardStyle: { backgroundColor: "#ffffff" },
         header: ({ navigation, route, options, back }) => {
           return (
             <AppBar

@@ -10,7 +10,7 @@ export const ProfileNavigator = () => {
     <Stack.Navigator
       screenOptions={{
         headerShown: true,
-        cardStyle: { backgroundColor: "white" },
+        cardStyle: { backgroundColor: "white", },
         header: ({ navigation, route, options, back }) => {
           return (
             <AppBar
@@ -26,6 +26,7 @@ export const ProfileNavigator = () => {
         name="PerfilScreen"
         component={PerfilScreen}
         options={{ title: "Perfil", headerShown: true }}
+       
       />
     </Stack.Navigator>
   );

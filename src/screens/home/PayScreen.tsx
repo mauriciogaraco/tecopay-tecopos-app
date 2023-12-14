@@ -151,7 +151,7 @@ const startSession = async () => {
             <LottieView
               source={loadAnimation} 
               autoPlay
-              loop={true}
+              loop={false}
               
             />
             <Text 

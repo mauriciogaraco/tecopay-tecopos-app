@@ -9,7 +9,8 @@ export default function DispatchDetailsSkeleton() {
   return (
     <View style={[globals.container, { padding: 10 }]}>
       <View style={styles.itemContainer}>
-        <View style={[styles.row, { justifyContent: "space-between" }]}>
+        <View style={[styles.row, { justifyContent: "flex-start", marginVertical:15 }]}>
+          <View>
           <Skeleton
             height={50}
             width={50}
@@ -17,41 +18,53 @@ export default function DispatchDetailsSkeleton() {
             colorMode="light"
             colors={skeletonsColors}
           />
+          
+          </View>
+          <View style={{justifyContent:'space-evenly' , marginLeft:10}}>
+           <Skeleton
+            height={12}
+            width={90}
+            radius={"round"}
+            colorMode="light"
+            colors={skeletonsColors}
+          />
+          <Skeleton
+          height={15}
+          width={120}
+          radius={"round"}
+          colorMode="light"
+          colors={skeletonsColors}
+        />
+          </View>
           <View style={{ width: 10 }} />
-          <Skeleton
+        {/*  <Skeleton
             height={50}
             width={50}
             radius={"round"}
             colorMode="light"
             colors={skeletonsColors}
-          />
+          /> */}
         </View>
 
         <Divider />
-
-        <View style={styles.row}>
+        <View style={{height:60}}></View>
+        <View style={{  paddingHorizontal: 10,marginBottom:40}}>
+        
           <Skeleton
             height={20}
-            width={250}
+            width={200}
             colorMode="light"
             colors={skeletonsColors}
           />
         </View>
-        
-        <Divider />
-       
-
-        
-        
-        <Divider />
-
+         <View style={{marginTop:20}}></View>
         {Array.from({ length: 3}).map((_, index) => {
           return (
-            <View style={{flexDirection:'column',marginVertical:10}} key={index}>
+            <View style={{flexDirection:'column',marginVertical:10, justifyContent:'center', alignItems:'center'}} key={index}>
            
               <Skeleton
                 height={150}
-                width={'100%'}
+                width={'90%'}
                 colorMode="light"
                 colors={skeletonsColors}
               />

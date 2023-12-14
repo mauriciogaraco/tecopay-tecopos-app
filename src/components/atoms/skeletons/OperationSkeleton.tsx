@@ -11,55 +11,22 @@ export default function OperationSkeleton() {
     <View style={[globals.container, { padding: 10 }]}>
       
       <View style={styles.itemContainer}>
+        
             <View style={{marginTop:50}}>
             <Skeleton
-              height={25}
-              width={'55%'}
+              height={18}
+              width={'40%'}
              
               colorMode="light"
               colors={skeletonsColors}
             />
             </View>
-            <View style={[styles.row, { justifyContent: "space-between",marginTop:50 }]}>
-            <Skeleton
-              height={50}
-              width={50}
-              radius={"round"}
-              colorMode="light"
-              colors={skeletonsColors}
-            />
-              <Skeleton
-              height={50}
-              width={50}
-              radius={"round"}
-              colorMode="light"
-              colors={skeletonsColors}
-            />
-              <Skeleton
-              height={50}
-              width={50}
-              radius={"round"}
-              colorMode="light"
-              colors={skeletonsColors}
-            />
-               <Skeleton
-              height={50}
-              width={50}
-              radius={"round"}
-              colorMode="light"
-              colors={skeletonsColors}
-            />
-            </View>
-        
-        <View style={{height:100, width: "95%",}}>
-
-        </View>
-        <Divider/>
-     <View style={{marginBottom:30}}></View>
-      {Array.from({ length: 3}).map((_, index) => {
+            <View style={[styles.row, { justifyContent: "space-between",marginTop:20 }]}>
+            {Array.from({ length: 4}).map((_, index) => {
           return (
             <View key={index}>
             <View style={[styles.column, { justifyContent: "space-between" }]} >
+              <View style={{flexDirection:'column'}}>
             <Skeleton
               height={40}
               width={40}
@@ -67,6 +34,68 @@ export default function OperationSkeleton() {
               colorMode="light"
               colors={skeletonsColors}
             />
+             <View style={{marginTop:20, marginHorizontal:-2}}> 
+             <Skeleton
+              height={12}
+              width={50}
+        
+              colorMode="light"
+              colors={skeletonsColors}
+            />
+            </View>
+            </View>
+          </View>
+         
+          </View>
+          
+          );
+        })}
+          
+            </View>
+        
+        <View style={{marginTop:25, marginHorizontal:10}}>
+        <Skeleton
+              height={15}
+              width={130}
+        
+              colorMode="light"
+              colors={skeletonsColors}
+            />
+        </View>
+      
+      
+     <View style={{marginBottom:20}}></View>
+      {Array.from({ length: 6}).map((_, index) => {
+          return (
+            <View key={index}>
+            <View style={[styles.column, { justifyContent: "space-between" }]} >
+            <View style={{ flexDirection:'row',}}>
+            <Skeleton
+              height={40}
+              width={40}
+              radius={"round"}
+              colorMode="light"
+              colors={skeletonsColors}
+            />
+            <View style={{flexDirection:'column' ,marginVertical:4,marginLeft:6,justifyContent:'space-between'}}>
+             <Skeleton
+              height={12}
+              width={100}
+              radius={"round"}
+              colorMode="light"
+              colors={skeletonsColors}
+            />
+            <View style={{marginLeft:10}}>
+             <Skeleton
+              height={12}
+              width={70}
+              radius={"round"}
+              colorMode="light"
+              colors={skeletonsColors}
+            />
+            </View>
+            </View>
+            </View>
              <View style={{marginTop:20}}> 
              <Skeleton
               height={16}
@@ -82,24 +111,9 @@ export default function OperationSkeleton() {
           
           );
         })}
-        
-      </View>
-      <View
-        style={{
-          // width: "100%",
-          flex: 1,
-          flexShrink: 1,
-          // backgroundColor: "aliceblue",
-          // marginVertical: 10,
-          marginBottom: 5,
-          // paddingHorizontal: 10,
-          alignSelf: "center",
-          alignItems: "center",
-          justifyContent: "flex-end",
-        }}
-      >
        
       </View>
+    
     </View>
   );
 }

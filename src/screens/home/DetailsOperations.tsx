@@ -49,7 +49,8 @@ export const DetailsOperations = ({route}:DetailsOperationProps) => {
         <Text style={styles.Text}>Tipo de operación:    {typeOpe === 'DEBIT'? 'Débito' : 'Crédito'} </Text>
  
         <Text style={styles.Text}>Monto :       {amountOpe} </Text>
-        <Text style={styles.Text}>Descripción :   {descriptionOpe} </Text>
+        <Text style={styles.Text}>Descripción:    {descriptionOpe}</Text>
+        
       </View>
     </View>
     </View>

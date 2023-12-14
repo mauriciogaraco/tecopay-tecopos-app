@@ -10,7 +10,7 @@ import SvgBtn from '../../../assets/right-arrow.svg'
 
 type MyOpeProps = {
   fetchOpe:string,
-  user:string | number,
+  user:string | number | any,
   sourceOpe?: any ,
   numberOpe?:string | number,
   amountOpe:number,
@@ -44,8 +44,8 @@ export const MyOperations = ({sourceOpe,fetchOpe,amountOpe,
                   
                 </View>
                 <View style={{ marginRight: "auto", marginLeft: 10 }}>
-                  <Text style={{ fontWeight: "700",  fontFamily: 'Poppins-medium', fontSize: 15 }}>
-                    {user}
+                  <Text style={{   fontFamily: 'Poppins-Medium', fontSize: 14 }}>
+                    {`${user.substring(0, 20)} ${user.lenght > 20 ? '...':''}`}
                   </Text>
                   <View
                     style={{

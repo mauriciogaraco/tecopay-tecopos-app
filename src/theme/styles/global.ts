@@ -18,7 +18,7 @@ export const globals = StyleSheet.create({
   },
   headerTitle: {
     fontSize: 20,
-    fontWeight: "700",
+    fontFamily:'Poppins-Medium',
     color: "black",
     // textTransform: "capitalize",
   },
