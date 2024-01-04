@@ -122,6 +122,7 @@ export default function AppEntry() {
         onReset={loadHandler}
         onError={logError}
       >
+        
         <MainNavigator />
         <CustomToast />
       </ErrorBoundary>

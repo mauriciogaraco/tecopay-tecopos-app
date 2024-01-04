@@ -13,6 +13,8 @@ import { stylesRegister } from "../../screens/Auth/LoginScreen";
 import { StackScreenProps } from "@react-navigation/stack";
 //import { mask } from "react-native-mask-text";
 
+import LinearGradient from 'react-native-linear-gradient';
+
 const width = Dimensions.get("window").width;
 const height = Dimensions.get("window").height;
 
@@ -48,7 +50,9 @@ export const MyCard = ({
   //const maskedCardNumber = mask(address, "9999 9999 9999")
 
   return (
-    <View style={stylesCard.container}>
+
+       <View style={stylesCard.card}>
+      <View style={stylesCard.container}>
       
         <Pressable
           style={{
@@ -56,13 +60,15 @@ export const MyCard = ({
             width: width * 0.9,
             height: 180,
             borderRadius: 15,
-            marginBottom: 20,
+            marginBottom: '6%',
           }}
           onPress={onPress}
         >
           <View style={stylesCard.logos}>
             <Text style={stylesCard.textTarjeta}>Ptos</Text>
+            <View style={{borderColor:'#c1c1c1',borderWidth:1.5, borderRadius:100, top:'auto'}}>
             <Image source={logo} style={stylesCard.imagenLogo} />
+            </View>
           </View>
           <View style={stylesCard.montoContainer}>
             <Text style={stylesCard.textMonto}>
@@ -79,19 +85,46 @@ export const MyCard = ({
             </View>
             <View>
               <Text
-                style={{ color: "white", fontWeight: "bold", fontSize: 14 }}
+                style={{  fontWeight: "bold", fontSize: 14 }}
               >
                 {vence}
               </Text>
             </View>
           </View>
         </Pressable>
-      
-    </View>
+        
+      </View>
+      </View>
   );
 };
 
 export const stylesCard = StyleSheet.create({
+  card: {
+    width: width *0.9,
+    marginBottom:10,
+    height: 200,
+    alignItems:'center',
+    marginHorizontal: width*0.05,
+    marginTop:20,
+    borderRadius: 10,
+    backgroundColor: '#fff',
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5,
+    flexDirection: 'row',
+    overflow: 'hidden',
+  },
+  container: {
+    width: '100%',
+    alignItems: 'center',
+    marginTop: '3%',
+  
+  },
 
   btnTargeta1: {
     backgroundColor: "blue",
@@ -114,35 +147,31 @@ export const stylesCard = StyleSheet.create({
     borderRadius: 15,
     marginBottom: 20,
   },
-  container: {
-    width: '100%',
-    alignItems: 'center',
-    marginTop: 10,
-  },
+
   imagenLogo: {
     borderRadius: 100,
-    width: 45,
-    height: 45,
-    top: 8,
+    width: width * 0.12,
+    height: height * 0.06,
+  
   },
   logos: {
     justifyContent: "space-between",
     flexDirection: "row",
     alignItems: "center",
-    marginHorizontal: 10,
+    marginHorizontal: '4%',
   },
   textTarjeta: {
     fontSize: 16,
     fontWeight: "bold",
-    color: "white",
+  
   },
   montoContainer: {
     alignItems: "flex-start",
-    marginLeft: 25,
-    top: 20,
+    marginLeft: '8%',
+    top: '10%',
   },
   textMonto: {
-    color: "white",
+    
     fontWeight: "900",
     fontSize: 30,
   },
@@ -150,19 +179,19 @@ export const stylesCard = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "flex-end",
-    marginHorizontal: 10,
+    marginHorizontal: '4%',
   },
   fechaContainer: {
-    marginTop: 28,
-    marginLeft: 20,
+    marginTop: '10%',
+    marginLeft: '4%',
   },
   detallesText: {
-    color: "white",
+
     fontWeight: "bold",
     fontSize: 20,
   },
   nombreEmpresa: {
-    color: "white",
+ 
     fontWeight: "bold",
     fontSize: 14,
   },

@@ -1,17 +1,17 @@
 import React, { useState } from "react";
-import { View, Text, StyleSheet, Image, Pressable, Dimensions, ScrollView } from "react-native";
+import { View, Text, StyleSheet, Image, Pressable, Dimensions, ScrollView,Animated } from "react-native";
 import { Button, TextInput } from "react-native-paper";
 import { palette } from "../../theme/colors";
 import TextInputController from "../../components/atoms/formControls/TextInputController";
 import { useForm } from "react-hook-form";
 import { Fontisto, Ionicons } from "@expo/vector-icons";
-import { loginStyles } from "../../theme/loginTheme";
+
 import Toast from "react-native-toast-message";
 import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
 import { StackScreenProps } from "@react-navigation/stack";
 import { HomeParamList } from "../../Navigator/types";
 
-import SettingSvg from '../../../assets/12291283_Wavy_Tech-31_Single-12.svg'
+
 import moment from 'moment';
 import 'moment/locale/es'; // Importa el idioma español para moment
 import { stylesRegister } from "./RequestCardScreen";
@@ -154,15 +154,6 @@ export const SettingsScreen = ({route,navigation}:SettingssScreenProps) => {
 
  
   };
-
- /* if (isSuccess) {
-    Toast.show({
-      type: "success",
-      text1: "Éxito",
-      text2: ` Solicitud enviada`,
-    });
-   navigation.pop();
-  }*/
      
   return (
     <View>

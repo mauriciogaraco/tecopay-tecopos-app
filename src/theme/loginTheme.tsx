@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import { palette } from './colors';
 
  export const loginStyles = StyleSheet.create({
 inputField : {
@@ -30,14 +31,15 @@ btnText:{
     fontSize:16
 },
 btnRegisterText:{
-    color:'#023E88',
-    fontSize:16,
+    color:palette.primary,
+    fontSize:15,
+    fontFamily:'Poppins-Medium',
     marginHorizontal:10,
     marginVertical:10
 },
 newUserContainer:{
     alignItems:'center',
-    marginTop:20,
+    marginTop:30,
     flexDirection:'row'
 },
 

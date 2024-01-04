@@ -4,7 +4,7 @@ import { useAppSelector } from '../../store/hooks';
 import { selectCurrentUser } from '../../store/slices/sessionSlice';
 
 
-
+import SvgNotif from '../../../assets/notification.svg'
 
 
 type NavBarProps = {
@@ -20,13 +20,22 @@ export const NavBar = ({onProfile, onNotifications}:NavBarProps) => {
  
   return (
     <>
-     <Pressable style={styles.btnPerfil} onPress={onProfile}>
+    <View style={{flexDirection:'row',justifyContent:'space-between', marginLeft:20, marginTop:10}}>
+
+        <View>
+          <Pressable onPress={onNotifications} style={styles.btnNotif}>
+         
+               <SvgNotif width={30} height={30} fill={'#ffffff'}/> 
+          </Pressable>
+        </View>
+          
+             <Pressable style={styles.btnPerfil} onPress={onProfile}>
           
           {!user?.avatar ? (
             <Text
               style={{
                 fontWeight: "bold",
-                fontSize: 34,
+                fontSize: 24,
                 color: "#fff",
                 textAlign: "center",
                 justifyContent: "center",
@@ -38,27 +47,21 @@ export const NavBar = ({onProfile, onNotifications}:NavBarProps) => {
             user.avatar 
           )}
         </Pressable>
+
         <View style={styles.nombreContaine}>
-          <Text style={styles.bienvenido}>¡Bienvenido!</Text>
+      { /*   <Text style={styles.bienvenido}>¡Bienvenido!</Text>
 
           <Text style={styles.userName}>
             {" "}
             {user?.displayName || user?.username}{" "}
-          </Text>
+          </Text>*/}
         </View>
         <View>
         
 
    
         </View>
-       {/* <View>
-          <Pressable onPress={onNotifications} style={styles.btnNotif}>
-            <Image
-              source={require("../../../assets/icons8-bell-100.png")}
-              style={{ width: 20, height: 20 }}
-            />
-          </Pressable>
-        </View>*/}
+      </View>
     </>
   )
 }
@@ -71,32 +74,31 @@ const styles = StyleSheet.create({
       justifyContent: "space-between",
     },
     btnNotif: {
-      backgroundColor: "#023E88",
+      backgroundColor: "#03045E",
       padding: 10,
       borderRadius: 100,
       width: 40,
       alignItems: "center",
       justifyContent: "center",
       height: 40,
-      shadowColor: "#023E88",
-      shadowOpacity: 0.25,
-      shadowRadius: 16.0,
-      elevation: 24,
-      shadowOffset: { width: 12, height: 12 },
+  
     },
     btnPerfil: {
       padding: 2,
       borderRadius: 100,
-      width: 50,
+      width: 40,
       alignItems: "center",
       justifyContent: "center",
       backgroundColor: "#023E88",
-      height: 50,
-      shadowColor: "#000",
-      shadowOpacity: 0.25,
-      shadowRadius: 16.0,
-      elevation: 24,
-      shadowOffset: { width: 12, height: 12 },
+      height: 40,
+      borderColor:'white',
+      borderWidth:2,
+      marginLeft:10
+    //  shadowColor: "#000",
+    //  shadowOpacity: 0.25,
+    //  shadowRadius: 16.0,
+    //  elevation: 24,
+    //  shadowOffset: { width: 12, height: 12 },
     },
     perfil: {
       width: 50,

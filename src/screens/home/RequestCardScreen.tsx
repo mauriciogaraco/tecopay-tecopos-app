@@ -5,6 +5,7 @@ import {
   StyleSheet,
   TouchableOpacity,
   ScrollView,
+  Image
 } from "react-native";
 import { Button, TextInput } from "react-native-paper";
 import { palette } from "../../theme/colors";
@@ -19,6 +20,10 @@ import { useRequestMutation } from "../../store/api/cardApi";
 import Toast from "react-native-toast-message";
 import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
 import { NavigationProp } from "@react-navigation/native";
+import { NavBar } from "../../components/atoms/NavBar";
+import { stylesHome } from "./ProtectedScreen";
+
+import PickerController from "../../components/atoms/formControls/PickerController";
 
 const width = Layout.window.width;
 
@@ -81,15 +86,58 @@ export const RequestCardScreen = ({ navigation }: RequestScreenProps) => {
     <View>
       <FocusAwareStatusBar
         barStyle={"dark-content"}
-        backgroundColor="#ffffff"
+        backgroundColor={palette.primary}
         translucent={false}
       />
       <ScrollView
         style={stylesRegister.scrollViewContainer}
         showsVerticalScrollIndicator={false}
       >
+        <View style={stylesHome.containerStyle}>
+          <View style={stylesHome.sliderContainerStyle}>
+            <View style={{flexDirection:'row',marginLeft:-70, marginBottom:50}}>
+               <Image
+                  source={require("../../../assets/logo-w-copia.png")}
+                  resizeMode="contain"
+                   resizeMethod="resize"
+                   style={stylesHome.logo}
+                />
+                <Text style={{fontSize:30, color:'#fff', marginTop:24, fontFamily:'Poppins-Medium'}}>Tecopay</Text>
+               <View style={stylesHome.container}>
+               <NavBar
+          onProfile={() => {
+            // navigation.dispatch(
+            //   CommonActions.navigate({
+            //     name: "ProfileNavigator",
+            //   })
+            // );
+            //@ts-ignore
+            navigation.navigate("ProfileNavigator", {
+              screen: "PerfilScreen",
+            });
+          }}
+          //@ts-ignore
+          onNotifications={() => navigation.navigate("NotificationScreen")}
+        />
+      </View>
+            </View>
+          </View>
+        </View>
         <View style={stylesRegister.viewContainer}>
+        <View style={{flexDirection:'row'}}>
+          <Button 
+          rippleColor={'#ffffffa8'}
+          onPress= {()=> navigation.navigate("MyCardsScreen")}>
+        
+          <Fontisto name="angle-left" size={16} color="#636161"/>{'      '} 
+        
+          </Button>
+          <Text style={{color:'#000', fontSize:18, fontFamily:'Poppins-Medium', marginTop:4}}>Solicitar tarjeta</Text>
+           
+        </View>
           <View style={stylesRegister.formContainer}>
+            
+         
             <View style={{ marginHorizontal: "auto" }}>
               <View
                 style={{
@@ -104,10 +152,19 @@ export const RequestCardScreen = ({ navigation }: RequestScreenProps) => {
                   style={{
                     flexDirection: "row",
                     justifyContent: "space-evenly",
-
-                    padding: 4,
+                    backgroundColor:'#f3f4f6',
+                    height:42,
+                    borderRadius:40,
+                
                   }}
                 >
+                    <RadioButtonController
+                    controller={{
+                      name: "priority",
+                      control: control as any,
+                    }}
+                    data={{ key: "EXPRESS", label: "Express" }}
+                  />
                   <RadioButtonController
                     controller={{
                       name: "priority",
@@ -116,16 +173,12 @@ export const RequestCardScreen = ({ navigation }: RequestScreenProps) => {
                     }}
                     data={{ key: "NORMAL", label: "Normal" }}
                   />
-
-                  <RadioButtonController
-                    controller={{
-                      name: "priority",
-                      control: control as any,
-                    }}
-                    data={{ key: "EXPRESS", label: "Express" }}
-                  />
+                
                 </View>
               </View>
+             <View style={{borderWidth:1,borderColor:'#c1c1c1', width:320, marginHorizontal:-20, marginTop:3, marginBottom:15 }}>
+              </View>  
+           
               <TextInputController
                 controller={{
                   name: "holderName",
@@ -143,7 +196,7 @@ export const RequestCardScreen = ({ navigation }: RequestScreenProps) => {
                 textColor={palette.secondary}
                 autoCapitalize={"none"}
                 returnKeyType="next"
-                right={
+                left={
                   <TextInput.Icon
                     icon={() => (
                       <Fontisto name="person" size={22} color="#c1c1c1" />
@@ -152,8 +205,17 @@ export const RequestCardScreen = ({ navigation }: RequestScreenProps) => {
                   />
                 }
               />
+               <PickerController
+              controller={{   control: control as any, name: "accountTagId" }}
+              label="Selecciona negocio"
+              data={[]}
+            /> 
+              
+           
+
               <TextInputController
                 controller={{
+                  
                   name: "observations",
                   rules: {
                     required: {
@@ -171,8 +233,8 @@ export const RequestCardScreen = ({ navigation }: RequestScreenProps) => {
                 autoCapitalize={"none"}
                 multiline={true}
                 returnKeyType="next"
-                outlineStyle={{ borderRadius: 20 }}
-              />
+                outlineStyle={{ borderRadius: 20 }}   
+              /> 
             </View>
             <View>
               <Button
@@ -187,8 +249,11 @@ export const RequestCardScreen = ({ navigation }: RequestScreenProps) => {
                   (isDirty && !isValid) || isSubmitting /*|| isLoading*/
                 }
                 labelStyle={{
-                  fontSize: 15,
-                  fontWeight: "700",
+                  fontSize: 18,
+                  fontFamily:'Poppins-Medium',
+                  justifyContent:'center',
+                  alignItems:'center',
+                  marginBottom:2
                 }}
               >
                 {isSubmitting ? "Confirmando   " : "Confirmar"}
@@ -218,7 +283,7 @@ const styles = StyleSheet.create({
   },
   input: {
     width: 280,
-    height: 35,
+    height: 40,
     backgroundColor: palette.white,
     borderColor: palette.icons,
     // borderRadius: 100,
@@ -228,7 +293,7 @@ const styles = StyleSheet.create({
   },
   inputObservations: {
     width: 280,
-    height: 200,
+    height: 100,
     backgroundColor: palette.white,
     borderColor: palette.icons,
     // paddingLeft: 20,
@@ -237,23 +302,19 @@ const styles = StyleSheet.create({
   },
 
   btnLogIn: {
-    marginTop: "70%", // usa los flex style para posicionar los elementos
-    width: width * 0.7,
-
-    // height: 50,
+    marginTop: "5%", // usa los flex style para posicionar los elementos
+    width: 280,
+    height: 48,
+    borderRadius:100,
+    alignItems:'center',
+    justifyContent:'center'
   },
 });
 export const stylesRegister = StyleSheet.create({
   scrollViewContainer: {
     backgroundColor: "#fff",
   },
-  containerStyle: {
-    alignSelf: "center",
-    width: width,
-    overflow: "hidden",
-    height: width / 1,
-    marginBottom: 30,
-  },
+
 
   viewContainer: {
     marginRight: 40,

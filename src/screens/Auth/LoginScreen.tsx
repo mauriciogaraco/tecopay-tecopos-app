@@ -82,7 +82,7 @@ export const LoginScreen = ({ navigation }: Props) => {
     >
       <FocusAwareStatusBar
         barStyle={"dark-content"}
-        backgroundColor="#023E88"
+        backgroundColor= {palette.primary}
         translucent={false}
       />
       <ScrollView
@@ -101,7 +101,9 @@ export const LoginScreen = ({ navigation }: Props) => {
         </View>
 
         <View style={stylesRegister.viewContainer}>
+        <Text style={{fontFamily:'Poppins-Medium',fontSize:30 ,textAlign:'center'}}>Iniciar sesión</Text>
           <View style={stylesRegister.formContainer}>
+            
             <View style={{ marginHorizontal: "auto" }}>
               <TextInputController
                 controller={{
@@ -123,7 +125,7 @@ export const LoginScreen = ({ navigation }: Props) => {
                 keyboardType="email-address"
                 returnKeyType="next"
                 onSubmitEditing={() => setFocus("password")}
-                right={
+                left={
                   <TextInput.Icon
                     icon={() => (
                       <Fontisto name="email" size={22} color="#c1c1c1" />
@@ -140,10 +142,11 @@ export const LoginScreen = ({ navigation }: Props) => {
                     required: { value: true, message: "Contraseña requerida" },
                   },
                 }}
-                style={styles.input}
+                style={styles.inputPassword}
                 placeholder="Contrase&ntilde;a"
                 dense
                 secureTextEntry={showPassword ? false : true}
+                
                 returnKeyType="done"
                 onSubmitEditing={() => handleSubmit(onSubmit)()}
                 right={
@@ -159,10 +162,33 @@ export const LoginScreen = ({ navigation }: Props) => {
                     onPress={() => setShowPassword(!showPassword)}
                   />
                 }
+                left={
+                  <TextInput.Icon
+                    icon={() => (
+                      <Ionicons
+                        name={"lock-closed-outline"}
+                        size={20}
+                        color={palette.icons}
+                      />
+                    )}
+                    color={(isTextInputFocused) => "#c1c1c1"}
+                    onPress={() => setShowPassword(!showPassword)}
+                  />
+                }
               />
+             
             </View>
+            <TouchableOpacity
+                activeOpacity={0.8}
+                onPress={() => navigation.replace("CodePasswordScreen")}
+              >
+                <Text style={{
+                  marginLeft:width * 0.32,color:'#03045E',fontFamily:'Poppins-Medium', fontSize:14
+                  }}>¿Olvidó su contraseña?</Text>
+              </TouchableOpacity>
+            
             <Button
-              style={[styles.btnLogIn]}
+              style={[stylesRegister.btnLogIn]}
               mode="contained"
               buttonColor={palette.primary}
               rippleColor={palette.datesFilter}
@@ -170,22 +196,18 @@ export const LoginScreen = ({ navigation }: Props) => {
               textColor={palette.white}
               loading={isSubmitting}
               disabled={(isDirty && !isValid) || isSubmitting || isLoading}
-              labelStyle={{
-                fontSize: 15,
-                fontWeight: "700",
-              }}
+              labelStyle={stylesRegister.textLogIn}
             >
-              {isSubmitting ? "Iniciando sesión" : "Iniciar Sesión"}
+              {isSubmitting ? "Iniciando sesión" : "Acceder"}
             </Button>
             <View style={loginStyles.newUserContainer}>
-              <Text style={{ fontSize: 16 }}>¿No tienes cuenta?</Text>
+              <Text style={{ fontSize: 15, fontFamily:'Poppins-Medium' }}>¿No tienes cuenta?</Text>
               <TouchableOpacity
                 activeOpacity={0.8}
                 onPress={() => navigation.replace("RegisterScreen")}
               >
                 <Text style={loginStyles.btnRegisterText}>
-                  {" "}
-                  Regístrate aquí
+                  {""}Regístrate aquí
                 </Text>
               </TouchableOpacity>
             </View>
@@ -205,7 +227,7 @@ export const stylesRegister = StyleSheet.create({
     alignSelf: "center",
     width: width,
     overflow: "hidden",
-    height: width / 1,
+    height: width * 0.6,
     marginBottom: 30,
   },
   sliderContainerStyle: {
@@ -222,10 +244,10 @@ export const stylesRegister = StyleSheet.create({
     // alignItems: "center",
   },
   logo: {
-    width: width - 100,
-    height: 400,
-    // marginTop: 350,
-    // marginLeft: 235,
+    width: '30%',
+    height: '30%',
+     marginTop: 350,
+     
     alignSelf: "center",
     // backgroundColor: "pink",
   },
@@ -233,17 +255,12 @@ export const stylesRegister = StyleSheet.create({
   viewContainer: {
     marginRight: 40,
     marginLeft: 40,
-    marginTop: 20,
+    
     // flex: 1,
     // backgroundColor: "#20a17c",
   },
 
-  textLogIn: {
-    marginTop: 15,
-    fontWeight: "bold",
-    fontSize: 20,
-    alignSelf: "center",
-  },
+  
 
   formContainer: {
     // flex: 1,
@@ -253,11 +270,22 @@ export const stylesRegister = StyleSheet.create({
     // backgroundColor: "#3425ad",
   },
 
+ 
   btnLogIn: {
     marginTop: 20,
-    width: 240,
-    // height: 50,
+    width: 300,
+     height: 55,
+     borderRadius:100,
+     alignItems:'center',
+     justifyContent:'center'
   },
+  textLogIn: {
+    marginBottom:2,
+     fontSize: 18,
+     alignSelf: "center",
+     justifyContent:'center',
+     fontFamily:'Poppins-Medium'
+   },
 });
 const styles = StyleSheet.create({
   viewContainer: {
@@ -268,12 +296,7 @@ const styles = StyleSheet.create({
     // backgroundColor: "#20a17c",
   },
 
-  textLogIn: {
-    marginTop: 15,
-    fontWeight: "bold",
-    fontSize: 22,
-    alignSelf: "center",
-  },
+ 
 
   formContainer: {
     // flex: 1,
@@ -282,19 +305,20 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   input: {
-    width: 280,
-    height: 35,
+    width: 300,
+    height: 40,
     backgroundColor: palette.white,
-    borderColor: palette.icons,
-    borderRadius: 100,
-
     paddingLeft: 20,
     paddingVertical: 5,
     marginVertical: 10,
   },
-  btnLogIn: {
-    marginTop: 20,
-    width: 240,
-    // height: 50,
+  inputPassword: {
+    width: 300,
+    height: 40,
+    backgroundColor: palette.white,
+    paddingLeft: 20,
+    paddingVertical: 5,
+    marginTop: 10,
   },
+ 
 });

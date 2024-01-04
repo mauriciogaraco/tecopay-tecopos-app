@@ -2,8 +2,7 @@ import { StyleSheet, Text, View, FlatList } from "react-native";
 import React from "react";
 
 import { Controller, ControllerProps } from "react-hook-form";
-import { HelperText } from "react-native-paper";
-import { palette } from "../../../theme/colors";
+
 import { FilterBarButtons } from "../FilterBarButtons";
 
 type ControlProps = Omit<ControllerProps, "render">;
@@ -33,6 +32,7 @@ export default function RadioButtonController(
               isSelected={value === data.key}
               onPress={() => onChange(data.key)}
               label={data?.label}
+              
             />
           </>
         )}

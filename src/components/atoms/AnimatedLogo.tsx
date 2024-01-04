@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
     backgroundColor: palette.secondary,
   },
   circle: {
-    backgroundColor: palette.logo,
+    backgroundColor: palette.primary,
     borderRadius: 100,
   },
   animatedOpacity: {

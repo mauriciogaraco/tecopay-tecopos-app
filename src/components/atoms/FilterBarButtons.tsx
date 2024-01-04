@@ -14,7 +14,7 @@ export function FilterBarButtons(props: FilterBarButtonProps) {
   return (
     <TouchableOpacity style={styles.container} onPress={onPress}>
       <View
-        style={[isSelected ? styles.selected : { padding: 5, flexShrink: 1 }]}
+        style={[isSelected ? styles.selected : styles.NotSelected]}
       >
         <Text style={[styles.text, isSelected ? styles.selectedItem : {}]}>
           {label}
@@ -25,26 +25,36 @@ export function FilterBarButtons(props: FilterBarButtonProps) {
 }
 
 const styles = StyleSheet.create({
-  container: { minHeight: 30 },
+  container: { minHeight: 42, minWidth:'20%' },
   selected: {
     backgroundColor: palette.primary,
-    paddingVertical: 5,
+    
+    width: "90%",
+    borderRadius: 50,
+    paddingHorizontal: 10,
+     justifyContent: "center",
+    flexDirection: "row",
+    alignItems: "center",
+    flexGrow: 1,
+  },
+  NotSelected: {
+    
     width: "100%",
     borderRadius: 50,
     paddingHorizontal: 10,
-    // justifyContent: "center",
+     justifyContent: "center",
     flexDirection: "row",
     alignItems: "center",
     flexGrow: 1,
   },
   selectedItem: {
     color: palette.white,
-    fontWeight: "700",
+    fontFamily:'Poppins-Medium'
   },
   text: {
-    fontSize: 15,
+    fontSize: 14,
     color: palette.darkGray,
-    fontWeight: "400",
+    fontFamily:'Poppins-Medium',
     // width: "auto",
     flexShrink: 1,
   },

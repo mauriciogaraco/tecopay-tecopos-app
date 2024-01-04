@@ -87,6 +87,32 @@ export const DetallesCardScreen = ({
       return  <Text style={styles.textOperaciones}>Mis Operaciones</Text> 
     }
     }
+
+    const renderItem = ( item:any) => {
+      return(
+        <MyOperations
+        amountOpe={item.amount}
+     
+        user={ item.description === 'Account charge'?'Envío exitoso':'Recibo exitoso'}
+        fetchOpe={item.createdAt}
+        amountColor={(item.operation === 'CREDIT')? styles.textMore : styles.textLess}
+        sourceOpe= 'arrow'
+        buttonOpe={(item.operation === 'CREDIT')? styles.earnHistorial: styles.paymentHistorial}
+        arrowOpe={(item.operation === 'CREDIT')? styles.arrowRight : styles.arrowLeft}
+        signOpe={(item.operation === 'CREDIT')? '':'-'}
+        onPressDetail={()=> navigation.navigate('DetailsOperations',{
+          dateOpe: item.createdAt,
+          amountOpe:item.amount,
+          accountOpe:item.accountAddress,
+          descriptionOpe:item.description,
+          idOpe: item.id,
+          typeOpe: item.operation,
+          blocked: item.blocked,
+          entity:entityName
+        })}
+      />
+      )
+    }
  
   
 
@@ -148,7 +174,7 @@ export const DetallesCardScreen = ({
             <MyOperations
             amountOpe={item.amount}
          
-            user={item.description === 'Account charge'?'Envío exitoso':'Recibo exitoso'}
+            user={ item.description === 'Account charge'?'Envío exitoso':'Recibo exitoso'}
             fetchOpe={item.createdAt}
             amountColor={(item.operation === 'CREDIT')? styles.textMore : styles.textLess}
             sourceOpe= 'arrow'
@@ -179,17 +205,6 @@ export const DetallesCardScreen = ({
           showsVerticalScrollIndicator={false}
         />
         </View>
-            
-       
-           {/* <MyOperations
-              amountOpe={-2333}
-              numberOpe="256"
-              user="mauricio"
-              fetchOpe="11/12/23"
-              amountColor="red"
-              sourceOpe={require("../../../assets/icons8-arrow-64.png")}
-              arrowOpe={styles.arrowLeft}
-            />*/}
 
           </View>
         

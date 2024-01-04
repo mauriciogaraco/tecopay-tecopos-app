@@ -2,6 +2,7 @@ import { createStackNavigator } from "@react-navigation/stack";
 import { PerfilScreen } from "../screens/profile/PerfilScreen";
 import { ProfileParamList } from "./types";
 import AppBar from "../components/containers/AppBar";
+import { SetProfileScreen } from "../screens/profile/SetProfileScreen";
 
 const Stack = createStackNavigator<ProfileParamList>();
 
@@ -9,7 +10,7 @@ export const ProfileNavigator = () => {
   return (
     <Stack.Navigator
       screenOptions={{
-        headerShown: true,
+        headerShown: false,
         cardStyle: { backgroundColor: "white", },
         header: ({ navigation, route, options, back }) => {
           return (
@@ -25,7 +26,13 @@ export const ProfileNavigator = () => {
       <Stack.Screen
         name="PerfilScreen"
         component={PerfilScreen}
-        options={{ title: "Perfil", headerShown: true }}
+        options={{ title: "Perfil" }}
+       
+      />
+       <Stack.Screen
+        name="SetProfileScreen"
+        component={SetProfileScreen}
+        options={{ title: "Perfil" }}
        
       />
     </Stack.Navigator>

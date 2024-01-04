@@ -1,6 +1,6 @@
 //import { BarCodeScanner } from "expo-barcode-scanner";
 
-import { Dimensions, Modal, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Dimensions, Modal, ScrollView, StyleSheet, Text, View , Image} from "react-native";
 import { useTransferMutation } from "../../store/api/cardApi";
 import { useForm } from "react-hook-form";
 import Toast from "react-native-toast-message";
@@ -104,6 +104,16 @@ export function FormToTransferScreen({navigation,route}:FormToTranferScreenProps
         style={stylesRegister.scrollViewContainer}
         showsVerticalScrollIndicator={false}
       >
+       <View style={stylesRegister.containerStyle}>
+          <View style={stylesRegister.sliderContainerStyle}>
+            <Image
+              source={require("../../../assets/logo-w.png")}
+              resizeMode="contain"
+              resizeMethod="resize"
+              style={stylesRegister.logo}
+            />
+          </View>
+        </View>
         <View style={stylesRegister.viewContainer}>
           <View style={styles.card}>
             <View style={{ marginHorizontal: "auto", justifyContent:'center',alignItems:'center' }}>

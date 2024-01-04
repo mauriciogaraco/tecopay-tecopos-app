@@ -1,7 +1,7 @@
-import { NavigationProp } from "@react-navigation/native";
+
 import { StackScreenProps } from "@react-navigation/stack";
 import React from "react";
-import { View, Text, Image, Pressable, StyleSheet } from "react-native";
+import { View, Text,  StyleSheet } from "react-native";
 import QRCode from "react-native-qrcode-svg";
 import { HomeParamList } from "../../Navigator/types";
 import FocusAwareStatusBar from "../../components/atoms/FocusAwareStatusBar";
@@ -49,30 +49,10 @@ export const RecieveScreen = ({ navigation, route }: RecieveScreenProps) => {
           width: 350,
           height: 350,
           zIndex: 1000,
-          // backgroundColor: "pink",
+   
         }}
-        // colorFilters={[
-        //   {
-        //     keypath: "Pinpad",
-        //     color: "#ffffff99",
-        //   },
-        //   {
-        //     keypath: "Card-Reader",
-        //     color: "#3A334E",
-        //   },
-        //   {
-        //     keypath: "Card",
-        //     color: "#443464",
-        //   },
-        //   {
-        //     keypath: "Circle",
-        //     color: "#CBCCCD",
-        //   },
-        //   {
-        //     keypath: "Big-Circle",
-        //     color: "#EAEBEB",
-        //   },
-        // ]}
+    
+    
       />
       <View style={{ alignItems: "center", marginTop: '-75%' }}>
         <QRCode value={`${code}`} 

@@ -159,7 +159,7 @@ export const CombinedDarkTheme = {
 
 export const palette = {
   // primary: "#FFB305",
-  primary: "#023E88",
+  primary: "#03045E",
   secondary: "#0D0E0E",
   logo: "#E25E28",
   icons: "#BABABA",

@@ -8,6 +8,7 @@ import { Fontisto } from "@expo/vector-icons";
 
 import Lottie from "lottie-react-native";
 import Card from "../../../assets/lotties/Animation - Card.json";
+import { palette } from "../../theme/colors";
 
 
 type PlaceHolderProps = {
@@ -23,24 +24,35 @@ export const PlaceHolderCard = ({ onRequest }: PlaceHolderProps) => {
       <View>
         <Text style={styles.text}>No hay tarjetas asociadas </Text>
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <Lottie
+     <Lottie
         source={Card}
         autoPlay
         loop
-        style={{ width: 500, height: 450 }}
-      />
+        style={{ width: 500, height: 300 }}
+  />
     </View>
       </View>
-      <View style={{ marginHorizontal: 15,  }}>
+   {/*   <View style={{ alignItems:'center'  }}>
         <Button
+          mode="contained"
+          buttonColor={palette.primary}
+          rippleColor={palette.datesFilter}
           icon="plus" textColor="white"
-          style={{ backgroundColor: "#023E88", width: "100%" }}
+          style={{  
+            width: width *0.55,
+             height: 60,
+             borderRadius:100,
+             alignItems:'center',
+             justifyContent:'center',
+             
+         }}
           onPress={onRequest}
         >
-          <Text style={{ color: "white", fontFamily:'Poppins-Medium' }}>Solicitar tarjetas</Text>
+          <Text style={{ color: "white", fontFamily:'Poppins-Medium', fontSize:19,
+           justifyContent:'center',textAlign:'center',marginBottom:2 }}>Solicitar </Text>
         </Button>
    
-      </View>
+      </View> */}
     </View>
   );
 };
@@ -48,11 +60,11 @@ const styles = StyleSheet.create({
   text: {
 
     textAlign: "center",
-    fontSize: 24,
+    fontSize: 20,
     marginHorizontal: 5,
     justifyContent: "center",
     alignItems: "center",
-    marginTop: 60,
+    
     fontFamily:'Poppins-Medium'
   },
 

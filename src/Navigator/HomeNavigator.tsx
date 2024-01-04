@@ -95,7 +95,9 @@ export const HomeNavigator = () => {
       <HomeStack.Screen
         name="RequestCardScreen"
         component={RequestCardScreen}
-        options={{ title: "Solicitar tarjeta" }}
+        options={({ route, navigation }) => ({
+          headerShown: false,
+        })}
       />
        <HomeStack.Screen
         name="FormToTransferScreen"

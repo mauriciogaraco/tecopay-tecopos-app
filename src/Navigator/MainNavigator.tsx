@@ -20,6 +20,7 @@ import messaging, {
 } from "@react-native-firebase/messaging";
 import crashlytics from "@react-native-firebase/crashlytics";
 
+
 const MainStack = createStackNavigator<MainParamList>();
 
 export const MainNavigator = () => {
@@ -99,6 +100,7 @@ export const MainNavigator = () => {
       >
         <MainStack.Navigator>
           {isAuth ? (
+            <>
             <MainStack.Screen
               name="AppNavigator"
               options={{
@@ -106,6 +108,8 @@ export const MainNavigator = () => {
               }}
               component={AppNavigator}
             />
+            
+            </>
           ) : (
             <MainStack.Screen
               name="AuthenticationNavigator"
@@ -116,6 +120,7 @@ export const MainNavigator = () => {
             />
           )}
         </MainStack.Navigator>
+      
       </NavigationContainer>
       {/* <StatusBar
         style="dark"

@@ -33,19 +33,21 @@ export default function TextInputController(props: TextInputControllerProps) {
               onChangeText={onChange}
               onBlur={onBlur}
               outlineStyle={{
-                borderRadius: 50,
+                borderRadius: 10,
                 backgroundColor: palette.white,
               }}
               placeholderTextColor={palette.icons}
               mode="outlined"
               outlineColor={palette.icons}
+            
               activeOutlineColor={palette.primary}
-              contentStyle={{ fontWeight: "600", fontSize: 15 }}
+              contentStyle={{ fontWeight: "600", fontSize: 15 , borderRadius:0}}
               autoCapitalize="none"
               style={{
                 borderColor: palette.icons,
                 fontSize: 15,
                 fontWeight: "300",
+               
               }}
               {...rest}
             />

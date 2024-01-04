@@ -3,6 +3,9 @@ import { createStackNavigator } from "@react-navigation/stack";
 import { LoginScreen } from "../screens/Auth/LoginScreen";
 import { RegisterScreen } from "../screens/Auth/RegisterScreen";
 import { AuthenticationParamList } from "./types";
+import { GetPasswordScreen } from "../screens/Auth/GetPasswordScreen";
+import { ChangePasswordScreen } from "../screens/Auth/ChangePassword";
+import { CodePasswordScreen } from "../screens/Auth/CodePasswordScreen";
 
 const AuthenticationStack = createStackNavigator<AuthenticationParamList>();
 //const auth = useSelector(selectCurrentAuth);
@@ -20,6 +23,11 @@ export const AuthNavigator = () => {
         name="RegisterScreen"
         component={RegisterScreen}
       />
+      <AuthenticationStack.Screen name="GetPasswordScreen" component={GetPasswordScreen} />
+      <AuthenticationStack.Screen name="ChangePasswordScreen" component={ChangePasswordScreen} />
+      <AuthenticationStack.Screen name="CodePasswordScreen" component={CodePasswordScreen} />
+      
     </AuthenticationStack.Navigator>
   );
+
 };

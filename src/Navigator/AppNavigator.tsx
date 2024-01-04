@@ -9,6 +9,9 @@ import { LoadingPage } from "../components/containers/LoadingPage";
 
 import crashlytics from "@react-native-firebase/crashlytics";
 import { useLazyLoadInitialDataQuery } from "../store/api/authApi";
+import { TabsNavigator } from "./TabsNavigator";
+import { MyCardsNavigator } from "./MyCardsNavigator";
+
 
 const AppStack = createStackNavigator<AppParamList>();
 
@@ -33,12 +36,16 @@ export const AppNavigator = () => {
     return <LoadingPage title="" />;
   }
   return (
+    <> 
+    
     <AppStack.Navigator
-      initialRouteName="HomeNavigator"
+      initialRouteName="TabsNavigator"
       screenOptions={{ headerShown: false}}
     >
+      <AppStack.Screen name="TabsNavigator" component={TabsNavigator} />
       <AppStack.Screen name="HomeNavigator" component={HomeNavigator} />
       <AppStack.Screen name="ProfileNavigator" component={ProfileNavigator} />
+      <AppStack.Screen name="MyCardsNavigator" component={MyCardsNavigator} />
       <AppStack.Screen
         name="NotificationScreen"
         options={{
@@ -56,5 +63,6 @@ export const AppNavigator = () => {
         component={NotificationScreen}
       />
     </AppStack.Navigator>
+    </>
   );
 };
