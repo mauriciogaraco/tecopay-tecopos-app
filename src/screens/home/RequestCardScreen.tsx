@@ -24,14 +24,32 @@ import { NavBar } from "../../components/atoms/NavBar";
 import { stylesHome } from "./ProtectedScreen";
 
 import PickerController from "../../components/atoms/formControls/PickerController";
+import RadioBoxController from "../../components/atoms/formControls/RadioBoxController";
+import CheckBoxController from "../../components/atoms/formControls/CheckBoxController";
+import { useAppSelector } from "../../store/hooks";
+import { selectCurrentUser } from "../../store/slices/sessionSlice";
+import PickerControllerAccAso from "../../components/atoms/formControls/PickerControllerAccAso";
+
+
 
 const width = Layout.window.width;
+
+
+const negocios = 
+ [
+  {id:"1", name:'Tecopos'},
+  
+  {id:"3", name:'Aceña'},
+]
+
+
 
 type RequestScreenProps = {
   navigation: NavigationProp<any, any>;
 };
 export const RequestCardScreen = ({ navigation }: RequestScreenProps) => {
   const [request, { isSuccess, status }] = useRequestMutation();
+  const user = useAppSelector(selectCurrentUser);
 
   const {
     handleSubmit,
@@ -40,9 +58,10 @@ export const RequestCardScreen = ({ navigation }: RequestScreenProps) => {
     formState: { isSubmitting, isValid, isDirty },
   } = useForm({
     defaultValues: {
-      holderName: "",
+      holderName: `${user?.displayName || ""}`,
       observations: "",
       priority: "NORMAL",
+      
     },
   });
 
@@ -81,6 +100,11 @@ export const RequestCardScreen = ({ navigation }: RequestScreenProps) => {
     navigation.navigate("ProtectedScreen");
   }
 
+ /* let userFullnames = negocios.items.map(function(item:any){
+    return `${item.id} ${item.name}`;
+})
+
+console.log(userFullnames);*/
 
   return (
     <View>
@@ -176,8 +200,7 @@ export const RequestCardScreen = ({ navigation }: RequestScreenProps) => {
                 
                 </View>
               </View>
-             <View style={{borderWidth:1,borderColor:'#c1c1c1', width:320, marginHorizontal:-20, marginTop:3, marginBottom:15 }}>
-              </View>  
+              
            
               <TextInputController
                 controller={{
@@ -208,10 +231,20 @@ export const RequestCardScreen = ({ navigation }: RequestScreenProps) => {
                <PickerController
               controller={{   control: control as any, name: "accountTagId" }}
               label="Selecciona negocio"
-              data={[]}
-            /> 
               
-           
+              data={negocios.map(item => {
+                return {
+                    label: item.name,
+                    value: item.id,
+                };
+            })}
+            /> 
+              <PickerControllerAccAso
+              controller={{   control: control as any, name: "accountAsociated" }}
+              
+              label="Asociar cuenta"
+              data={[{value:"TEcopos" ,label:"Tecopos"},{value:"Gelato" ,label:"Gelato"}]}
+            />   
 
               <TextInputController
                 controller={{
@@ -226,6 +259,7 @@ export const RequestCardScreen = ({ navigation }: RequestScreenProps) => {
 
                   control: control as any,
                 }}
+                
                 style={styles.inputObservations}
                 placeholder="Obervaciones"
                 dense
@@ -235,6 +269,9 @@ export const RequestCardScreen = ({ navigation }: RequestScreenProps) => {
                 returnKeyType="next"
                 outlineStyle={{ borderRadius: 20 }}   
               /> 
+            
+         
+
             </View>
             <View>
               <Button
@@ -293,7 +330,7 @@ const styles = StyleSheet.create({
   },
   inputObservations: {
     width: 280,
-    height: 100,
+    height: 80,
     backgroundColor: palette.white,
     borderColor: palette.icons,
     // paddingLeft: 20,
@@ -302,7 +339,7 @@ const styles = StyleSheet.create({
   },
 
   btnLogIn: {
-    marginTop: "5%", // usa los flex style para posicionar los elementos
+    marginTop: "4%", // usa los flex style para posicionar los elementos
     width: 280,
     height: 48,
     borderRadius:100,
@@ -326,7 +363,7 @@ export const stylesRegister = StyleSheet.create({
 
   formContainer: {
     // flex: 1,
-    paddingVertical: 20,
+   // paddingVertical: 20,
     alignItems: "center",
     justifyContent: "center",
     // backgroundColor: "#3425ad",

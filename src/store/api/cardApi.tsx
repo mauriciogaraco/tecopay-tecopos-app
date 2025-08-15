@@ -26,6 +26,13 @@ export const cardsApi = apiPay.injectEndpoints({
         }),
         providesTags: ["Card"],
       }),
+      getEntity: build.query<DataOfCard, void>({
+        query: () => ({
+          url: `/entity?allowCreateAccount=true`,
+          method: "GET",
+        }),
+        providesTags: ["Card"],
+      }),
       getOperations: build.query<Operations[], number | string>({
         query: (cardId) => ({
           url: `/account/${cardId}/operations`,

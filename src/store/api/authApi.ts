@@ -30,7 +30,7 @@ export const authApi = api.injectEndpoints({
         async queryFn(arg, { dispatch }, extraOptions, baseQuery) {
           try {
             const authToken = await baseQuery({
-              url:   "/identity/login",
+              url:   "/login",
               method: "POST",
               data: arg,
             });
@@ -39,7 +39,9 @@ export const authApi = api.injectEndpoints({
               const tokens = authToken.data as AuthToken;
              
               dispatch(setSessionTokens(tokens));
+              console.log(setSessionTokens(tokens));
               return { data: true };
+              
             }
             return { error: authToken.error };
           } catch (error) {
@@ -55,7 +57,7 @@ export const authApi = api.injectEndpoints({
         async queryFn(arg, { dispatch }, extraOptions, baseQuery) {
           try {
             const authToken = await baseQuery({
-              url:   "/identity/user/register",
+              url:   "/register",
               method: "POST",
               data: arg,
             });
@@ -80,7 +82,7 @@ export const authApi = api.injectEndpoints({
         async queryFn(arg, { dispatch }, extraOptions, baseQuery) {
           try {
             const authToken = await baseQuery({
-              url: "/identity/logout",
+              url: "/logout",
               data: {},
               method: "POST",
             });
@@ -98,7 +100,7 @@ export const authApi = api.injectEndpoints({
       }),
      logout: build.mutation<null, void>({
         query: () => ({
-          url: "/identity/logout",
+          url: "/logout",
           data: {},
           method: "POST",
         }),
@@ -111,7 +113,7 @@ export const authApi = api.injectEndpoints({
    
       getMyUser: build.query<User,void>({
         query: () => ({
-          url: `/identity/user`,
+          url: `/user`,
           method: "GET",
         }),
         providesTags: ["User"],
@@ -119,7 +121,7 @@ export const authApi = api.injectEndpoints({
  
       refreshToken: build.mutation({
         query: (token) => ({
-          url: `/identity/refresh-token`,
+          url: `/refresh-token`,
           data: { refresh_token: token },
           method: "POST",
         }),
@@ -129,7 +131,7 @@ export const authApi = api.injectEndpoints({
         async queryFn(arg, api, extraOptions, baseQuery) {
           return await Promise.all([
             baseQuery({
-              url: `/identity/user`,
+              url: `/user`,
               method: "GET",
             }),
           ])

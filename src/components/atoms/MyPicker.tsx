@@ -76,18 +76,9 @@ export const MyPicker = ({
   const hideModal = () => setVisible(false);
 
   //Search bar
-  const [textValue, setTextValue] = useState("");
-  const [isSearching, setIsSearching] = useState(false);
 
-  const onTextChange = (text: string) => {
-    setIsSearching(true);
-    setTextValue(text);
-    setDataStore(
-      data.filter((item: any) =>
-        item.label.toLowerCase().includes(text.toLowerCase())
-      )
-    );
-  };
+
+
 
   //Content
   const [dataStore, setDataStore] = useState([]);
@@ -95,12 +86,15 @@ export const MyPicker = ({
     setDataStore(data);
   }, [data]);
 
+  
+
   const onCheckedValue = (itemValue: string) => {
     onChangeValue(itemValue);
     hideModal();
   };
 
   const renderItem = ({ item }: { item: PickerItem }) => (
+    
     <View
       style={{
         flexDirection: "row",
@@ -108,6 +102,18 @@ export const MyPicker = ({
         paddingEnd: 25,
       }}
     >
+      <View style={{width:45,
+         height:45, borderWidth:2,borderRadius:100, borderColor:'#c1c1c1', 
+         marginVertical:5,
+         marginHorizontal:10}}>
+        { item.label === "Aceña"?
+          <Image source={require(`../../../assets/images/aceñaLogo.jpeg`)}
+          style={{width:40, height:40, borderRadius:100}}/>
+          :  <Image source={require(`../../../assets/images/Tecopos.png`)}
+          style={{width:40, height:40, borderRadius:100}}/>
+        }
+        
+      </View>
       <RadioButton
         value={item.value}
         color={palette.primary}
@@ -125,6 +131,9 @@ export const MyPicker = ({
         }}
       >
         <Text
+        style={{
+          fontSize:16, fontFamily:'Poppins-Medium'
+        }}
         // style={[
         //     value === item.value
         //         ? globals.h6Medium
@@ -241,7 +250,7 @@ export const MyPicker = ({
                     <ActivityIndicator color={palette.icons} />
                   ) : (
                     <Ionicons
-                      name="location-sharp"
+                      name={label==='Selecciona negocio'?   "location-sharp":"card-outline"}
                       size={23}
                       style={[disabled && { opacity: 0.4 }]}
                       color={'#c1c1c1'}
@@ -337,6 +346,9 @@ export const MyPicker = ({
            
               <Text style={{fontFamily:'Poppins-Medium',
                fontSize:14}}>Seleccione el negocio donde desea solicitar su tarjeta :</Text>
+
+              
+
               {/* Content */}
               {data.length === 0 ? (
                 <View
@@ -356,7 +368,7 @@ export const MyPicker = ({
                     </Text>
                   </View>
                 </View>
-              ) : isSearching && dataStore.length === 0 ? (
+              ) :  dataStore.length === 0 ? (
                 <View
                   style={{
                     alignItems: "center",
@@ -375,20 +387,15 @@ export const MyPicker = ({
                   </View>
                 </View>
               ) : (
-                <View style={{ flex: 1 }}>
-                  <Text
-                    style={[
-                      // globals.h6Medium,
-                      { marginVertical: 10, textAlign: "center" },
-                    ]}
-                  >
-                    {titleInModal ? titleInModal : `Seleccione una opción`}
-                  </Text>
+                <View style={{ }}>
+                 
                   <FlatList
                     data={dataStore}
                     renderItem={renderItem}
                     keyExtractor={(item) => item.value}
                   />
+                 
+                 
                 </View>
               )}
             </View>

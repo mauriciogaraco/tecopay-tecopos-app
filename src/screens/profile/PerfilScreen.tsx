@@ -27,7 +27,8 @@ type PerfilScreenProps = {
 
 export const PerfilScreen = ({ navigation }: PerfilScreenProps) => {
   const [logout, { isLoading }] = useLogoutMutation();
-  const user = useAppSelector(selectCurrentUser);
+   const user = useAppSelector(selectCurrentUser);
+
 
   const dispatch = useDispatch();
 

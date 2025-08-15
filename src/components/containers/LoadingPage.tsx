@@ -4,6 +4,7 @@ import { View, StyleSheet } from "react-native";
 //import { useAnimation } from "../../hooks/useAnimation";
 import { StatusBar } from "expo-status-bar";
 import AnimatedLogo from "../atoms/AnimatedLogo";
+import { palette } from "../../theme/colors";
 
 interface Props {
   title: string;
@@ -17,10 +18,10 @@ export const LoadingPage = ({ title, subtitle }: Props) => {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: "#023E88",
+        backgroundColor: palette.primary,
       }}
     >
-      <StatusBar backgroundColor="#023E88" translucent={false} />
+      <StatusBar backgroundColor={palette.primary} translucent={false} />
       <AnimatedLogo />
       {/* <Animated.Image
         source={logo_color}

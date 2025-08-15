@@ -35,6 +35,7 @@ const axiosBaseQuery: BaseQueryFn<AxiosArgs, unknown, unknown> = async ({
     return { data: result.data };
   } catch (axiosError) {
     let err = axiosError as AxiosError;
+    console.log('esta es la respues '+ err.response);
     return {
       error: {
         status: err.response?.status,

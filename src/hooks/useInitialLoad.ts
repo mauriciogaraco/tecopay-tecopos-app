@@ -150,7 +150,7 @@ export const useInitialLoad = () => {
         if (session !== null) {
           const { refresh_token }: AuthToken = session;
      
-          await APIServer.post(`/identity/refresh-token`, {
+          await APIServer.post(`/refresh-token`, {
             refresh_token,
           })
             .then(async (response: AxiosResponse) => {

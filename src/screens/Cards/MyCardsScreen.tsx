@@ -33,6 +33,10 @@ import { Button } from "react-native-paper";
 
 import LinearGradient from 'react-native-linear-gradient';
 import { stylesHome } from "../home/ProtectedScreen";
+import { useAppSelector } from "../../store/hooks";
+import { selectCurrentUser } from "../../store/slices/sessionSlice";
+
+
 
 interface MyCardsScreenProps
   extends StackScreenProps<CardsParamsist, "MyCardsScreen"> {}
@@ -213,6 +217,7 @@ export const MyCardsScreen = ({ navigation }: MyCardsScreenProps) => {
        </View>
 
        { !acountActive ?
+       <>
          <BankCard
          cardNumber={mask(133134314418,"9999 9999 9999")}
       //   issueEntity={item.issueEntity}
@@ -237,31 +242,7 @@ export const MyCardsScreen = ({ navigation }: MyCardsScreenProps) => {
          }
          //color={!item.color ? "#cfc6c6" : item.color}
        />
-
-       :
-       <MyCard 
-       address="1234 5678 9101 1121" minAmountWithoutConfirmation={124}
-        issueEntity='Aceña' vence='11/25' logo={require('../../../assets/images/aceñaLogo.jpeg')}/>
-       }
-
-       
-        
-       
-     {/* <MyCard
-           color="#33B5D3" address="798809898" issueEntity="Gelato"
-   vence='11/25' logo={require('../../../assets/images/Logo-Tecopos-fivicon.svg')}/> */}
-        {/* <MyCard onPress={handleDetallesfPress}
-            color="#E05E28" number="1234 5678 9101 1121" monto='3434.11'
-             entidad='TecoPos' vence='11/25' logo={require('../assets/images/icon.png')}/>
-
-           <MyCard onPress={handleDetallesfPress}  color="#be0f0f"
-           number="1234 5678 9101 1121" monto='3434.11'
-            entidad='Aceña' vence='11/25' logo={require('../assets/images/aceñaLogo.jpeg')}/>
-
-          */}
-      </View>
-           <View style={acountActive? { alignItems:'center', marginTop:'12%' , flex:1 } 
-           :{ alignItems:'center', marginTop:'70%' , flex:1 }}>
+        <View style={{ alignItems:'center', marginTop:'70%' ,  }}>
         <Button
           mode="contained"
           buttonColor={palette.primary}
@@ -280,8 +261,54 @@ export const MyCardsScreen = ({ navigation }: MyCardsScreenProps) => {
           <Text style={{ color: "white", fontFamily:'Poppins-Medium', fontSize:19,
            justifyContent:'center',textAlign:'center',marginBottom:2 }}>Solicitar </Text>
         </Button>
+        </View>
+      </>
+       :
+       <>
+           <MyCard 
+       address="1234 5678 9101 1121" minAmountWithoutConfirmation={124}
+        issueEntity='Aceña' vence='11/25' logo={require('../../../assets/images/aceñaLogo.jpeg')}/>
+         <View style={{ alignItems:'center', marginTop:'12%' , flex:1 }}>
+        <Button
+          mode="contained"
+          buttonColor={palette.primary}
+          rippleColor={palette.datesFilter}
+          icon="plus" textColor="white"
+          style={{  
+            width: width *0.55,
+             height: 60,
+             borderRadius:100,
+             alignItems:'center',
+             justifyContent:'center',
+             
+         }}
+          onPress={()=> navigation.navigate('RequestAccountScreen')}
+        >
+          <Text style={{ color: "white", fontFamily:'Poppins-Medium', fontSize:19,
+           justifyContent:'center',textAlign:'center',marginBottom:2 }}>Solicitar </Text>
+        </Button>
    
       </View> 
+       </>
+       }
+
+       
+        
+       
+     {/* <MyCard
+           color="#33B5D3" address="798809898" issueEntity="Gelato"
+   vence='11/25' logo={require('../../../assets/images/Logo-Tecopos-fivicon.svg')}/> */}
+        {/* <MyCard onPress={handleDetallesfPress}
+            color="#E05E28" number="1234 5678 9101 1121" monto='3434.11'
+             entidad='TecoPos' vence='11/25' logo={require('../assets/images/icon.png')}/>
+
+           <MyCard onPress={handleDetallesfPress}  color="#be0f0f"
+           number="1234 5678 9101 1121" monto='3434.11'
+            entidad='Aceña' vence='11/25' logo={require('../assets/images/aceñaLogo.jpeg')}/>
+
+          */}
+      </View>
+         
     </View>
   );
 };

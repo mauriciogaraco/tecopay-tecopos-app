@@ -67,7 +67,9 @@ export interface PostCardArgs {
   holderName: string;
   observations: string;
   priority: "NORMAL" | "EXPRESS";
+  accountId: string | number;
 }
+
 export interface TransferArgs {
   source:string | number | any,
   target:string | number,

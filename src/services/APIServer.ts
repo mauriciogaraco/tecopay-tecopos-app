@@ -7,7 +7,7 @@ import { AuthToken } from "./Interfaces";
 import { api_configs } from "../config/system_config";
 import { closeSession, setSessionTokens } from "../store/slices/systemSlice";
 
-const no_authentication = ["/identity/login", "/identity/refresh-token", "identity/user/register"];
+const no_authentication = ["/login", "/refresh-token", "/register"];
 
 
 const axiosApiInstance = axios.create();
@@ -73,7 +73,7 @@ axiosApiInstance.interceptors.response.use(
         try {
           await axios
             .post(
-              `${base_url}${api_configs.BASE_API_URL}/identity/refresh-token`,
+              `${base_url}${api_configs.BASE_API_URL}/refresh-token`,
               { refresh_token }
             )
             .then(async (response: AxiosResponse) => {

@@ -106,6 +106,8 @@ export type CardsParamsist = {
   DetailsOperations: {idOpe:number | string, typeOpe:string, accountOpe:string | number, entity:string
      descriptionOpe:string,amountOpe:number,blocked:any, dateOpe:string}
 
+     RequestAccountScreen: undefined;   
+     SuccessRequestAccount: undefined;
   RequestCardScreen: undefined;
   ScannerScreen: {source:string |number}
   

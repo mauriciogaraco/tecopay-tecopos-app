@@ -15,6 +15,8 @@ import { DetailsOperations } from "../screens/home/DetailsOperations";
 import ScanToPay from "../screens/home/scaner/ScanToPay";
 import { FormToPayScreen } from "../screens/home/FormToPayScreen";
 import { MyCardsScreen } from "../screens/Cards/MyCardsScreen";
+import { RequestAccountScreen } from "../screens/Cards/RequestAccountScreen";
+import { SuccessRequestAccount } from "../screens/Cards/SuccessRequestAccount";
 
 const HomeStack = createStackNavigator<CardsParamsist>();
 
@@ -96,6 +98,20 @@ export const MyCardsNavigator = () => {
       <HomeStack.Screen
         name="RequestCardScreen"
         component={RequestCardScreen}
+        options={({ route, navigation }) => ({
+            headerShown: false,
+          })}
+      />
+       <HomeStack.Screen
+        name="SuccessRequestAccount"
+        component={SuccessRequestAccount}
+        options={({ route, navigation }) => ({
+            headerShown: false,
+          })}
+      />
+      <HomeStack.Screen
+        name="RequestAccountScreen"
+        component={RequestAccountScreen}
         options={({ route, navigation }) => ({
             headerShown: false,
           })}

@@ -21,6 +21,7 @@ const slice = createSlice({
   reducers: {
     setSessionTokens: (state, { payload }) => {
       state.sessionTokens = payload;
+      console.log(state.sessionTokens);
     },
   },
   extraReducers: (builder) => {

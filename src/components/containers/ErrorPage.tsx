@@ -43,7 +43,7 @@ export const ErrorPage = ({ message, onRecovery }: Props) => {
                     {i18n.t("errorMsg")}
                 </Text> */}
         {message && (
-          <Text style={[styles.subtitle, { color: palette.secondary }]}>
+          <Text style={[styles.subtitle, { color: palette.darkGray }]}>
             {message}
           </Text>
         )}
@@ -54,10 +54,11 @@ export const ErrorPage = ({ message, onRecovery }: Props) => {
           buttonColor={palette.primary}
           style={{ marginVertical: 32 }}
           labelStyle={{
+
             fontFamily:
-              Platform.OS === "android" ? "poppins-medium" : "sf-medium",
+              Platform.OS === "android" ? "Poppins-Medium" : "sf-medium",
             marginVertical: Platform.OS === "android" ? 6 : 8,
-            color: palette.secondary,
+            color: palette.white,
           }}
         >
           Reintentar {/* {i18n.t("retry")} */}
